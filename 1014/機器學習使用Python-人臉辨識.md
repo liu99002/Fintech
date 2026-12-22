@@ -24,7 +24,7 @@
 |---|---|---|---|
 | 卷積運算與輸出維度 | p.4–p.5 | 給定輸入矩陣與 $K \times K$ 濾波器，手算點對點相乘再相加的卷積結果，並用 $O = \lfloor (N + 2P - K)/S \rfloor + 1$ 推算 Feature Map 尺寸與 LeNet-5 逐層維度 | 02:41–04:39 |
 | 池化層手算與特性比較 | p.7 | 對指定特徵圖手算 $2 \times 2$ Max Pooling 與 Average Pooling（並區分無 padding 與邊界補零／`ceil_mode` 尺寸），說明兩者特性差異 | 05:40–07:16 |
-| 人臉辨識流程與相似度計算 | p.9、p.11 | 寫出三步驟流程（Face detection $\rightarrow$ Face alignment $\rightarrow$ Feature extraction），並手算特徵向量的 Cosine Similarity、$L_1$ 距離、$L_2$ 距離，依門檻值判定是否為同一人 | 08:00–10:42、14:08–15:20 |
+| 人臉辨識流程與相似度計算 | p.9、p.11 | 寫出三步驟流程（Face detection $\rightarrow$ Face alignment $\rightarrow$ Feature extraction），並手算特徵向量的 Cosine Similarity、 $L_1$ 距離、 $L_2$ 距離，依門檻值判定是否為同一人 | 08:00–10:42、14:08–15:20 |
 | 特徵點對齊與遷移學習 | p.10–p.11 | 說明利用 68 個臉部特徵點將雙眼轉水平的對齊原理；比較 VGG-Face（4096 維）與 Dlib（128 維）特徵向量，以及凍結預訓練 CNN、僅以 128 維特徵訓練分類器（如 `MLPClassifier`）的做法 | 11:35–12:02、15:09–16:23 |
 
 ---
@@ -76,16 +76,16 @@
 
 📝 **補充驗算：LeNet-5 逐層輸出尺寸與參數量**
 
-套用無補零（$P=0$）的輸出尺寸公式 $O = \lfloor (N - K)/S \rfloor + 1$，驗算 p.4 圖中每一層的維度變化：
+套用無補零（ $P=0$）的輸出尺寸公式 $O = \lfloor (N - K)/S \rfloor + 1$，驗算 p.4 圖中每一層的維度變化：
 
 | 層名稱 | 運算設定（圖中標註） | 輸出維度驗算 | 輸出形狀 | 參數量（含偏置 bias） |
 |---|---|---|---|---|
 | INPUT | 單通道灰階輸入 | — | $1 @ 32 \times 32$ | $0$ |
-| C1 | 6 個 $5 \times 5$ 卷積核（$S=1, P=0$） | $(32 - 5)/1 + 1 = 28$ | $6 @ 28 \times 28$ | $6 \times (1 \times 5 \times 5 + 1) = 156$ |
-| S2 | $2 \times 2$ AvgPooling（$S=2$） | $28 / 2 = 14$ | $6 @ 14 \times 14$ | 傳統無權重為 $0$（原論文含縮放與偏置共 $12$） |
-| C3 | 16 個 $5 \times 5$ 卷積核（$S=1, P=0$） | $(14 - 5)/1 + 1 = 10$ | $16 @ 10 \times 10$ | 若全連接 $6 \rightarrow 16$：$16 \times (6 \times 25 + 1) = 2{,}416$（原論文稀疏連接為 $1{,}516$） |
-| S4 | $2 \times 2$ AvgPooling（$S=2$） | $10 / 2 = 5$ | $16 @ 5 \times 5$ | 傳統無權重為 $0$（原論文為 $32$） |
-| C5 | 攤平（$16 \times 5 \times 5 = 400$）接全連接 120 | $(5 - 5)/1 + 1 = 1$ | $120$ | $120 \times (400 + 1) = 48{,}120$ |
+| C1 | 6 個 $5 \times 5$ 卷積核（ $S=1, P=0$） | $(32 - 5)/1 + 1 = 28$ | $6 @ 28 \times 28$ | $6 \times (1 \times 5 \times 5 + 1) = 156$ |
+| S2 | $2 \times 2$ AvgPooling（ $S=2$） | $28 / 2 = 14$ | $6 @ 14 \times 14$ | 傳統無權重為 $0$（原論文含縮放與偏置共 $12$） |
+| C3 | 16 個 $5 \times 5$ 卷積核（ $S=1, P=0$） | $(14 - 5)/1 + 1 = 10$ | $16 @ 10 \times 10$ | 若全連接 $6 \rightarrow 16$： $16 \times (6 \times 25 + 1) = 2{,}416$（原論文稀疏連接為 $1{,}516$） |
+| S4 | $2 \times 2$ AvgPooling（ $S=2$） | $10 / 2 = 5$ | $16 @ 5 \times 5$ | 傳統無權重為 $0$（原論文為 $32$） |
+| C5 | 攤平（ $16 \times 5 \times 5 = 400$）接全連接 120 | $(5 - 5)/1 + 1 = 1$ | $120$ | $120 \times (400 + 1) = 48{,}120$ |
 | F6 | 全連接層 $120 \rightarrow 84$ | — | $84$ | $84 \times (120 + 1) = 10{,}164$ |
 | OUTPUT | 10 類輸出（原論文為 RBF / Gaussian connections） | — | $10$ | 原論文為 $84 \times 10 = 840$（若為一般 FC 含偏置則為 $850$） |
 
@@ -106,9 +106,9 @@
 
 1. **2D CNN 卷積公式**（實務上不翻轉核矩陣，數學上稱為互相關 cross-correlation）：
    $$(I \ast K)(i, j) = \sum_{u=0}^{K_h - 1} \sum_{v=0}^{K_w - 1} I(i \cdot S + u,\; j \cdot S + v)\; K(u, v)$$
-2. **輸出特徵圖尺寸公式**：給定輸入 $N \times N$、核大小 $K \times K$、補零（padding）$P$、步幅（stride）$S$：
+2. **輸出特徵圖尺寸公式**：給定輸入 $N \times N$、核大小 $K \times K$、補零（padding） $P$、步幅（stride） $S$：
    $$O = \left\lfloor \frac{N + 2P - K}{S} \right\rfloor + 1$$
-   代入 p.5 數值（$N=7, K=3, P=0, S=1$）：$O = \lfloor (7 + 0 - 3)/1 \rfloor + 1 = 5$，故輸出為 **$5 \times 5$** Feature Map。
+   代入 p.5 數值（ $N=7, K=3, P=0, S=1$）： $O = \lfloor (7 + 0 - 3)/1 \rfloor + 1 = 5$，故輸出為 **$5 \times 5$** Feature Map。
 3. **驗算 p.5 完整 $5 \times 5$ Feature Map**：
    將 p.5 圖中的 $7 \times 7$ Input Image 與 $3 \times 3$ Feature Detector 逐格計算（索引從 $0$ 起算）：
    - **左上角 $(0, 0)$**（講者示範）：
@@ -118,13 +118,16 @@
    - **最大值位置 $(3, 1)$**：覆蓋輸入第 $3\text{–}5$ 列、第 $1\text{–}3$ 行 $\begin{bmatrix}0 & 0 & 1\\ 1 & 0 & 0\\ 0 & 1 & 1\end{bmatrix}$，與核的 $4$ 個 $1$ 完全重合 $\implies \text{總和} = \mathbf{4}$（代表該局部圖樣與此偵測器最吻合！）。
 
    完整 $5 \times 5$ 輸出矩陣為：
-   $$\text{Feature Map} = \begin{bmatrix}
+
+   $$
+   \text{Feature Map} = \begin{bmatrix}
    0 & 1 & 0 & 0 & 0 \\
    0 & 1 & 1 & 1 & 0 \\
    1 & 0 & \mathbf{0} & 2 & 1 \\
    1 & 4 & 2 & 1 & 0 \\
    0 & 0 & 1 & 2 & 1
-   \end{bmatrix}$$
+   \end{bmatrix}
+   $$
    > 注意：對照 p.7 圖中的 $5 \times 5$ Feature Map，其餘 24 格皆與上表完全一致，唯獨正中央 $(2, 2)$ 一格在 p.7 寫成 `1`（為原始網路教學圖的筆誤，詳見第 5 節說明）。
 
 ---
@@ -166,17 +169,17 @@
    $$\text{MaxPool}(R) = \max_{(u,v) \in R} x_{u,v}, \qquad \text{AvgPool}(R) = \frac{1}{\lvert R \rvert} \sum_{(u,v) \in R} x_{u,v}$$
 2. **為何 $5 \times 5$ 特徵圖做 $2 \times 2$ 池化，投影片輸出畫成 $3 \times 3$？**
    - 若步幅 $S=2$ 且**不補零（標準 floor 模式）**，輸出尺寸為 $\lfloor (5 - 2)/2 \rfloor + 1 = \mathbf{2}$，應得 **$2 \times 2$**（最右行與最下列會被捨棄）。
-   - 投影片畫出 **$3 \times 3$**，代表採用了**右側與底側各補 1 格零（等同變成 $6 \times 6$）**或 **`ceil_mode=True`**（$\lceil (5 - 2)/2 \rceil + 1 = \mathbf{3}$），讓邊界殘餘的 $2 \times 1$、$1 \times 2$、$1 \times 1$ 區塊也被納入計算。
-3. **依 p.7 所給 $5 \times 5$ Feature Map 完整驗算（$2 \times 2$ 視窗、$S=2$）**：
+   - 投影片畫出 **$3 \times 3$**，代表採用了**右側與底側各補 1 格零（等同變成 $6 \times 6$）**或 **`ceil_mode=True`**（ $\lceil (5 - 2)/2 \rceil + 1 = \mathbf{3}$），讓邊界殘餘的 $2 \times 1$、 $1 \times 2$、 $1 \times 1$ 區塊也被納入計算。
+3. **依 p.7 所給 $5 \times 5$ Feature Map 完整驗算（ $2 \times 2$ 視窗、 $S=2$）**：
    - **左上角區塊** $\begin{bmatrix}0 & 1\\ 0 & 1\end{bmatrix}$：Max $= 1$，Avg $= (0+1+0+1)/4 = 0.5$（與講者口算完全相符）。
-   - **標準無補零（$2 \times 2$ 輸出）**：
+   - **標準無補零（ $2 \times 2$ 輸出）**：
      $$\text{MaxPool}_{2\times 2} = \begin{bmatrix}1 & 1\\ 4 & 2\end{bmatrix}, \qquad \text{AvgPool}_{2\times 2} = \begin{bmatrix}0.5 & 0.5\\ 1.5 & 1.5\end{bmatrix}$$
    - **對應投影片 $3 \times 3$ 網格（右側與底側補零 / `ceil_mode`）**：
      - **Max Pooling**（因元素皆非負，補零與 `ceil_mode` 結果完全相同）：
        $$\text{MaxPool}_{3\times 3} = \begin{bmatrix}1 & 1 & 0\\ 4 & 2 & 1\\ 0 & 2 & 1\end{bmatrix}$$
      - **Average Pooling**：
-       - 若採 **補零成 $6 \times 6$ 再一律除以 $4$**：$\begin{bmatrix}0.5 & 0.5 & 0\\ 1.5 & 1.5 & 0.25\\ 0 & 0.75 & 0.25\end{bmatrix}$
-       - 若採 **`ceil_mode`（邊界區塊僅除以實際格子數）**：$\begin{bmatrix}0.5 & 0.5 & 0\\ 1.5 & 1.5 & 0.5\\ 0 & 1.5 & 1\end{bmatrix}$
+       - 若採 **補零成 $6 \times 6$ 再一律除以 $4$**： $\begin{bmatrix}0.5 & 0.5 & 0\\ 1.5 & 1.5 & 0.25\\ 0 & 0.75 & 0.25\end{bmatrix}$
+       - 若採 **`ceil_mode`（邊界區塊僅除以實際格子數）**： $\begin{bmatrix}0.5 & 0.5 & 0\\ 1.5 & 1.5 & 0.5\\ 0 & 1.5 & 1\end{bmatrix}$
 4. **與 p.5 的 1 格差異註記**：若改用 p.5 正確卷積結果（中心 $(2,2)=0$ 而非 p.7 圖中的 `1`），區塊 $(1,1)$ 由 $\begin{bmatrix}1 & 2\\ 2 & 1\end{bmatrix}$ 變為 $\begin{bmatrix}0 & 2\\ 2 & 1\end{bmatrix}$，**Max Pooling 仍為 $2$ 不變**，但 Average Pooling 的該格會由 $1.5$ 變為 $1.25$。
 
 ---
@@ -231,13 +234,13 @@
 | **$L_1$ 距離**（曼哈頓距離） | $\displaystyle d_{L_1}(\mathbf{u}, \mathbf{v}) = \lVert \mathbf{u} - \mathbf{v} \rVert_1 = \sum_{i=1}^d \lvert u_i - v_i \rvert$ | $[0, \infty)$，**越接近 $0$ 越相似** | 無 |
 | **$L_2$ 距離**（歐氏距離） | $\displaystyle d_{L_2}(\mathbf{u}, \mathbf{v}) = \lVert \mathbf{u} - \mathbf{v} \rVert_2 = \sqrt{\sum_{i=1}^d (u_i - v_i)^2}$ | $[0, \infty)$，**越接近 $0$ 越相似** | 無（但若先做 $L_2$ 正規化後則與餘弦相似度單調等價） |
 
-> 📝 **單位向量上的等價關係推導**：若特徵向量皆先做 $L_2$ 正規化（$\hat{\mathbf{u}} = \mathbf{u}/\lVert \mathbf{u}\rVert_2$，$\hat{\mathbf{v}} = \mathbf{v}/\lVert \mathbf{v}\rVert_2$），則：
+> 📝 **單位向量上的等價關係推導**：若特徵向量皆先做 $L_2$ 正規化（ $\hat{\mathbf{u}} = \mathbf{u}/\lVert \mathbf{u}\rVert_2$， $\hat{\mathbf{v}} = \mathbf{v}/\lVert \mathbf{v}\rVert_2$），則：
 > $$\lVert \hat{\mathbf{u}} - \hat{\mathbf{v}} \rVert_2^2 = \lVert \hat{\mathbf{u}} \rVert_2^2 + \lVert \hat{\mathbf{v}} \rVert_2^2 - 2\,\hat{\mathbf{u}}\cdot \hat{\mathbf{v}} = 2\bigl(1 - \cos(\mathbf{u}, \mathbf{v})\bigr)$$
 > 因此在單位超球面上，**最小化 $L_2$ 距離與最大化 Cosine Similarity 完全等價**。
 
 **📝 驗算算例（比較同人、尺度縮放同人、不同人）：**
 
-假設查詢人臉特徵為 $\mathbf{q} = (2, 3, 6)$（$\lVert \mathbf{q} \rVert_2 = \sqrt{4+9+36} = 7$），資料庫中有三個候選特徵向量，設定餘弦相似度門檻 $\tau = 0.90$：
+假設查詢人臉特徵為 $\mathbf{q} = (2, 3, 6)$（ $\lVert \mathbf{q} \rVert_2 = \sqrt{4+9+36} = 7$），資料庫中有三個候選特徵向量，設定餘弦相似度門檻 $\tau = 0.90$：
 
 | 比對對象 | 向量 $\mathbf{v}$ | $\lVert \mathbf{v} \rVert_2$ | 內積 $\mathbf{q}\cdot\mathbf{v}$ | Cosine Similarity | $L_1$ 距離 | $L_2$ 距離 | 依 Cosine 門檻 $0.90$ 判定 |
 |---|---|---|---|---|---|---|---|
@@ -245,7 +248,7 @@
 | 同一人（長度放大 2 倍） | $2\mathbf{s} = (6, 4, 12)$ | $14$ | $96$ | $96/98 = 48/49 \approx \mathbf{0.9796}$ | $11$ | $\sqrt{53} \approx 7.2801$ | **同一人** |
 | 不同人 | $\mathbf{d} = (6, 3, 2)$ | $7$ | $33$ | $33/49 \approx \mathbf{0.6735}$ | $8$ | $\sqrt{32} \approx 5.6569$ | **不同人** |
 
-- **算例重點**：當特徵向量大小（norm）受到倍率縮放時（比較 $2\mathbf{s}$ 與 $\mathbf{d}$），未正規化的 $L_1$（$11 > 8$）與 $L_2$（$7.28 > 5.66$）會誤判 $2\mathbf{s}$ 比不同人還遠，而 **Cosine Similarity 維持完全不變（$0.9796$）**，正確識別為同一人。
+- **算例重點**：當特徵向量大小（norm）受到倍率縮放時（比較 $2\mathbf{s}$ 與 $\mathbf{d}$），未正規化的 $L_1$（ $11 > 8$）與 $L_2$（ $7.28 > 5.66$）會誤判 $2\mathbf{s}$ 比不同人還遠，而 **Cosine Similarity 維持完全不變（ $0.9796$）**，正確識別為同一人。
 
 ---
 
@@ -264,9 +267,9 @@
 
 📝 **補充公式與算例：雙眼水平旋轉對齊（2D Face Alignment）**
 
-在影像座標系（$x$ 向右、$y$ 向下）中，設左眼中心座標為 $(x_L, y_L)$、右眼中心座標為 $(x_R, y_R)$，兩眼連線與水平軸的夾角為：
+在影像座標系（ $x$ 向右、 $y$ 向下）中，設左眼中心座標為 $(x_L, y_L)$、右眼中心座標為 $(x_R, y_R)$，兩眼連線與水平軸的夾角為：
 $$\theta = \operatorname{atan2}(y_R - y_L,\; x_R - x_L)$$
-- **範例**：若左眼位於 $(100, 120)$、右眼位於 $(180, 140)$，則 $\Delta x = 80$、$\Delta y = 20$，傾斜角 $\theta = \operatorname{atan2}(20, 80) \approx 0.2450\text{ rad} \approx \mathbf{14.04^\circ}$（右眼較低，代表頭部順時針傾斜約 $14.04^\circ$）。以雙眼中點 $(140, 130)$ 為中心逆時針旋轉 $14.04^\circ$ 即可將雙眼拉平。
+- **範例**：若左眼位於 $(100, 120)$、右眼位於 $(180, 140)$，則 $\Delta x = 80$、 $\Delta y = 20$，傾斜角 $\theta = \operatorname{atan2}(20, 80) \approx 0.2450\text{ rad} \approx \mathbf{14.04^\circ}$（右眼較低，代表頭部順時針傾斜約 $14.04^\circ$）。以雙眼中點 $(140, 130)$ 為中心逆時針旋轉 $14.04^\circ$ 即可將雙眼拉平。
 
 ---
 

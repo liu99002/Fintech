@@ -75,7 +75,7 @@ $$\frac{dz}{dx}=\frac{dz}{dy}\cdot\frac{dy}{dx}$$
 
 $$\frac{du}{dx}=\frac{\partial u}{\partial y}\frac{dy}{dx}+\frac{\partial u}{\partial z}\frac{dz}{dx}$$
 
-特例：$h(y,z)=yz$ 時，上式變成 $g(x)f'(x)+f(x)g'(x)$，就是乘法律（17:07–18:32）。
+特例： $h(y,z)=yz$ 時，上式變成 $g(x)f'(x)+f(x)g'(x)$，就是乘法律（17:07–18:32）。
 
 ---
 
@@ -101,7 +101,7 @@ $$\frac{\partial o}{\partial\alpha}=\frac{\partial u}{\partial\alpha}\frac{\part
 
 $$\frac{\partial o}{\partial\beta}=\frac{\partial v}{\partial\beta}\frac{\partial o}{\partial v}=\frac{x}{\beta x+y}\cdot\frac{3v^2}{\gamma}$$
 
-📝 γ 直接出現在 output 節點：$\dfrac{\partial o}{\partial\gamma}=-\dfrac{u^2+v^3}{\gamma^2}$
+📝 γ 直接出現在 output 節點： $\dfrac{\partial o}{\partial\gamma}=-\dfrac{u^2+v^3}{\gamma^2}$
 
 ---
 
@@ -117,11 +117,11 @@ $$\frac{\partial o}{\partial\alpha}=\frac{\partial p}{\partial\alpha}\left(\frac
 
 **計算順序由後往前**（27:20–27:42）：
 
-1. 第 3 層的 input：$\dfrac{\partial o}{\partial u}=\ln v+\dfrac vu,\quad \dfrac{\partial o}{\partial v}=\dfrac uv+\ln u$
-2. 第 2 層的 input：$\dfrac{\partial o}{\partial p}=\dfrac{2p}{\gamma}\dfrac{\partial o}{\partial u}+q\dfrac{\partial o}{\partial v}$；📝 $\dfrac{\partial o}{\partial q}=\dfrac{3q^2}{\gamma}\dfrac{\partial o}{\partial u}+p\dfrac{\partial o}{\partial v}$
-3. 參數：$\dfrac{\partial o}{\partial\alpha}=y\,e^{\alpha y}\dfrac{\partial o}{\partial p}$；📝 $\dfrac{\partial o}{\partial\beta}=\dfrac{x}{\beta x+y}\dfrac{\partial o}{\partial q}$；📝 $\dfrac{\partial o}{\partial\gamma}=-\dfrac u\gamma\dfrac{\partial o}{\partial u}$
+1. 第 3 層的 input： $\dfrac{\partial o}{\partial u}=\ln v+\dfrac vu,\quad \dfrac{\partial o}{\partial v}=\dfrac uv+\ln u$
+2. 第 2 層的 input： $\dfrac{\partial o}{\partial p}=\dfrac{2p}{\gamma}\dfrac{\partial o}{\partial u}+q\dfrac{\partial o}{\partial v}$；📝 $\dfrac{\partial o}{\partial q}=\dfrac{3q^2}{\gamma}\dfrac{\partial o}{\partial u}+p\dfrac{\partial o}{\partial v}$
+3. 參數： $\dfrac{\partial o}{\partial\alpha}=y\,e^{\alpha y}\dfrac{\partial o}{\partial p}$；📝 $\dfrac{\partial o}{\partial\beta}=\dfrac{x}{\beta x+y}\dfrac{\partial o}{\partial q}$；📝 $\dfrac{\partial o}{\partial\gamma}=-\dfrac u\gamma\dfrac{\partial o}{\partial u}$
 
-📝 **數值例**（$x=y=1,\ \alpha=0,\ \beta=\gamma=1$，已用數值微分驗證）：
+📝 **數值例**（ $x=y=1,\ \alpha=0,\ \beta=\gamma=1$，已用數值微分驗證）：
 
 | 步驟 | 結果 |
 |---|---|
@@ -152,7 +152,7 @@ $$\underbrace{\frac{\partial o}{\partial x}}_{\text{current layer}}=\sum_i\under
 
 $$y=\sigma(x)=\frac1{1+e^{-x}}\Rightarrow y'=y(1-y)\qquad\qquad y=\tanh\frac x2=\frac{1-e^{-x}}{1+e^{-x}}\Rightarrow y'=\frac{(1+y)(1-y)}2$$
 
-工具是**除法律**：$\left(\dfrac fg\right)'=\dfrac{g f'-f g'}{g^2}$
+工具是**除法律**： $\left(\dfrac fg\right)'=\dfrac{g f'-f g'}{g^2}$
 
 📝 **Sigmoid 完整推導：** $f=1,\ g=1+e^{-x},\ g'=-e^{-x}$
 
@@ -190,12 +190,12 @@ $$\frac{\partial o}{\partial\alpha_{11}}=\frac{\partial y_1}{\partial\alpha_{11}
 | $\alpha_{11},\ \alpha_{12},\ \alpha_1$ | $\delta\beta_{11}y_1(1-y_1)\times(x_1,\ x_2,\ 1)$ |
 | $\alpha_{21},\ \alpha_{22},\ \alpha_2$ | $\delta\beta_{12}y_2(1-y_2)\times(x_1,\ x_2,\ 1)$ |
 
-📝 **數值例**（已用數值微分驗證）：$x=(1,2)$，$(\alpha_{11},\alpha_{12},\alpha_1)=(1,-1,1)$，$(\alpha_{21},\alpha_{22},\alpha_2)=(0.5,0.5,-1.5)$，$(\beta_{11},\beta_{12},\beta_1)=(2,-1,-0.5)$
+📝 **數值例**（已用數值微分驗證）： $x=(1,2)$， $(\alpha_{11},\alpha_{12},\alpha_1)=(1,-1,1)$， $(\alpha_{21},\alpha_{22},\alpha_2)=(0.5,0.5,-1.5)$， $(\beta_{11},\beta_{12},\beta_1)=(2,-1,-0.5)$
 
-- Forward：三個節點的加權和都是 0，所以 $y_1=y_2=o=0.5$，$\delta=0.25$
-- 對 $\beta_{11},\beta_{12},\beta_1$：$0.125,\ 0.125,\ 0.25$
-- 對 $\alpha_{11},\alpha_{12},\alpha_1$：$0.25\times2\times0.25=0.125$，再乘 $(1,2,1)$ 得 $0.125,\ 0.25,\ 0.125$
-- 對 $\alpha_{21},\alpha_{22},\alpha_2$：$0.25\times(-1)\times0.25=-0.0625$，得 $-0.0625,\ -0.125,\ -0.0625$
+- Forward：三個節點的加權和都是 0，所以 $y_1=y_2=o=0.5$， $\delta=0.25$
+- 對 $\beta_{11},\beta_{12},\beta_1$： $0.125,\ 0.125,\ 0.25$
+- 對 $\alpha_{11},\alpha_{12},\alpha_1$： $0.25\times2\times0.25=0.125$，再乘 $(1,2,1)$ 得 $0.125,\ 0.25,\ 0.125$
+- 對 $\alpha_{21},\alpha_{22},\alpha_2$： $0.25\times(-1)\times0.25=-0.0625$，得 $-0.0625,\ -0.125,\ -0.0625$
 
 ---
 
@@ -207,7 +207,7 @@ $y_1$ 會經過 $z_1$ 和 $z_2$ 兩條路徑影響 o：
 
 $$\frac{\partial o}{\partial y_1}=\frac{\partial z_1}{\partial y_1}\frac{\partial o}{\partial z_1}+\frac{\partial z_2}{\partial y_1}\frac{\partial o}{\partial z_2}$$
 
-📝 展開（$\beta_{ij}$：$y_j\to z_i$；$\gamma_{1i}$：$z_i\to o$）：
+📝 展開（ $\beta_{ij}$： $y_j\to z_i$； $\gamma_{1i}$： $z_i\to o$）：
 
 $$\frac{\partial o}{\partial y_1}=z_1(1-z_1)\beta_{11}\cdot o(1-o)\gamma_{11}+z_2(1-z_2)\beta_{21}\cdot o(1-o)\gamma_{12}$$
 
@@ -221,7 +221,7 @@ $$\frac{\partial o}{\partial y_1}=z_1(1-z_1)\beta_{11}\cdot o(1-o)\gamma_{11}+z_
 
 $x_{i+1}=\sigma(\alpha_{i+1}x_i+\beta_{i+1})$ 一路串下去：
 
-1. 算幾不等式：$\sqrt{y(1-y)}\le\dfrac{y+(1-y)}2=\dfrac12$，所以 sigmoid 的 $y'=y(1-y)\le\dfrac14$
+1. 算幾不等式： $\sqrt{y(1-y)}\le\dfrac{y+(1-y)}2=\dfrac12$，所以 sigmoid 的 $y'=y(1-y)\le\dfrac14$
 2. $\dfrac{\partial x_4}{\partial x_1}=x_2(1-x_2)\alpha_2\cdot x_3(1-x_3)\alpha_3\cdot x_4(1-x_4)\alpha_4\le\dfrac{1}{4^3}\alpha_2\alpha_3\alpha_4$
 3. 串 n 層就有 $1/4^n$：越靠近 input 的層，gradient 越小，幾乎學不動。
 
@@ -246,11 +246,11 @@ $x_{i+1}=\sigma(\alpha_{i+1}x_i+\beta_{i+1})$ 一路串下去：
 | c | $\ln(1+e^x)$ | $\frac{e^x}{1+e^x}$ | $1-e^{-y}$ |
 | d | $\frac{x}{1+\lvert x\rvert}$ | $\frac1{(1+\lvert x\rvert)^2}$ | $(1-\lvert y\rvert)^2$ |
 
-- **c：** $e^y=1+e^x$，所以 $e^x=e^y-1$，$y'=\dfrac{e^y-1}{e^y}=1-e^{-y}$。
+- **c：** $e^y=1+e^x$，所以 $e^x=e^y-1$， $y'=\dfrac{e^y-1}{e^y}=1-e^{-y}$。
 - **d：** $\lvert y\rvert=\dfrac{\lvert x\rvert}{1+\lvert x\rvert}$，所以 $1-\lvert y\rvert=\dfrac1{1+\lvert x\rvert}$，平方就是 $y'$。
 
 📝 **第二題解答：由 sigmoid 推 tanh(x/2)**
 
 1. $\tanh\dfrac x2=\dfrac{1-e^{-x}}{1+e^{-x}}=\dfrac{2-(1+e^{-x})}{1+e^{-x}}=2\sigma(x)-1$
 2. 令 $t=2\sigma-1$，則 $t'=2\sigma'=2\sigma(1-\sigma)$
-3. 代回 $\sigma=\dfrac{1+t}2$：$t'=2\cdot\dfrac{1+t}2\cdot\dfrac{1-t}2=\dfrac{(1+t)(1-t)}2$，和 p.11 一致。
+3. 代回 $\sigma=\dfrac{1+t}2$： $t'=2\cdot\dfrac{1+t}2\cdot\dfrac{1-t}2=\dfrac{(1+t)(1-t)}2$，和 p.11 一致。

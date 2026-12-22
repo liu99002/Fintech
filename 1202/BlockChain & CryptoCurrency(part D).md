@@ -198,7 +198,7 @@ $$\mathbf A=\begin{pmatrix}3&5\\7&2\end{pmatrix},\quad \mathbf s=\begin{pmatrix}
 - 反矩陣：det = 6 − 35 = −29 ≡ 5，5⁻¹ ≡ 7，所以 $\mathbf A^{-1}\equiv7\begin{pmatrix}2&-5\\-7&3\end{pmatrix}$
 - 用正確的 t = (11, 16) 去解 → s = **(2, 1)** ✓
 - 加上 e = (1, 0)，t = (12, 16)，直接去解 → **(16, 3)**，和真正的 s 完全不同。
-- 原因：$\mathbf A^{-1}\mathbf t=\mathbf s+\mathbf A^{-1}\mathbf e$。e 很小，但乘上 $\mathbf A^{-1}$ 再 mod q 之後，就變得像亂數一樣。
+- 原因： $\mathbf A^{-1}\mathbf t=\mathbf s+\mathbf A^{-1}\mathbf e$。e 很小，但乘上 $\mathbf A^{-1}$ 再 mod q 之後，就變得像亂數一樣。
 
 ### 5.3 正式定義（p.11）｜1:11:22–1:11:40
 
@@ -234,11 +234,11 @@ $$\mathbf A=\begin{pmatrix}3&5\\7&2\end{pmatrix},\quad \mathbf s=\begin{pmatrix}
 - 第一列：0·0 + 6·1 + 2·1 + 1·1 + 1 = 10 ≡ 3 ✓
 - 四列結果是 (3, 4, 1, 5)，和投影片相同。
 
-**Ring-LWE**（$x^4=-1$）：a = 6x³ + 2x² + 4x，s = x³，e = x³ + x² + 1
+**Ring-LWE**（ $x^4=-1$）：a = 6x³ + 2x² + 4x，s = x³，e = x³ + x² + 1
 - a·s = 6x⁶ + 2x⁵ + 4x⁴ = −6x² − 2x − 4 ≡ x² + 5x + 3
 - 加上 e：x³ + 2x² + 5x + 4 ✓
 
-**Module-LWE**（$x^2=-1$）：s = (x, x + 1)，e = (x + 1, x)
+**Module-LWE**（ $x^2=-1$）：s = (x, x + 1)，e = (x + 1, x)
 - 第二列：
   - (3x + 5)·x = 3x² + 5x ≡ 5x + 4
   - (4x + 3)(x + 1) = 4x² + 7x + 3 ≡ 6

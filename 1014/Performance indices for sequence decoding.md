@@ -21,7 +21,7 @@
 | 優先 | 投影片 | 要會什麼 | 老師原話／出處（影片時間） |
 |---|---|---|---|
 | ★★ | p.4 🔴 | 寫出 **WER、CER、MER** 的中英文切分單位定義，並對純中文與中英混合（Mix-code）ASR 句子正確計算三種錯誤率 | 投影片右上角標有 `Quiz!`；「算這些 error rate 因為使用的單位不一樣，算出的結果也不一樣」（07:14–07:20） |
-| ★ | p.3 | 寫出 **WER 與 Accuracy 公式**（含 $D, I, S, N$ 意義）、說明為何 **Accuracy 可能為負**、理解以 **Edit Distance（DP）** 求解及其對稱性 $ed(x, y) = ed(y, x)$ | 「WER 的定義是 $D$ 叫 Deletion、$I$ 叫 Insertion、$S$ 叫 Substitution……除以 $N$ 就是標準答案的長度……Accuracy 就 $1 - \text{WER}$」（01:34–02:57）；「accuracy 會變成負數」（05:06）；「Edit distance 是 symmetric」（04:17） |
+| ★ | p.3 | 寫出 **WER 與 Accuracy 公式**（含 $D, I, S, N$ 意義）、說明為何 **Accuracy 可能為負**、理解以 **Edit Distance（DP）** 求解及其對稱性 $ed(x, y) = ed(y, x)$ | 「WER 的定義是 $D$ 叫 Deletion、 $I$ 叫 Insertion、 $S$ 叫 Substitution……除以 $N$ 就是標準答案的長度……Accuracy 就 $1 - \text{WER}$」（01:34–02:57）；「accuracy 會變成負數」（05:06）；「Edit distance 是 symmetric」（04:17） |
 | ★ | p.5 | p.4 `Quiz!` 題型的直接練習：計算中英混合句的 CER、WER、MER，並留意嚴格字元比對下的異體字差異（`台` vs `臺`） | 「你可以算 CER、WER、算 MER，你可以自己去試看看，看算出來跟這邊的答案一不一樣」（15:36–15:41） |
 
 ---
@@ -42,7 +42,7 @@
 
 ![p.3 Accuracy of Sequence Decoding in ASR](img/perf_seq/p03.png)
 
-> 老師：「定義是 $D$ 叫 Deletion 就是刪除，$I$ 叫 Insertion 就是插入，$S$ 叫 Substitution 叫置換或者是代換；那這些個數除以 $N$，$N$ 就是你標準答案的長度……我們定義 Accuracy 就 $1 - \text{WER}$ 就是我們的準確度。」（01:38–02:57）
+> 老師：「定義是 $D$ 叫 Deletion 就是刪除， $I$ 叫 Insertion 就是插入， $S$ 叫 Substitution 叫置換或者是代換；那這些個數除以 $N$， $N$ 就是你標準答案的長度……我們定義 Accuracy 就 $1 - \text{WER}$ 就是我們的準確度。」（01:38–02:57）
 
 ### 2.1 WER 與 Accuracy 公式
 
@@ -59,7 +59,7 @@ $$\mathrm{WER} = \frac{D + I + S}{N}, \qquad \mathrm{Accuracy} = 1 - \mathrm{WER
 
 ### 2.2 投影片算例（英文 ASR）
 
-- **標準答案（Human-labeled Transcript）**：`How are you today John`（$N = 5$ 個詞）
+- **標準答案（Human-labeled Transcript）**：`How are you today John`（ $N = 5$ 個詞）
 - **辨識結果（Speech Recognition Result）**：`How you a today Jones`（5 個詞）
 - **對齊與錯誤統計（依投影片標示）**：
   - `are` 被漏掉 → $D = 1$
@@ -80,7 +80,7 @@ $$\mathrm{WER} = \frac{1 + 1 + 1}{5} = 60\% \implies \mathrm{Accuracy} = 1 - 60\
 > 老師：「這個 WER 有時候會大於 1……就是你辨識出來它一直出現 hallucination，就錯了一堆字。比如說我的標準答案是『我到臺北』，那他辨識出來是『我到臺北北北北北北』一路北下去……這時候你的 WER 就會大於 1，這時候 Accuracy 1 減掉大於 1 的東西，Accuracy 會變成負數。」（04:34–05:06）
 
 📝 **補充推導（為何 Accuracy 會變負？）**：
-在標準答案（長度 $N$）與辨識結果的最佳對齊中，標準答案的每一個單位必屬於「正確比對（$C$）」、「刪除（$D$）」或「置換（$S$）」三者之一，因此恆滿足：
+在標準答案（長度 $N$）與辨識結果的最佳對齊中，標準答案的每一個單位必屬於「正確比對（ $C$）」、「刪除（ $D$）」或「置換（ $S$）」三者之一，因此恆滿足：
 
 $$C + D + S = N \implies D + S = N - C \le N$$
 
@@ -89,17 +89,17 @@ $$C + D + S = N \implies D + S = N - C \le N$$
 $$\mathrm{Accuracy} = 1 - \frac{D + I + S}{N} = 1 - \frac{(N - C) + I}{N} = \frac{C - I}{N}$$
 
 由上式可直接看出兩個重要結論：
-1. 若沒有插入錯誤（$I = 0$），則 $D + S \le N$，錯誤率必不超過 $100\%$，Accuracy 不會為負。
+1. 若沒有插入錯誤（ $I = 0$），則 $D + S \le N$，錯誤率必不超過 $100\%$，Accuracy 不會為負。
 2. **$\mathrm{Accuracy} < 0 \iff I > C$**（插入錯誤數嚴格大於正確比對數），也就是 ASR 產生大量幻覺（hallucination）多輸出許多字詞時才會發生。
 
 📝 **補充驗算算例（已用 Python 驗算）**：
 - **例 A（老師口頭幻覺範例，以字元計，04:46–05:06）**：
-  - Groundtruth：`我到臺北`（$N = 4$）
-  - ASR result：`我到臺北北北北北北`（多出 5 個「北」：$C = 4, D = 0, S = 0, I = 5$）
+  - Groundtruth：`我到臺北`（ $N = 4$）
+  - ASR result：`我到臺北北北北北北`（多出 5 個「北」： $C = 4, D = 0, S = 0, I = 5$）
   - $\mathrm{CER} = \dfrac{0 + 5 + 0}{4} = 125.0\% \implies \mathrm{Accuracy} = 1 - 125.0\% = \mathbf{-25.0\%}$（亦符合 $\frac{C - I}{N} = \frac{4 - 5}{4} = -25.0\%$）
 - **例 B（英文詞級幻覺範例）**：
-  - Groundtruth：`Hello world`（$N = 2$）
-  - ASR result：`Hello uh um world yeah`（$C = 2, D = 0, S = 0, I = 3$）
+  - Groundtruth：`Hello world`（ $N = 2$）
+  - ASR result：`Hello uh um world yeah`（ $C = 2, D = 0, S = 0, I = 3$）
   - $\mathrm{WER} = \dfrac{3}{2} = 150.0\% \implies \mathrm{Accuracy} = 1 - 150.0\% = \mathbf{-50.0\%}$
 
 ---
@@ -120,8 +120,8 @@ $$\mathrm{Accuracy} = 1 - \frac{D + I + S}{N} = 1 - \frac{(N - C) + I}{N} = \fra
 - **複雜度**：時間複雜度 $O(NM)$、空間複雜度 $O(NM)$（若僅需總距離、不需回溯個別 $D, I, S$，空間可降至 $O(\min(N, M))$）。面對長語音轉錄時呈平方級成長，故投影片指出「Computation intensive!」。
 
 📝 **補充手算 DP 表格算例（以 p.3 英文題為例，已用 Python 驗算）**：
-- 列（Row）＝ Groundtruth $x$：`How`, `are`, `you`, `today`, `John`（$N = 5$）
-- 欄（Col）＝ ASR result $y$：`How`, `you`, `a`, `today`, `Jones`（$M = 5$）
+- 列（Row）＝ Groundtruth $x$：`How`, `are`, `you`, `today`, `John`（ $N = 5$）
+- 欄（Col）＝ ASR result $y$：`How`, `you`, `a`, `today`, `Jones`（ $M = 5$）
 
 | $dp[i][j]$ | $\varepsilon$ | `How` | `you` | `a` | `today` | `Jones` |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -133,13 +133,13 @@ $$\mathrm{Accuracy} = 1 - \frac{D + I + S}{N} = 1 - \frac{(N - C) + I}{N} = \fra
 | `John` | 5 | 4 | 3 | 3 | 3 | **3** |
 
 - **粗體回溯路徑**（從右下角 $dp[5][5] = 3$ 回到左上角 $dp[0][0] = 0$，對應投影片圖示）：
-  1. $(0,0) \to (1,1)$：`How` = `How`（Match，$+0$）
-  2. $(1,1) \to (2,1)$：往下，刪 `are`（**$D = 1$**，$+1$）
-  3. $(2,1) \to (3,2)$：`you` = `you`（Match，$+0$）
-  4. $(3,2) \to (3,3)$：往右，插 `a`（**$I = 1$**，$+1$）
-  5. $(3,3) \to (4,4)$：`today` = `today`（Match，$+0$）
-  6. $(4,4) \to (5,5)$：`John` → `Jones`（**$S = 1$**，$+1$）
-- 得 $ed(x, y) = dp[5][5] = 3$，$\mathrm{WER} = 3 / 5 = 60\%$，$\mathrm{Accuracy} = 40\%$。
+  1. $(0,0) \to (1,1)$：`How` = `How`（Match， $+0$）
+  2. $(1,1) \to (2,1)$：往下，刪 `are`（**$D = 1$**， $+1$）
+  3. $(2,1) \to (3,2)$：`you` = `you`（Match， $+0$）
+  4. $(3,2) \to (3,3)$：往右，插 `a`（**$I = 1$**， $+1$）
+  5. $(3,3) \to (4,4)$：`today` = `today`（Match， $+0$）
+  6. $(4,4) \to (5,5)$：`John` → `Jones`（**$S = 1$**， $+1$）
+- 得 $ed(x, y) = dp[5][5] = 3$， $\mathrm{WER} = 3 / 5 = 60\%$， $\mathrm{Accuracy} = 40\%$。
   （註：另一條最短路徑走主對角線 $(1,1)\to(2,2)\to(3,3)\to(4,4)\to(5,5)$，得 $S=3, D=0, I=0$，總和仍為 $3$。）
 
 ---
@@ -152,11 +152,11 @@ $$ed(x, y) = ed(y, x)$$
 
 - 老師講解算例時常以「將辨識結果改回標準答案（ASR → Groundtruth）」的方向敘述（例如 03:13–03:28、11:12–11:21），此時 $I$ 與 $D$ 的名稱會與「Groundtruth → ASR」方向互換，但分子 $D + I + S = ed(x, y)$ 完全不變。
 
-📝 **考題易錯提醒（$ed$ 對稱，但 WER／CER／MER 不對稱！）**：
-雖然分子 $ed(x, y) = ed(y, x)$ 對稱，但錯誤率的分母固定為 **標準答案的長度 $N = \lvert x \rvert$**。只要標準答案與辨識結果長度不同（$\lvert x \rvert \neq \lvert y \rvert$），將兩者對調會算出不同的錯誤率！
-- 以 p.4 第二題 MER 為例：Groundtruth 有 6 個單位、ASR 有 7 個單位，$ed = 3$。
-  - 正確（分母為 Groundtruth）：$\mathrm{MER} = 3 / 6 = 50.0\%$
-  - 誤把分母代成 ASR 長度：$3 / 7 \approx 42.9\%$（**錯誤**）
+📝 **考題易錯提醒（ $ed$ 對稱，但 WER／CER／MER 不對稱！）**：
+雖然分子 $ed(x, y) = ed(y, x)$ 對稱，但錯誤率的分母固定為 **標準答案的長度 $N = \lvert x \rvert$**。只要標準答案與辨識結果長度不同（ $\lvert x \rvert \neq \lvert y \rvert$），將兩者對調會算出不同的錯誤率！
+- 以 p.4 第二題 MER 為例：Groundtruth 有 6 個單位、ASR 有 7 個單位， $ed = 3$。
+  - 正確（分母為 Groundtruth）： $\mathrm{MER} = 3 / 6 = 50.0\%$
+  - 誤把分母代成 ASR 長度： $3 / 7 \approx 42.9\%$（**錯誤**）
 
 ---
 
@@ -188,11 +188,11 @@ $$\text{Error Rate} = \frac{D + I + S}{N} = \frac{ed(\text{Groundtruth tokens},\
 - **Groundtruth**：`先` `填` `表格` `再` `打` `疫苗`（橘色底線標示分詞：共 6 詞、8 字）
 - **ASR result**：`鮮甜` `表格` `再` `打` `疫苗`（橘色底線標示分詞：共 5 詞、8 字）
 
-| 指標 | Groundtruth 切分（$N$） | ASR 切分 | 編輯操作（GT → ASR） | 錯誤率（已 Python 驗算） |
+| 指標 | Groundtruth 切分（ $N$） | ASR 切分 | 編輯操作（GT → ASR） | 錯誤率（已 Python 驗算） |
 |---|---|---|---|---|
-| **CER** | `先,填,表,格,再,打,疫,苗`（$N = 8$） | `鮮,甜,表,格,再,打,疫,苗` | `先`→`鮮`（S）、`填`→`甜`（S），共 $S = 2$ | $\dfrac{2}{8} = \mathbf{25.0\%}$ |
-| **WER** | `先,填,表格,再,打,疫苗`（$N = 6$） | `鮮甜,表格,再,打,疫苗` | `先`→`鮮甜`（S）、刪 `填`（D），共 $S = 1, D = 1$ | $\dfrac{1 + 1}{6} = \mathbf{33.3\%}$ |
-| 📝 **MER** | 同 CER（純中文皆以字元計，$N = 8$） | 同 CER | 同 CER（$S = 2$） | $\dfrac{2}{8} = \mathbf{25.0\%}$ |
+| **CER** | `先,填,表,格,再,打,疫,苗`（ $N = 8$） | `鮮,甜,表,格,再,打,疫,苗` | `先`→`鮮`（S）、`填`→`甜`（S），共 $S = 2$ | $\dfrac{2}{8} = \mathbf{25.0\%}$ |
+| **WER** | `先,填,表格,再,打,疫苗`（ $N = 6$） | `鮮甜,表格,再,打,疫苗` | `先`→`鮮甜`（S）、刪 `填`（D），共 $S = 1, D = 1$ | $\dfrac{1 + 1}{6} = \mathbf{33.3\%}$ |
+| 📝 **MER** | 同 CER（純中文皆以字元計， $N = 8$） | 同 CER | 同 CER（ $S = 2$） | $\dfrac{2}{8} = \mathbf{25.0\%}$ |
 
 ---
 
@@ -201,11 +201,11 @@ $$\text{Error Rate} = \frac{D + I + S}{N} = \frac{ed(\text{Groundtruth tokens},\
 - **Groundtruth**：`我` `有` `點` `喜歡` `iPhone`（投影片橘線斷詞：`我` / `有` / `點` / `喜歡` / `iPhone`）
 - **ASR result**：`我` `優點` `喜歡` `哀` `鳳`（投影片橘線斷詞：`我` / `優點` / `喜歡` / `哀` / `鳳`）
 
-| 指標 | Groundtruth 切分（$N$） | ASR 切分 | 編輯操作（GT → ASR） | 錯誤率（已 Python 驗算） |
+| 指標 | Groundtruth 切分（ $N$） | ASR 切分 | 編輯操作（GT → ASR） | 錯誤率（已 Python 驗算） |
 |---|---|---|---|---|
-| **CER** | `我,有,點,喜,歡,i,P,h,o,n,e`（$N = 11$） | `我,優,點,喜,歡,哀,鳳`（7 字元） | `有`→`優`（1S）；`i,P,h,o,n,e`→`哀,鳳`（2S + 4D = 6）；共 $S=3, D=4$ | $\dfrac{7}{11} \approx \mathbf{63.6\%}$ |
-| **WER** | `我,有,點,喜歡,iPhone`（$N = 5$） | `我,優點,喜歡,哀,鳳`（5 詞） | `有,點`→`優點`（1S + 1D = 2）；`iPhone`→`哀,鳳`（1S + 1I = 2）；共 4 次 | $\dfrac{4}{5} = \mathbf{80.0\%}$ |
-| **MER** | `我,有,點,喜,歡,iPhone`（$N = 6$） | `我,優,點,喜,歡,哀,鳳`（7 單位） | `有`→`優`（1S）；`iPhone`→`哀,鳳`（1S + 1I = 2）；共 $S=2, I=1$ | $\dfrac{3}{6} = \mathbf{50.0\%}$ |
+| **CER** | `我,有,點,喜,歡,i,P,h,o,n,e`（ $N = 11$） | `我,優,點,喜,歡,哀,鳳`（7 字元） | `有`→`優`（1S）；`i,P,h,o,n,e`→`哀,鳳`（2S + 4D = 6）；共 $S=3, D=4$ | $\dfrac{7}{11} \approx \mathbf{63.6\%}$ |
+| **WER** | `我,有,點,喜歡,iPhone`（ $N = 5$） | `我,優點,喜歡,哀,鳳`（5 詞） | `有,點`→`優點`（1S + 1D = 2）；`iPhone`→`哀,鳳`（1S + 1I = 2）；共 4 次 | $\dfrac{4}{5} = \mathbf{80.0\%}$ |
+| **MER** | `我,有,點,喜,歡,iPhone`（ $N = 6$） | `我,優,點,喜,歡,哀,鳳`（7 單位） | `有`→`優`（1S）；`iPhone`→`哀,鳳`（1S + 1I = 2）；共 $S=2, I=1$ | $\dfrac{3}{6} = \mathbf{50.0\%}$ |
 
 > 📝 **細節註記**：
 > 1. **口誤更正**：影片 `11:27` 處老師口頭把 $7/11$ 唸成「63.3%」，實為 $7/11 = 63.636\ldots\% \approx \mathbf{63.6\%}$（投影片 p.4 上印的是正確的 `63.6%`）。
@@ -213,7 +213,7 @@ $$\text{Error Rate} = \frac{D + I + S}{N} = \frac{ed(\text{Groundtruth tokens},\
 > 3. **影片方向說明**：老師講 CER 時由 ASR 轉回 Groundtruth，故說「2 次 substitution 加上 4 次 insertion」（11:12–11:21），與表格中 GT → ASR 方向的「2 次 S + 4 次 D」總數皆為 $6$（加上 `有`↔`優` 的 $1$ 共 $7$）。
 
 📝 **補充手算 DP 表格算例（p.4 例二 MER，已用 Python 驗算）**：
-列（Row）＝ Groundtruth（$N = 6$），欄（Col）＝ ASR result（$M = 7$）：
+列（Row）＝ Groundtruth（ $N = 6$），欄（Col）＝ ASR result（ $M = 7$）：
 
 | $dp[i][j]$ | $\varepsilon$ | `我` | `優` | `點` | `喜` | `歡` | `哀` | `鳳` |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -251,15 +251,15 @@ $$\text{Error Rate} = \frac{D + I + S}{N} = \frac{ed(\text{Groundtruth tokens},\
 
 - **Groundtruth**：`Typhoon 不 要 來 台灣`
 - **ASR result**：`颱風 不 要 來 臺灣`
-- **投影片給定答案**：$\mathrm{CER} = \dfrac{2}{3}$（$\dfrac{8}{12}$ originally）、$\mathrm{WER} = \dfrac{2}{5}$、$\mathrm{MER} = \dfrac{1}{2}$（$\dfrac{3}{6}$ originally）
+- **投影片給定答案**： $\mathrm{CER} = \dfrac{2}{3}$（ $\dfrac{8}{12}$ originally）、 $\mathrm{WER} = \dfrac{2}{5}$、 $\mathrm{MER} = \dfrac{1}{2}$（ $\dfrac{3}{6}$ originally）
 
 > 📝 **關鍵考場陷阱提醒（`台` vs `臺` 異體字）**：
 > 請仔細觀察投影片最後兩個字——標準答案是「**台**灣」，而辨識結果是「**臺**灣」！在嚴格字元比對（未做異體字正規化）下，`台` $\neq$ `臺`，會在 CER、WER、MER 三個指標中**各多計 1 次 Substitution**！老師在影片結尾並未特別點破此處，若作答時漏看會直接少算 1 個錯誤。
 
 ### 📝 完整逐項驗算（已用 Python 驗算）
 
-| 指標 | Groundtruth 切分（$N$） | ASR 切分 | 編輯操作（GT → ASR） | 嚴格比對結果（符合投影片） | 若視為 `台`＝`臺`（比較用） |
+| 指標 | Groundtruth 切分（ $N$） | ASR 切分 | 編輯操作（GT → ASR） | 嚴格比對結果（符合投影片） | 若視為 `台`＝`臺`（比較用） |
 |---|---|---|---|---|---|
-| **CER** | `T,y,p,h,o,o,n,不,要,來,台,灣`（$N = 12$） | `颱,風,不,要,來,臺,灣`（7 字元） | `Typhoon`(7)→`颱風`(2)：2S + 5D = **7**；`台`→`臺`：**1S**；合計 $S=3, D=5$（共 8） | $\dfrac{8}{12} = \mathbf{\dfrac{2}{3}} \approx 66.7\%$ | $\dfrac{7}{12} \approx 58.3\%$ |
-| **WER** | `Typhoon,不,要,來,台灣`（$N = 5$，依空白斷詞） | `颱風,不,要,來,臺灣`（5 詞） | `Typhoon`→`颱風`（**1S**）；`台灣`→`臺灣`（**1S**）；合計 $S = 2$ | $\mathbf{\dfrac{2}{5}} = 40.0\%$ | $\dfrac{1}{5} = 20.0\%$ |
-| **MER** | `Typhoon,不,要,來,台,灣`（$N = 6$） | `颱,風,不,要,來,臺,灣`（7 單位） | `Typhoon`(1)→`颱,風`(2)：1S + 1I = **2**；`台`→`臺`：**1S**；合計 $S=2, I=1$（共 3） | $\dfrac{3}{6} = \mathbf{\dfrac{1}{2}} = 50.0\%$ | $\dfrac{2}{6} = \dfrac{1}{3} \approx 33.3\%$ |
+| **CER** | `T,y,p,h,o,o,n,不,要,來,台,灣`（ $N = 12$） | `颱,風,不,要,來,臺,灣`（7 字元） | `Typhoon`(7)→`颱風`(2)：2S + 5D = **7**；`台`→`臺`：**1S**；合計 $S=3, D=5$（共 8） | $\dfrac{8}{12} = \mathbf{\dfrac{2}{3}} \approx 66.7\%$ | $\dfrac{7}{12} \approx 58.3\%$ |
+| **WER** | `Typhoon,不,要,來,台灣`（ $N = 5$，依空白斷詞） | `颱風,不,要,來,臺灣`（5 詞） | `Typhoon`→`颱風`（**1S**）；`台灣`→`臺灣`（**1S**）；合計 $S = 2$ | $\mathbf{\dfrac{2}{5}} = 40.0\%$ | $\dfrac{1}{5} = 20.0\%$ |
+| **MER** | `Typhoon,不,要,來,台,灣`（ $N = 6$） | `颱,風,不,要,來,臺,灣`（7 單位） | `Typhoon`(1)→`颱,風`(2)：1S + 1I = **2**；`台`→`臺`：**1S**；合計 $S=2, I=1$（共 3） | $\dfrac{3}{6} = \mathbf{\dfrac{1}{2}} = 50.0\%$ | $\dfrac{2}{6} = \dfrac{1}{3} \approx 33.3\%$ |

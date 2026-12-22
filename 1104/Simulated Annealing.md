@@ -76,7 +76,7 @@ $$h(\Delta E,T)=\frac{1}{1+\exp\left(\dfrac{\Delta E}{cT}\right)},\qquad \Delta 
 
 📝 **更正：** 老師說 T 變小時「h 逼近 0」（6:21–6:42），這**只在 ΔE > 0 時成立**。ΔE < 0 時 $\exp(\Delta E/cT)\to0$，所以 **h 會逼近 1**。
 
-📝 **數值表（$c=1$，已用 Python 驗算）：**
+📝 **數值表（ $c=1$，已用 Python 驗算）：**
 
 | | $T=10$ | $T=1$ | $T=0.1$ |
 |---|---|---|---|
@@ -98,7 +98,7 @@ $$h(\Delta E,T)=\frac{1}{1+\exp\left(\dfrac{\Delta E}{cT}\right)},\qquad \Delta 
 3. 以機率 $h(\Delta E,T)$ 接受 $x_{new}$；不接受就留在原地。
 4. 降低 T，回到步驟 2，直到 T 夠低或達到停止條件。
 
-📝 步驟 3 的實作：產生 $[0,1]$ 的亂數 r，$r<h$ 就接受。
+📝 步驟 3 的實作：產生 $[0,1]$ 的亂數 r， $r<h$ 就接受。
 
 ---
 
@@ -117,7 +117,7 @@ $$h(\Delta E,T)=\frac{1}{1+\exp\left(\dfrac{\Delta E}{cT}\right)},\qquad \Delta 
 **判斷最佳解：**
 
 - **有交叉，一定不是最佳解。** 沒有交叉，也**不保證**是最佳解（14:05）。
-- 📝 證明：線段 AB 和 CD 交叉於 P。改走 AC 和 BD，由三角不等式得 $AC<AP+PC$、$BD<BP+PD$，相加得 $AC+BD<AB+CD$，路徑變短。Inversion 做的就是這種改接。
+- 📝 證明：線段 AB 和 CD 交叉於 P。改走 AC 和 BD，由三角不等式得 $AC<AP+PC$、 $BD<BP+PD$，相加得 $AC+BD<AB+CD$，路徑變短。Inversion 做的就是這種改接。
 
 Move set 要依問題設計，而且要有意義，亂定義的話效果會很差（13:01）。
 

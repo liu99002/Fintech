@@ -34,7 +34,7 @@
 | | 離散（Discrete） | 連續（Continuous） |
 |---|---|---|
 | 值 | 有限個或可數個 | 任意實數 |
-| 機率表示 | Discrete Probability Distribution（機率質量函數） | **PDF**（Probability Density Function，機率密度函數）$f(x)$ |
+| 機率表示 | Discrete Probability Distribution（機率質量函數） | **PDF**（Probability Density Function，機率密度函數） $f(x)$ |
 | 總和為 1 | $\sum_i p(x_i)=1$ | $\int_{-\infty}^{\infty}f(x)\,dx=1$（曲線下面積為 1） |
 | 期望值 | $E(X)=\sum_{i=1}^{N}p(x_i)\,x_i$ | $E(X)=\int_{-\infty}^{\infty}x\,f(x)\,dx$ |
 
@@ -72,7 +72,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 機率（/36） | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
 
-$E=7$，$V=\frac{35}{6}$。也可以用第 2 節的公式：一顆骰子 $\mu=3.5$、$\sigma^2=\frac{35}{12}$，兩顆**獨立**相加，平均 $3.5+3.5=7$，變異數 $\frac{35}{12}+\frac{35}{12}=\frac{35}{6}$。
+$E=7$， $V=\frac{35}{6}$。也可以用第 2 節的公式：一顆骰子 $\mu=3.5$、 $\sigma^2=\frac{35}{12}$，兩顆**獨立**相加，平均 $3.5+3.5=7$，變異數 $\frac{35}{12}+\frac{35}{12}=\frac{35}{6}$。
 
 ---
 
@@ -88,7 +88,7 @@ $E=7$，$V=\frac{35}{6}$。也可以用第 2 節的公式：一顆骰子 $\mu=3.
 | 變異數（Variance） | $\sigma_X^2=V(X)=E\big((X-\mu_X)^2\big)=E(X^2)-\mu_X^2$ |
 | 共變異數（Covariance） | $\sigma_{XY}=\sigma_{YX}=E\big((X-\mu_X)(Y-\mu_Y)\big)=E(XY)-\mu_X\mu_Y$ |
 
-**推導 $V(X)=E(X^2)-\mu_X^2$**（08:55–09:53）：$E$ 是**線性運算子**，可以拆開，而且 $\mu_X$ 是常數。
+**推導 $V(X)=E(X^2)-\mu_X^2$**（08:55–09:53）： $E$ 是**線性運算子**，可以拆開，而且 $\mu_X$ 是常數。
 
 $$
 \begin{aligned}
@@ -124,9 +124,9 @@ $$
 
 - **平均是線性的**，直接相加。
 - **變異數不是**，多了一項共變異數 $2ab\,\sigma_{XY}$。
-- 📝 X、Y 獨立時 $\sigma_{XY}=0$，變異數才可以直接相加：$a^2\sigma_X^2+b^2\sigma_Y^2$。0923 Sharpe ratio 的 $\sigma_y^2=252\sigma_d^2$ 就是用這個。
+- 📝 X、Y 獨立時 $\sigma_{XY}=0$，變異數才可以直接相加： $a^2\sigma_X^2+b^2\sigma_Y^2$。0923 Sharpe ratio 的 $\sigma_y^2=252\sigma_d^2$ 就是用這個。
 
-📝 **容易錯的地方：** $V(X-Y)=\sigma_X^2+\sigma_Y^2-2\sigma_{XY}$（$a=1$、$b=-1$）。獨立時是 $\sigma_X^2+\sigma_Y^2$，變異數是**相加**，不是相減。
+📝 **容易錯的地方：** $V(X-Y)=\sigma_X^2+\sigma_Y^2-2\sigma_{XY}$（ $a=1$、 $b=-1$）。獨立時是 $\sigma_X^2+\sigma_Y^2$，變異數是**相加**，不是相減。
 
 ---
 
@@ -151,7 +151,7 @@ $$
 每一步的理由：
 
 1. 變異數的定義。
-2. 平均是線性的：$E(aX+bY)=a\mu_X+b\mu_Y$。
+2. 平均是線性的： $E(aX+bY)=a\mu_X+b\mu_Y$。
 3. 重新分組。
 4. 展開平方 $(u+v)^2=u^2+v^2+2uv$。
 5. $E$ 是線性運算子，常數可以提出來。
@@ -165,18 +165,18 @@ $$
 $$
 
 - 老師說可以用 **Cauchy–Schwarz 不等式**證明範圍（14:51–15:01）。
-- 📝 老師在 16:51 口述成「σX 加上 σY 乘上 ρXY」，應該是**相乘**：$\sigma_{XY}=\sigma_X\sigma_Y\rho_{XY}$。
+- 📝 老師在 16:51 口述成「σX 加上 σY 乘上 ρXY」，應該是**相乘**： $\sigma_{XY}=\sigma_X\sigma_Y\rho_{XY}$。
 
 📝 **證明 $-1\le\rho_{XY}\le1$（兩種方法）：**
 
-1. **Cauchy–Schwarz：** $\lvert E(UV)\rvert\le\sqrt{E(U^2)E(V^2)}$。取 $U=X-\mu_X$、$V=Y-\mu_Y$，得到 $\lvert\sigma_{XY}\rvert\le\sigma_X\sigma_Y$。
-2. **變異數不可能是負的：** 令 $U=\frac{X}{\sigma_X}$、$V=\frac{Y}{\sigma_Y}$，代入本頁的公式：
+1. **Cauchy–Schwarz：** $\lvert E(UV)\rvert\le\sqrt{E(U^2)E(V^2)}$。取 $U=X-\mu_X$、 $V=Y-\mu_Y$，得到 $\lvert\sigma_{XY}\rvert\le\sigma_X\sigma_Y$。
+2. **變異數不可能是負的：** 令 $U=\frac{X}{\sigma_X}$、 $V=\frac{Y}{\sigma_Y}$，代入本頁的公式：
    $$
    0\le V(U\pm V)=1+1\pm2\rho_{XY}=2(1\pm\rho_{XY})
    $$
    所以 $1+\rho_{XY}\ge0$ 而且 $1-\rho_{XY}\ge0$，也就是 $-1\le\rho_{XY}\le1$。
 
-📝 **算例（投資組合的預告）：** 兩支股票報酬的標準差 $\sigma_X=0.2$、$\sigma_Y=0.1$，資金 60% 放 X、40% 放 Y（$a=0.6$、$b=0.4$）。
+📝 **算例（投資組合的預告）：** 兩支股票報酬的標準差 $\sigma_X=0.2$、 $\sigma_Y=0.1$，資金 60% 放 X、40% 放 Y（ $a=0.6$、 $b=0.4$）。
 
 $$
 \sigma_P^2=0.36(0.04)+0.16(0.01)+2(0.6)(0.4)(0.2)(0.1)\rho=0.016+0.0096\rho
@@ -191,4 +191,4 @@ $$
 
 - $\rho=1$ 時 $\sigma_P=0.6(0.2)+0.4(0.1)=0.16$，就是標準差的加權平均。
 - **$\rho$ 越小，組合的風險越低**，這就是分散投資的原理，也是 Portfolio Optimization 的出發點。
-- 這些數字都用 Python 算過，$\rho=-0.5$ 的情況也用模擬驗證過。
+- 這些數字都用 Python 算過， $\rho=-0.5$ 的情況也用模擬驗證過。

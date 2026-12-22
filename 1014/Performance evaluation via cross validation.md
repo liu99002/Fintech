@@ -28,7 +28,7 @@
 | ★★ | p.8 🔴 | 舉出標準三切分的實務應用情境（作業／競賽由老師保管隱藏測試集；股價預測以歷史資料切訓練／驗證、未來資料當測試集） | 投影片有 `Quiz!` 標籤於第一段旁，影片另舉多項式擬合與台積電股價預測說明（09:50–13:00） |
 | ★★ | p.21 🔴 | 說明 $M$-fold Cross Validation 的切分與輪轉流程，並能寫出或計算 $RR_{\text{inside}}$ 與 $RR_{\text{outside}}$ 公式 | 投影片有 `Quiz!` 標籤指向「Data partitioning」（24:46–25:31） |
 | ★★ | p.24 🔴 | 定義分層切分（Stratified partitioning）並說明為何重要（各折維持與原資料集最接近的類別比例，避免單折缺漏少數類導致評估不穩定） | 投影片有 `Quiz!` 標籤於「Stratified partitioning」旁（26:24–27:57） |
-| ★★ | p.25 🔴 | 說明 LOOCV（$m=n$）的概念，寫出 $RR_{\text{inside}}$（分母為 $n(n-1)$）與 $RR_{\text{outside}}$（分母為 $n$）公式 | 投影片有 `Quiz!` 標籤指向「Data partitioning」（27:58–28:14） |
+| ★★ | p.25 🔴 | 說明 LOOCV（ $m=n$）的概念，寫出 $RR_{\text{inside}}$（分母為 $n(n-1)$）與 $RR_{\text{outside}}$（分母為 $n$）公式 | 投影片有 `Quiz!` 標籤指向「Data partitioning」（27:58–28:14） |
 | ★ | p.6 | 辨別迴歸與分類中的 Underfitting、Just right、Overfitting，並理解 CV 的核心目標是決定模型複雜度 | 「我們如何決定這個分類器的複雜度……就會決定說它到底是 underfitting 還是 just right 還是 overfitting」（06:06–06:18） |
 | ★ | p.15 | 說明 Inside test 為何過於樂觀（1-NNC 必達 100%）及其兩大用途（真實辨識率的上限 upper bound、除錯用） | 「如果你用 one nearest neighbor classifier 永遠得到辨識率是百分之百……can be used as the upper bound……可以幫你帶來的一個 debugging 的效果」（19:17–20:37） |
 | ★ | p.22、p.26 | 看懂 $M$-fold CV 與 LOOCV 流程圖，知道不等大小折數需以樣本數加權平均 $RR_{CV}$，且 LOOCV 單筆 $RR_k$ 非 0% 即 100% | 「最後把它再一次做一個加權平均」（25:56–25:58）；「這個 $RR_k$ 呢通常不是 0 就是 100%」（28:41–28:52） |
@@ -62,7 +62,7 @@
 | | AUROC（Area Under ROC）、AUPRC（Area Under PRC） | ↗（望大） | 越大越好 |
 | **迴歸（Regression）** | RMSE（Root Mean Squared Error，均方根誤差） | ↘（望小） | 越小越好 |
 | | MAE（Mean Absolute Error，平均絕對誤差） | ↘（望小） | 越小越好 |
-| | Coefficient of determination（$R^2$，決定係數） | ↗（望大） | 越大越好 |
+| | Coefficient of determination（ $R^2$，決定係數） | ↗（望大） | 越大越好 |
 
 ### 1.3 本單元同義詞對照（p.4｜02:06–02:41）
 
@@ -205,7 +205,7 @@
 1. **Inside test**（不建議拿來當最終評分，但可作上限與除錯）
 2. **One-side holdout test**（單邊保留測試）
 3. **Two-side holdout test**（雙邊保留測試，即 2-fold CV）
-4. **$M$-fold cross validation**（$M$ 折交叉驗證）
+4. **$M$-fold cross validation**（ $M$ 折交叉驗證）
 5. **Leave-one-out cross validation (LOOCV)**（留一法交叉驗證）
 
 - **終極目標（Ultimate goal）**：找到一個 **just-right** 模型以獲得最佳預測力——既無 underfitting 也無 overfitting，且計算時間合理。
@@ -242,7 +242,7 @@
 
 ![p.16 One-side Holdout Test: Concept](img/cv/p16.png)
 
-- **切分方式**：將資料集一刀切成兩份互斥集合 $D = A \oplus B$（$\oplus$ 表示互斥聯集，$A \cap B = \emptyset, A \cup B = D$）：
+- **切分方式**：將資料集一刀切成兩份互斥集合 $D = A \oplus B$（ $\oplus$ 表示互斥聯集， $A \cap B = \emptyset, A \cup B = D$）：
   - $A = \{(\mathbf{x}_i^A, y_i^A) \mid i = 1, \dots, \lvert A \rvert\}$：Training set（建模得 $F_A(\bullet)$）。
   - $B = \{(\mathbf{x}_i^B, y_i^B) \mid i = 1, \dots, \lvert B \rvert\}$：Validation set（評估效度）。
 - **數學公式**：
@@ -259,7 +259,7 @@
 
 ![p.18 Two-side Holdout Test: Concept](img/cv/p18.png)
 
-- **切分方式**：$D = A \oplus B$，先以 $A$ 訓練、$B$ 驗證，再**角色互換（role reversal）**以 $B$ 訓練、$A$ 驗證。令 $F_X(\bullet)$ 為以資料集 $X$ 建構之模型：
+- **切分方式**： $D = A \oplus B$，先以 $A$ 訓練、 $B$ 驗證，再**角色互換（role reversal）**以 $B$ 訓練、 $A$ 驗證。令 $F_X(\bullet)$ 為以資料集 $X$ 建構之模型：
   $$RR_{\text{inside}} = \frac{\sum_{i=1}^{\lvert A \rvert} \bigl(y_i^A == F_A(\mathbf{x}_i^A)\bigr) + \sum_{i=1}^{\lvert B \rvert} \bigl(y_i^B == F_B(\mathbf{x}_i^B)\bigr)}{\lvert A \rvert + \lvert B \rvert}$$
   $$RR_{\text{outside}} = \frac{\sum_{i=1}^{\lvert A \rvert} \bigl(y_i^A == F_B(\mathbf{x}_i^A)\bigr) + \sum_{i=1}^{\lvert B \rvert} \bigl(y_i^B == F_A(\mathbf{x}_i^B)\bigr)}{\lvert A \rvert + \lvert B \rvert}$$
 
@@ -274,7 +274,7 @@
 - **Outside test 加權平均公式**：
   $$RR_{CV} = \frac{\lvert A \rvert \cdot RR_{A \to B} + \lvert B \rvert \cdot RR_{B \to A}}{\lvert A \rvert + \lvert B \rvert}$$
 
-📝 **符號方向與等價推導**：注意下標箭頭代表「**被測資料集 $\to$ 測試用的模型**」——$RR_{A \to B}$ 是拿 $A$ 去測 Model $B$（共測 $\lvert A \rvert$ 筆），故 $\lvert A \rvert \cdot RR_{A \to B} = \sum_{i=1}^{\lvert A \rvert}(y_i^A == F_B(\mathbf{x}_i^A))$ 恰好是 $A$ 答對的筆數；同理 $\lvert B \rvert \cdot RR_{B \to A}$ 是 $B$ 在 Model $A$ 上答對的筆數。兩者相加除以總筆數 $\lvert A \rvert + \lvert B \rvert$，**完全等價於 p.18 的 $RR_{\text{outside}}$**！當 $\lvert A \rvert \neq \lvert B \rvert$（例如總筆數為奇數）時，必須用樣本數加權，不能直接除以 $2$。
+📝 **符號方向與等價推導**：注意下標箭頭代表「**被測資料集 $\to$ 測試用的模型**」—— $RR_{A \to B}$ 是拿 $A$ 去測 Model $B$（共測 $\lvert A \rvert$ 筆），故 $\lvert A \rvert \cdot RR_{A \to B} = \sum_{i=1}^{\lvert A \rvert}(y_i^A == F_B(\mathbf{x}_i^A))$ 恰好是 $A$ 答對的筆數；同理 $\lvert B \rvert \cdot RR_{B \to A}$ 是 $B$ 在 Model $A$ 上答對的筆數。兩者相加除以總筆數 $\lvert A \rvert + \lvert B \rvert$，**完全等價於 p.18 的 $RR_{\text{outside}}$**！當 $\lvert A \rvert \neq \lvert B \rvert$（例如總筆數為奇數）時，必須用樣本數加權，不能直接除以 $2$。
 
 ### 7.5 Two-sided Holdout Test 特性（p.20｜24:10–24:43）
 
@@ -293,16 +293,16 @@
 > 老師：「100 筆資料裡面我可以把它分成 10 份，那這時候 $m$ 就等於 10，那每一份就有 10 筆資料……遮掉一份然後另外用 9 份去做訓練，被遮掉這一份再丟進去做測試，可以這樣 rotate 做 10 遍然後再做一個加權平均出來……這邊寫 $RR$ 都是 recognition rate，你可以把它改成 AUROC 或是 AUPRC 或是 F-measure 都可以。」（24:52–25:31）
 
 - **切分步驟**（`Quiz!` 標籤指向「Data partitioning」）：
-  1. 將資料集切成 $m$ 個互斥子集（folds）：$D = D_1 \oplus D_2 \oplus \dots \oplus D_m$。
-  2. 留出 1 份（$D_j$）作驗證，其餘 $m-1$ 份（$D - D_j$）作訓練，建構模型 $F_{D - D_j}(\bullet)$。
+  1. 將資料集切成 $m$ 個互斥子集（folds）： $D = D_1 \oplus D_2 \oplus \dots \oplus D_m$。
+  2. 留出 1 份（ $D_j$）作驗證，其餘 $m-1$ 份（ $D - D_j$）作訓練，建構模型 $F_{D - D_j}(\bullet)$。
   3. 輪流重複 $m$ 次，最後彙總計算辨識率。
 - **數學公式**：
   $$RR_{\text{inside}} = \frac{\displaystyle\sum_{j=1}^{m} \sum_{(\mathbf{x}_i, y_i) \in D - D_j} \bigl(y_i == F_{D - D_j}(\mathbf{x}_i)\bigr)}{\displaystyle\sum_{j=1}^{m} \lvert D - D_j \rvert}$$
   $$RR_{\text{outside}} = \frac{\displaystyle\sum_{j=1}^{m} \sum_{(\mathbf{x}_i, y_i) \in D_j} \bigl(y_i == F_{D - D_j}(\mathbf{x}_i)\bigr)}{\displaystyle\sum_{j=1}^{m} \lvert D_j \rvert}$$
 
 📝 **分母化簡與直覺理解**：設總樣本數 $\lvert D \rvert = n$。
-- **Outside test 分母**：$\sum_{j=1}^{m} \lvert D_j \rvert = n$（每筆資料在 $m$ 輪中剛好被留出驗證 **1 次**）。
-- **Inside test 分母**：$\sum_{j=1}^{m} \lvert D - D_j \rvert = \sum_{j=1}^{m} (n - \lvert D_j \rvert) = mn - n = (m-1)n$（每筆資料在 $m$ 輪中剛好參與訓練 **$m-1$ 次**）。當 $m=n$ 時，此分母即退化為 $n(n-1)$，與 p.25 LOOCV 公式完全一致！
+- **Outside test 分母**： $\sum_{j=1}^{m} \lvert D_j \rvert = n$（每筆資料在 $m$ 輪中剛好被留出驗證 **1 次**）。
+- **Inside test 分母**： $\sum_{j=1}^{m} \lvert D - D_j \rvert = \sum_{j=1}^{m} (n - \lvert D_j \rvert) = mn - n = (m-1)n$（每筆資料在 $m$ 輪中剛好參與訓練 **$m-1$ 次**）。當 $m=n$ 時，此分母即退化為 $n(n-1)$，與 p.25 LOOCV 公式完全一致！
 
 ### 8.2 $M$-fold CV 流程圖與加權公式（p.22）★｜影片 25:33–25:58
 
@@ -313,16 +313,16 @@
   $$RR_{CV} = \frac{\displaystyle\sum_{k=1}^{m} \lvert D_k \rvert \cdot RR_k}{\displaystyle\sum_{k=1}^{m} \lvert D_k \rvert}$$
 
 📝 **數值算例（為何不等大折數一定要加權平均？Python 驗算）**：
-假設 $n = 10$ 筆資料做 3-fold CV，切分為 $\lvert D_1 \rvert = 4$（答對 3 筆，$RR_1 = 75.00\%$）、$\lvert D_2 \rvert = 3$（答對 3 筆，$RR_2 = 100.00\%$）、$\lvert D_3 \rvert = 3$（答對 1 筆，$RR_3 = 33.33\%$）：
-- ✅ **加權平均（正確）**：$RR_{CV} = \dfrac{4 \times 0.75 + 3 \times 1.00 + 3 \times (1/3)}{4 + 3 + 3} = \dfrac{3 + 3 + 1}{10} = \mathbf{70.00\%}$，與總答對率 $7/10 = 70.00\%$ 精確相等。
-- ❌ **簡單平均（有誤差）**：$(75.00\% + 100.00\% + 33.33\%) / 3 = \mathbf{69.44\%}$（偏差 $-0.56\%$）。僅當每一折筆數完全相等時，簡單平均才等於加權平均。
+假設 $n = 10$ 筆資料做 3-fold CV，切分為 $\lvert D_1 \rvert = 4$（答對 3 筆， $RR_1 = 75.00\%$）、 $\lvert D_2 \rvert = 3$（答對 3 筆， $RR_2 = 100.00\%$）、 $\lvert D_3 \rvert = 3$（答對 1 筆， $RR_3 = 33.33\%$）：
+- ✅ **加權平均（正確）**： $RR_{CV} = \dfrac{4 \times 0.75 + 3 \times 1.00 + 3 \times (1/3)}{4 + 3 + 3} = \dfrac{3 + 3 + 1}{10} = \mathbf{70.00\%}$，與總答對率 $7/10 = 70.00\%$ 精確相等。
+- ❌ **簡單平均（有誤差）**： $(75.00\% + 100.00\% + 33.33\%) / 3 = \mathbf{69.44\%}$（偏差 $-0.56\%$）。僅當每一折筆數完全相等時，簡單平均才等於加權平均。
 
 ### 8.3 $M$-fold CV 特性（p.23｜26:02–26:22）
 
 - **特例連結**：
   - $m = 2 \implies$ **Two-sided holdout test**（雙邊保留測試）。
   - $m = n \implies$ **Leave-one-out cross validation (LOOCV)**。
-- **$m$ 值的選取原則**：取決於所選模型的**計算量（computation load）**——模型訓練越慢，$m$ 選越小（實務常見 $m = 5$ 或 $m = 10$）。
+- **$m$ 值的選取原則**：取決於所選模型的**計算量（computation load）**——模型訓練越慢， $m$ 選越小（實務常見 $m = 5$ 或 $m = 10$）。
 
 ### 8.4 分層切分（Stratified Partitioning）（p.24）🔴｜影片 26:24–27:57
 
@@ -380,7 +380,7 @@
 | 4 | $(5.5, B)$ | $(6.5, B)$，距離 $1$ | $B$ | $100\%$ |
 | 5 | $(6.5, B)$ | $(5.5, B)$，距離 $1$ | $B$ | $100\%$ |
 
-- **結果**：$RR_{\text{LOOCV}} = (100\% + 100\% + 0\% + 100\% + 100\%)/5 = 4/5 = \mathbf{80\%}$（而 $RR_{\text{inside}}$ 在 5 輪共 $5 \times 4 = 20$ 次訓練集內評測中仍為 $20/20 = 100\%$）。可見 LOOCV 能準確揭露邊界點 $(3.5, B)$ 的泛化誤差，且結果**完全確定（deterministic）、不依賴隨機切分**！
+- **結果**： $RR_{\text{LOOCV}} = (100\% + 100\% + 0\% + 100\% + 100\%)/5 = 4/5 = \mathbf{80\%}$（而 $RR_{\text{inside}}$ 在 5 輪共 $5 \times 4 = 20$ 次訓練集內評測中仍為 $20/20 = 100\%$）。可見 LOOCV 能準確揭露邊界點 $(3.5, B)$ 的泛化誤差，且結果**完全確定（deterministic）、不依賴隨機切分**！
 
 ### 9.3 LOOCV 特性、加速與最終模型建構（p.27）🔴🎤｜影片 28:59–31:44
 
@@ -432,7 +432,7 @@
 - 圖表標題寫 `91 models, best RR=97.75%`：
   - **為何共評估 91 個模型？** $d = 13$ 個特徵做 SFS，第 1 輪試 13 個單一特徵、第 2 輪固定最佳 1 個後試剩餘 12 個……直到第 13 輪試最後 1 個，總模型數為：
     $$13 + 12 + 11 + \dots + 1 = \frac{13 \times 14}{2} = \mathbf{91}$$
-  - **為何最佳辨識率為 97.75%？** UCI Wine 資料集共 $n = 178$ 筆樣本，LOOCV 答對 174 筆時：$174 / 178 = 0.977528\dots \approx \mathbf{97.75\%}$！
+  - **為何最佳辨識率為 97.75%？** UCI Wine 資料集共 $n = 178$ 筆樣本，LOOCV 答對 174 筆時： $174 / 178 = 0.977528\dots \approx \mathbf{97.75\%}$！
 
 ### 10.3 實例二：多項式擬合階數決定（p.30｜34:02–36:00）
 
@@ -467,9 +467,9 @@
 📝 **投影片筆誤更正 & 增量更新推導（Python 驗算）**：
 - **投影片步驟 4 筆誤**：原投影片寫 `4. Go back to step 1 until all I/O pairs are done.`，若每輪都回到 **step 1**（重建全體共通模型）就完全失去加速意義！實際上步驟 1 只需執行一次，迴圈應回到 **step 2**（從同一個共通模型依序移除下一筆資料的影響）。
 - **NBC / QC 移除單筆樣本的增量更新公式（以單維均值與樣本變異數為例）**：
-  預先以全體 $n$ 筆算出總和 $S = \sum_{i=1}^n x_i$ 與平方和 $Q = \sum_{i=1}^n x_i^2$（$O(n)$ 一次完成）。移除第 $k$ 筆 $x_k$ 後，僅需 $O(1)$ 時間即可更新：
+  預先以全體 $n$ 筆算出總和 $S = \sum_{i=1}^n x_i$ 與平方和 $Q = \sum_{i=1}^n x_i^2$（ $O(n)$ 一次完成）。移除第 $k$ 筆 $x_k$ 後，僅需 $O(1)$ 時間即可更新：
   $$\mu_{-k} = \frac{S - x_k}{n - 1}, \qquad s_{-k}^2 = \frac{(Q - x_k^2) - (n - 1)\mu_{-k}^2}{n - 2}$$
-  **驗算例子**：資料 `[2, 4, 6, 8, 10]`（$n=5, S=30, Q=220$），移除 $x_1 = 2$ 得 $\mu_{-1} = (30-2)/4 = \mathbf{7.0}$， $s_{-1}^2 = ((220-4) - 4 \times 49)/3 = (216 - 196)/3 = 20/3 \approx \mathbf{6.6667}$，與直接重算 `[4, 6, 8, 10]` 的結果完全一致！如此將總複雜度由 $O(n^2)$ 降至 $O(n)$。
+  **驗算例子**：資料 `[2, 4, 6, 8, 10]`（ $n=5, S=30, Q=220$），移除 $x_1 = 2$ 得 $\mu_{-1} = (30-2)/4 = \mathbf{7.0}$， $s_{-1}^2 = ((220-4) - 4 \times 49)/3 = (216 - 196)/3 = 20/3 \approx \mathbf{6.6667}$，與直接重算 `[4, 6, 8, 10]` 的結果完全一致！如此將總複雜度由 $O(n^2)$ 降至 $O(n)$。
 
 ### 11.2 使用 CV 的警語與陷阱（p.32）★｜影片 36:54–39:04
 
@@ -485,7 +485,7 @@
    - 在標籤與特徵完全無關的二元隨機資料集上，真實泛化準確率應為 **50%**；但若在高維特徵中不斷挑選使 CV 分數最高的特徵，驗證準確率會被硬拉高到 **70%～80%**，完全是假象（選擇偏差，selection bias）。這也是為什麼仍需保留完全未碰觸的 **test set** 做最終把關！
 
 📝 **數值模擬驗證（Python 實測）**：
-以亂數種子產生 $n = 30$ 筆（正負各 15 筆）、$d = 50$ 維彼此獨立的標準常態純雜訊特徵，對每個單一特徵分別以最近質心分類器做 LOOCV：雖然理論真實準確率必為 **50.00%**，但單純挑出 50 個特徵中 LOOCV 最高者（特徵 #6），其驗證辨識率竟高達 $21/30 = \mathbf{70.00\%}$！若再進一步做多特徵組合搜尋（SFS），虛高的驗證準確率還會繼續攀升，證實老師的警語。
+以亂數種子產生 $n = 30$ 筆（正負各 15 筆）、 $d = 50$ 維彼此獨立的標準常態純雜訊特徵，對每個單一特徵分別以最近質心分類器做 LOOCV：雖然理論真實準確率必為 **50.00%**，但單純挑出 50 個特徵中 LOOCV 最高者（特徵 #6），其驗證辨識率竟高達 $21/30 = \mathbf{70.00\%}$！若再進一步做多特徵組合搜尋（SFS），虛高的驗證準確率還會繼續攀升，證實老師的警語。
 
 ---
 
@@ -511,21 +511,21 @@
 
 📝 **完整推導與 Python 驗算**：
 
-1. **第一題：10-fold CV（$N = 100, K = 10$）**
+1. **第一題：10-fold CV（ $N = 100, K = 10$）**
    - 資料均分為 10 折，每折大小為 $100 / 10 = 10$ 筆。
    - **每一輪（共 10 輪）**：
-     - 訓練資料量：$n_{\text{train}} = 100 - 10 = 90$ 筆 $\implies$ 建模時間 $= 2 \times 90 = 180$ 秒。
-     - 驗證資料量：$m_{\text{val}} = 10$ 筆 $\implies$ 評估時間 $= 1 \times 10 = 10$ 秒。
-     - 單輪耗時：$180 + 10 = 190$ 秒。
+     - 訓練資料量： $n_{\text{train}} = 100 - 10 = 90$ 筆 $\implies$ 建模時間 $= 2 \times 90 = 180$ 秒。
+     - 驗證資料量： $m_{\text{val}} = 10$ 筆 $\implies$ 評估時間 $= 1 \times 10 = 10$ 秒。
+     - 單輪耗時： $180 + 10 = 190$ 秒。
    - **10 輪總時間**：
      $$T_{10\text{-fold}} = 10 \times (2 \times 90 + 10) = 10 \times 190 = \mathbf{1,900\text{ 秒}}$$
 
-2. **第二題：Leave-one-out CV（$N = 100, K = 100$）**
+2. **第二題：Leave-one-out CV（ $N = 100, K = 100$）**
    - 資料分為 100 折，每折剛好 $1$ 筆。
    - **每一輪（共 100 輪）**：
-     - 訓練資料量：$n_{\text{train}} = 100 - 1 = 99$ 筆 $\implies$ 建模時間 $= 2 \times 99 = 198$ 秒。
-     - 驗證資料量：$m_{\text{val}} = 1$ 筆 $\implies$ 評估時間 $= 1 \times 1 = 1$ 秒。
-     - 單輪耗時：$198 + 1 = 199$ 秒。
+     - 訓練資料量： $n_{\text{train}} = 100 - 1 = 99$ 筆 $\implies$ 建模時間 $= 2 \times 99 = 198$ 秒。
+     - 驗證資料量： $m_{\text{val}} = 1$ 筆 $\implies$ 評估時間 $= 1 \times 1 = 1$ 秒。
+     - 單輪耗時： $198 + 1 = 199$ 秒。
    - **100 輪總時間**：
      $$T_{\text{LOOCV}} = 100 \times (2 \times 99 + 1) = 100 \times 199 = \mathbf{19,900\text{ 秒}}$$
 
@@ -537,7 +537,7 @@
      $$T(N, K) = a \cdot N(K - 1) + b \cdot N = N\bigl(a(K - 1) + b\bigr)$$
    代入本題 $a=2, b=1$ 得 $T(N, K) = N(2K - 1)$：
 
-   | 方法 | 折數 $K$ | 每折訓練量 | 每折驗證量 | 單折耗時 | CV 總耗時 $N(2K-1)$ | 若再加建最終模型（$+2N = 200$ 秒） |
+   | 方法 | 折數 $K$ | 每折訓練量 | 每折驗證量 | 單折耗時 | CV 總耗時 $N(2K-1)$ | 若再加建最終模型（ $+2N = 200$ 秒） |
    |---|---|---|---|---|---|---|
    | Two-side holdout (2-fold) | $2$ | $50$ | $50$ | $150$ 秒 | $300$ 秒 | $500$ 秒 |
    | 5-fold CV | $5$ | $80$ | $20$ | $180$ 秒 | $900$ 秒 | $1,100$ 秒 |
@@ -556,6 +556,6 @@
 |---|---|---|---|---|---|---|
 | **Inside test** | $1$ | $n$ | $n$（同一組） | 無 | 極快；可作真實 RR **上限**與**除錯** | 過度樂觀（1-NNC 必 100%），不可當最終效度 |
 | **One-side holdout** | $1$ | $\lvert A \rvert$ | $\lvert B \rvert$ | 高 | 只需訓練 1 次 | 受切分影響大；適合訓練極慢的模型（如 DNN） |
-| **Two-side holdout (2-fold)** | $2$ | $\lvert A \rvert$、$\lvert B \rvert$ | $\lvert B \rvert$、$\lvert A \rvert$ | 仍高 | 每筆資料皆參與訓練與驗證 1 次 | 仍受切分影響；適合訓練成本較高之模型 |
-| **$M$-fold CV（常搭配 Stratified）** | $m$ | $\approx \frac{m-1}{m} n$ | $\approx \frac{n}{m}$ | 低 | 估計穩健，可在速度與可靠度間取捨 | 需建 $m$ 個模型；$m$ 視模型計算量決定（常見 5 或 10） |
-| **LOOCV（$m = n$）** | $n$ | $n - 1$ | $1$ | 無（確定性） | 資料利用最充分、估計最可靠、適合偵測 outlier | 需建 $n$ 個模型最慢；可透過共通統計量增量移除加速（KNN、NBC、QC、SVM） |
+| **Two-side holdout (2-fold)** | $2$ | $\lvert A \rvert$、 $\lvert B \rvert$ | $\lvert B \rvert$、 $\lvert A \rvert$ | 仍高 | 每筆資料皆參與訓練與驗證 1 次 | 仍受切分影響；適合訓練成本較高之模型 |
+| **$M$-fold CV（常搭配 Stratified）** | $m$ | $\approx \frac{m-1}{m} n$ | $\approx \frac{n}{m}$ | 低 | 估計穩健，可在速度與可靠度間取捨 | 需建 $m$ 個模型； $m$ 視模型計算量決定（常見 5 或 10） |
+| **LOOCV（ $m = n$）** | $n$ | $n - 1$ | $1$ | 無（確定性） | 資料利用最充分、估計最可靠、適合偵測 outlier | 需建 $n$ 個模型最慢；可透過共通統計量增量移除加速（KNN、NBC、QC、SVM） |

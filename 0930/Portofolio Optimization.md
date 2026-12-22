@@ -27,7 +27,7 @@
 | 可能性 | 投影片 | 要會什麼 | 出處（影片時間） |
 |---|---|---|---|
 | ★★ 🎤 | p.23–24 🔇 | **n = 2 的練習題**：給兩個資產的 μ、σ、ρ 和權重，算組合的 μ、σ；求最小變異組合 | 「這些 exercise 就是很可能我們的期中考小考會出的題目」（12:50–13:03） |
-| ★★ 🎤 | p.5–6 | 兩資產組合的 $\mu$、$\sigma^2$ 公式與矩陣形式；效率前緣在 σ-μ 平面是雙曲線 | 同上（07:16–13:03） |
+| ★★ 🎤 | p.5–6 | 兩資產組合的 $\mu$、 $\sigma^2$ 公式與矩陣形式；效率前緣在 σ-μ 平面是雙曲線 | 同上（07:16–13:03） |
 | 📝 高 | p.10–12 🔇 | ρ = 1、0、−1 三種特例的最小變異數與權重 | p.23 第 1–5 題直接考這些 |
 | 📝 中 | p.7–9 | 寫出各種目標函數（固定報酬最小風險、固定風險最大報酬、最大夏普率……） | （13:09–16:30、24:23–27:19） |
 | 📝 中 | p.17–18 | 用 Lagrange multiplier 列出方程組，寫成 block form | （16:30–24:23） |
@@ -64,13 +64,13 @@ $$
 
 ![p.5 PO for Two Assets: Combined Mean and Variance](img/portfolio/p05.png)
 
-兩個資產：資產 1 的 $\mu_1$、$\sigma_1^2$；資產 2 的 $\mu_2$、$\sigma_2^2$。資金按權重 $w_1$、$w_2$ 分配，$w_1+w_2=1$：
+兩個資產：資產 1 的 $\mu_1$、 $\sigma_1^2$；資產 2 的 $\mu_2$、 $\sigma_2^2$。資金按權重 $w_1$、 $w_2$ 分配， $w_1+w_2=1$：
 
 $$
 \begin{cases}\mu=w_1\mu_1+w_2\mu_2 & \text{（組合的平均報酬）}\\ \sigma^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\sigma_{12} & \text{（組合的風險）}\end{cases}
 $$
 
-**矩陣形式**（$\sigma_{12}=\sigma_{21}$，共變異矩陣是對稱的）：
+**矩陣形式**（ $\sigma_{12}=\sigma_{21}$，共變異矩陣是對稱的）：
 
 $$
 \mu=\begin{bmatrix}\mu_1 & \mu_2\end{bmatrix}\begin{bmatrix}w_1\\ w_2\end{bmatrix}=\boldsymbol\mu^T\mathbf w,\qquad
@@ -83,13 +83,13 @@ $$
 
 ![p.6 PO for Two Assets: Efficient Frontier](img/portfolio/p06.png)
 
-令 $w_1=w$、$w_2=1-w$（$0\le w\le1$），只剩一個變數：
+令 $w_1=w$、 $w_2=1-w$（ $0\le w\le1$），只剩一個變數：
 
 $$
 \mu=w\mu_1+(1-w)\mu_2,\qquad \sigma^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}
 $$
 
-w 變動時，$(\sigma,\mu)$ 在平面上畫出一條曲線。從第一式解出 w：
+w 變動時， $(\sigma,\mu)$ 在平面上畫出一條曲線。從第一式解出 w：
 
 $$
 w=\frac{\mu_2-\mu}{\mu_2-\mu_1},\qquad 1-w=\frac{\mu-\mu_1}{\mu_2-\mu_1}
@@ -109,14 +109,14 @@ $$
 \sigma_1^2+\sigma_2^2-2\sigma_{12}\ \ge\ 2\sigma_1\sigma_2-2\sigma_{12}=2(\sigma_1\sigma_2-\sigma_{12})\ \ge\ 0
 $$
 
-- 第一個 ≥：$\sigma_1^2+\sigma_2^2\ge2\sigma_1\sigma_2$（AM-GM）。
-- 第二個 ≥：$\sigma_{12}=\sigma_1\sigma_2\rho_{12}\le\sigma_1\sigma_2$。
+- 第一個 ≥： $\sigma_1^2+\sigma_2^2\ge2\sigma_1\sigma_2$（AM-GM）。
+- 第二個 ≥： $\sigma_{12}=\sigma_1\sigma_2\rho_{12}\le\sigma_1\sigma_2$。
 
 所以 $\sigma^2=a\mu^2+b\mu+c$ 且 $a>0$，在 **σ-μ 平面上是雙曲線**（12:31–12:50）。
 
-📝 **為什麼是雙曲線：** 配方後 $\sigma^2-a(\mu-h)^2=k$，k 就是最小變異數。$k>0$ 時這正是雙曲線的標準形式。
+📝 **為什麼是雙曲線：** 配方後 $\sigma^2-a(\mu-h)^2=k$，k 就是最小變異數。 $k>0$ 時這正是雙曲線的標準形式。
 
-📝 **投影片「$\sigma_1^2+\sigma_2^2-2\sigma_{12}=0$ 時退化成拋物線」需要注意：**
+📝 **投影片「 $\sigma_1^2+\sigma_2^2-2\sigma_{12}=0$ 時退化成拋物線」需要注意：**
 
 - $\sigma_1^2+\sigma_2^2-2\sigma_{12}$ 就是 $V(X_1-X_2)$。它等於 0 時，必須 $\sigma_1=\sigma_2$ 且 $\rho_{12}=1$。
 - 這時 μ 的一次項係數也剛好是 0，整個式子化簡成 $\sigma^2=\sigma_1^2$（sympy 驗證過），也就是一條**垂直線** $\sigma=\sigma_1$，不是真正的拋物線。
@@ -132,7 +132,7 @@ $$
 \mu=\boldsymbol\mu^T\mathbf w,\qquad \sigma^2=\mathbf w^T\Sigma\,\mathbf w
 $$
 
-- $\mathbf w=[w_1,\dots,w_n]^T$：權重向量；$\boldsymbol\mu=[\mu_1,\dots,\mu_n]^T$：各資產的平均報酬。
+- $\mathbf w=[w_1,\dots,w_n]^T$：權重向量； $\boldsymbol\mu=[\mu_1,\dots,\mu_n]^T$：各資產的平均報酬。
 - $\Sigma$：n 個資產的共變異矩陣，通常是正定（positive definite）；資料特殊時是半正定（14:22–14:39）。
 - 沒特別說明時，向量都是**行向量**，所以寫成 $[\,\cdots]^T$（13:54–14:18）。
 
@@ -154,8 +154,8 @@ $\mathbf 1=[1,\dots,1]^T$。
 
 | 目標 | 式子 | 解法難度 |
 |---|---|---|
-| 固定報酬，最小化風險 | $\min\ \mathbf w^T\Sigma\mathbf w$，s.t. $\mathbf w^T\mathbf 1=1$、$\boldsymbol\mu^T\mathbf w=\mu_0$ | 微分後全是一次式，直接解（25:10–25:14） |
-| 固定風險，最大化報酬 | $\max\ \boldsymbol\mu^T\mathbf w$，s.t. $\mathbf w^T\mathbf 1=1$、$\mathbf w^T\Sigma\mathbf w=\sigma_0^2$ | 限制式有二次項，微分後解不出來，較難（25:14–25:33） |
+| 固定報酬，最小化風險 | $\min\ \mathbf w^T\Sigma\mathbf w$，s.t. $\mathbf w^T\mathbf 1=1$、 $\boldsymbol\mu^T\mathbf w=\mu_0$ | 微分後全是一次式，直接解（25:10–25:14） |
+| 固定風險，最大化報酬 | $\max\ \boldsymbol\mu^T\mathbf w$，s.t. $\mathbf w^T\mathbf 1=1$、 $\mathbf w^T\Sigma\mathbf w=\sigma_0^2$ | 限制式有二次項，微分後解不出來，較難（25:14–25:33） |
 | 不管報酬，最小化風險 | $\min\ \mathbf w^T\Sigma\mathbf w$，s.t. $\mathbf w^T\mathbf 1=1$ | 見第 8 節 |
 | 最大化夏普率 | $\max\ \frac{\mu-\mu_0}{\sigma}$，s.t. $\mathbf w^T\mathbf 1=1$ | 不能直接微分等於 0，要先轉換（25:49–26:22） |
 | 最大化報酬與風險的差 | $\max\ \mu-\beta\sigma$，s.t. $\mathbf w^T\mathbf 1=1$ | 也可改成 $\mu-\beta\sigma^2$（26:24–26:47） |
@@ -170,7 +170,7 @@ $\mathbf 1=[1,\dots,1]^T$。
 
 ![p.17 POn: Min. Var. with Fixed Return](img/portfolio/p17.png)
 
-**Lagrange multiplier：** 把兩個限制式乘上 $\lambda_1$、$\lambda_2$ 加進目標函數，變成沒有限制式的問題，但多了兩個變數（16:36–17:24）：
+**Lagrange multiplier：** 把兩個限制式乘上 $\lambda_1$、 $\lambda_2$ 加進目標函數，變成沒有限制式的問題，但多了兩個變數（16:36–17:24）：
 
 $$
 J(\mathbf w,\lambda_1,\lambda_2)=\mathbf w^T\Sigma\mathbf w+\lambda_1(\mathbf 1^T\mathbf w-1)+\lambda_2(\boldsymbol\mu^T\mathbf w-\mu_0)
@@ -183,7 +183,7 @@ $$
 $$
 
 - 對 $\lambda$ 微分得到的就是原來的限制式（18:15–18:30）。
-- 解出來的是特定值，應該寫 $\hat{\mathbf w}$、$\hat\lambda$；為了簡化省略 hat（18:41–19:24）。
+- 解出來的是特定值，應該寫 $\hat{\mathbf w}$、 $\hat\lambda$；為了簡化省略 hat（18:41–19:24）。
 - 📝 投影片寫 $\max_{\mathbf w,\lambda}$，但對 $\mathbf w$ 而言是求**最小**變異數。Lagrange 函數的解是鞍點，用「梯度為 0」來找即可。
 
 **n = 3 展開（19:29–20:04）：**
@@ -201,7 +201,7 @@ $$
 B=\begin{bmatrix}1 & \mu_1\\ \vdots & \vdots\\ 1 & \mu_n\end{bmatrix},\ \boldsymbol\lambda=\begin{bmatrix}\lambda_1\\ \lambda_2\end{bmatrix},\ \mathbf k=\begin{bmatrix}1\\ \mu_0\end{bmatrix}
 $$
 
-各區塊的維度：$\Sigma$ 是 $n\times n$，B 是 $n\times2$，$B^T$ 是 $2\times n$，$\mathbf w$ 是 $n\times1$，$\boldsymbol\lambda$ 和 $\mathbf k$ 是 $2\times1$（20:52–21:29）。
+各區塊的維度： $\Sigma$ 是 $n\times n$，B 是 $n\times2$， $B^T$ 是 $2\times n$， $\mathbf w$ 是 $n\times1$， $\boldsymbol\lambda$ 和 $\mathbf k$ 是 $2\times1$（20:52–21:29）。
 
 區塊可以像純量一樣相乘展開（21:32–22:10）：
 
@@ -209,7 +209,7 @@ $$
 2\Sigma\mathbf w+B\boldsymbol\lambda=\mathbf 0,\qquad B^T\mathbf w=\mathbf k
 $$
 
-**常見錯誤：** 看到 $B^T\mathbf w=\mathbf k$ 就寫 $\mathbf w=(B^T)^{-1}\mathbf k$ 是**錯的**。$B^T$ 是 $2\times n$，不是方陣，沒有反矩陣（22:18–23:07）。
+**常見錯誤：** 看到 $B^T\mathbf w=\mathbf k$ 就寫 $\mathbf w=(B^T)^{-1}\mathbf k$ 是**錯的**。 $B^T$ 是 $2\times n$，不是方陣，沒有反矩陣（22:18–23:07）。
 
 **正確做法**（老師說留作作業，23:09–23:22）：
 
@@ -273,7 +273,7 @@ $$
 - μ 和 σ 都是 $w_1$ 的一次式，所以 $w_1$ 從 0 變到 1 時，畫出連接 $(\sigma_1,\mu_1)$ 和 $(\sigma_2,\mu_2)$ 的**線段**。
 - 最小變異數是 $\min(\sigma_1^2,\sigma_2^2)$：全部投資風險較小的那個資產。
 
-📝 前提是 $0\le w_1\le1$（不放空）。若允許放空，取 $w_1=\frac{\sigma_2}{\sigma_2-\sigma_1}$（$\sigma_1\ne\sigma_2$），也能讓 σ = 0。
+📝 前提是 $0\le w_1\le1$（不放空）。若允許放空，取 $w_1=\frac{\sigma_2}{\sigma_2-\sigma_1}$（ $\sigma_1\ne\sigma_2$），也能讓 σ = 0。
 
 ### 9.2 ρ = 0（p.11）
 
@@ -315,14 +315,14 @@ $$
 
 ![p.13 Efficient Frontier with Varying ρ12 (1/2)](img/portfolio/p13.png)
 
-- p.13：$(\sigma_1,\mu_1)=(0.15,0.2)$、$(\sigma_2,\mu_2)=(0.25,0.3)$。
+- p.13： $(\sigma_1,\mu_1)=(0.15,0.2)$、 $(\sigma_2,\mu_2)=(0.25,0.3)$。
 - ρ = 1 是兩點間的直線；ρ 越小，曲線越往左彎（風險越低）；ρ = −1 時折成兩段直線，碰到 σ = 0 的點 (0, 0.2375)。
-- 📝 驗算：$\frac{0.25(0.2)+0.15(0.3)}{0.15+0.25}=\frac{0.095}{0.4}=0.2375$ ✓。
+- 📝 驗算： $\frac{0.25(0.2)+0.15(0.3)}{0.15+0.25}=\frac{0.095}{0.4}=0.2375$ ✓。
 
 ![p.14 Efficient Frontier with Varying ρ12 (2/2)](img/portfolio/p14.png)
 
-- p.14：$(0.2,0.1)$、$(0.1,0.3)$，ρ = −1 的零風險點是 (0, 0.2333)。
-- 📝 驗算：$\frac{0.1(0.1)+0.2(0.3)}{0.3}=\frac{0.07}{0.3}=0.2333$ ✓。
+- p.14： $(0.2,0.1)$、 $(0.1,0.3)$，ρ = −1 的零風險點是 (0, 0.2333)。
+- 📝 驗算： $\frac{0.1(0.1)+0.2(0.3)}{0.3}=\frac{0.07}{0.3}=0.2333$ ✓。
 - 這個例子裡資產 2 報酬高、風險低，明顯比資產 1 好。
 
 ### 9.5 📝 n = 2 最小變異組合的一般公式
@@ -334,7 +334,7 @@ w_1^*=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}},\qquad
 \sigma^2_{\min}=\frac{\sigma_1^2\sigma_2^2-\sigma_{12}^2}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}
 $$
 
-- ρ = 0（$\sigma_{12}=0$）時就是 9.2 的結果；ρ = −1 時 $\sigma^2_{\min}=0$。
+- ρ = 0（ $\sigma_{12}=0$）時就是 9.2 的結果；ρ = −1 時 $\sigma^2_{\min}=0$。
 - 這就是 p.23 第 4 題的答案。若算出的 $w_1^*$ 不在 [0, 1]，而且題目不允許放空，就取端點。
 
 ---
@@ -389,7 +389,7 @@ $$
 
 ### 13.1 共變異矩陣（p.22）
 
-和 MLE 投影片 p.14 是同一題，只是改稱兩個資產的**年報酬**：$X=[1,4,3,2,0]$、$Y=[3,1,1,2,3]$，答案是 $\begin{bmatrix}2.5 & -1.5\\ -1.5 & 1\end{bmatrix}$（除以 n−1 = 4）。完整解法見 [Maximum Likelihood Estimate 筆記](<Maximum Likelihood Estimate.md>) 第 12.1 節。
+和 MLE 投影片 p.14 是同一題，只是改稱兩個資產的**年報酬**： $X=[1,4,3,2,0]$、 $Y=[3,1,1,2,3]$，答案是 $\begin{bmatrix}2.5 & -1.5\\ -1.5 & 1\end{bmatrix}$（除以 n−1 = 4）。完整解法見 [Maximum Likelihood Estimate 筆記](<Maximum Likelihood Estimate.md>) 第 12.1 節。
 
 ### 13.2 n = 2 練習題（p.23–24）🎤
 
@@ -404,11 +404,11 @@ $$
 - $\rho_{12}=-1$ 時是兩段直線，在 σ = 0 處相接（第 9.3 節）。
 
 **2. 什麼時候退化成拋物線？**
-- 投影片答案：$\sigma_1^2+\sigma_2^2-2\sigma_{12}=0$（$\mu^2$ 的係數為 0）。
+- 投影片答案： $\sigma_1^2+\sigma_2^2-2\sigma_{12}=0$（ $\mu^2$ 的係數為 0）。
 - 但如第 4 節所述，這時 μ 的一次項也為 0，實際上是垂直線 $\sigma=\sigma_1=\sigma_2$。
 
 **3. 什麼時候風險可以降到 0？權重是多少？**
-- $\rho_{12}=-1$ 時，$w_1=\frac{\sigma_2}{\sigma_1+\sigma_2}$、$w_2=\frac{\sigma_1}{\sigma_1+\sigma_2}$。
+- $\rho_{12}=-1$ 時， $w_1=\frac{\sigma_2}{\sigma_1+\sigma_2}$、 $w_2=\frac{\sigma_1}{\sigma_1+\sigma_2}$。
 
 **4. 最小變異組合的一般公式？** 見第 9.5 節：
 
@@ -426,23 +426,23 @@ $$
 | 0 | 0.8 | 0.008 | 0.0894 | 0.22 |
 | −1 | 2/3 | 0 | 0 | 0.2333 |
 
-- ρ = 1：$w_1\in[0,1]$ 時全買資產 1。一般公式會算出 $w_1=\frac{0.04-0.02}{0.01+0.04-0.04}=2$，代表放空資產 2；若允許放空，風險也能降到 0。
-- ρ = 0：$w_1=\frac{0.04}{0.05}=0.8$，$\sigma^2=\frac{0.01\times0.04}{0.05}=0.008$，$\mu=0.8(0.2)+0.2(0.3)=0.22$。
-- ρ = −1：$w_1=\frac{0.2}{0.3}=\frac23$，$\mu=\frac23(0.2)+\frac13(0.3)=0.2333$。
+- ρ = 1： $w_1\in[0,1]$ 時全買資產 1。一般公式會算出 $w_1=\frac{0.04-0.02}{0.01+0.04-0.04}=2$，代表放空資產 2；若允許放空，風險也能降到 0。
+- ρ = 0： $w_1=\frac{0.04}{0.05}=0.8$， $\sigma^2=\frac{0.01\times0.04}{0.05}=0.008$， $\mu=0.8(0.2)+0.2(0.3)=0.22$。
+- ρ = −1： $w_1=\frac{0.2}{0.3}=\frac23$， $\mu=\frac23(0.2)+\frac13(0.3)=0.2333$。
 
-**6. 同上資產，$\rho_{12}=0$：**
-- $w_1=0.4$、$w_2=0.6$：
+**6. 同上資產， $\rho_{12}=0$：**
+- $w_1=0.4$、 $w_2=0.6$：
   - $\mu=0.4(0.2)+0.6(0.3)=0.26$
-  - $\sigma^2=0.16(0.01)+0.36(0.04)=0.0016+0.0144=0.016$，$\sigma=0.1265$
-- 最小變異組合：$w_1=0.8$，$\mu=0.22$，$\sigma=0.0894$（同第 5 題）。
+  - $\sigma^2=0.16(0.01)+0.36(0.04)=0.0016+0.0144=0.016$， $\sigma=0.1265$
+- 最小變異組合： $w_1=0.8$， $\mu=0.22$， $\sigma=0.0894$（同第 5 題）。
 
-**7. 同上資產，$\rho_{12}=0.4$**（$\sigma_{12}=0.4\times0.1\times0.2=0.008$）：
-- $w_1=0.4$、$w_2=0.6$：
+**7. 同上資產， $\rho_{12}=0.4$**（ $\sigma_{12}=0.4\times0.1\times0.2=0.008$）：
+- $w_1=0.4$、 $w_2=0.6$：
   - $\mu=0.26$
-  - $\sigma^2=0.016+2(0.4)(0.6)(0.008)=0.016+0.00384=0.01984$，$\sigma=0.1409$
+  - $\sigma^2=0.016+2(0.4)(0.6)(0.008)=0.016+0.00384=0.01984$， $\sigma=0.1409$
 - 最小變異組合：
   - $w_1=\frac{0.04-0.008}{0.01+0.04-0.016}=\frac{0.032}{0.034}=0.9412$
   - $\mu=0.9412(0.2)+0.0588(0.3)=0.2059$
-  - $\sigma^2=\frac{0.0004-0.000064}{0.034}=0.009882$，$\sigma=0.0994$
+  - $\sigma^2=\frac{0.0004-0.000064}{0.034}=0.009882$， $\sigma=0.0994$
 
 📝 比較第 6、7 題：相關係數從 0 升到 0.4，同樣權重的風險從 0.1265 升到 0.1409，分散風險的效果變差。

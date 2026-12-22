@@ -57,7 +57,7 @@
 
 ## 📝 公式速查表
 
-$r_t$ 第 $t$ 期報酬；$T$ 總期數；$P$ 每年期數（日 252、週 52、月 12、季 4）；策略 S 的結果都用 Python 驗算過。
+$r_t$ 第 $t$ 期報酬； $T$ 總期數； $P$ 每年期數（日 252、週 52、月 12、季 4）；策略 S 的結果都用 Python 驗算過。
 
 | 指標 | 公式 | 策略 S |
 |---|---|---|
@@ -110,13 +110,13 @@ $r_t$ 第 $t$ 期報酬；$T$ 總期數；$P$ 每年期數（日 252、週 52、
 
 ![p.5 策略 S 與交易紀錄](img/metrics/p05.png)
 
-後面的計算都用這組資料：$V_0=100$，$R_f$ = 2.4%／年 ≈ 0.2%／月，$P=12$。
+後面的計算都用這組資料： $V_0=100$， $R_f$ = 2.4%／年 ≈ 0.2%／月， $P=12$。
 
 ![p.6 總報酬與 CAGR](img/metrics/p06.png)
 
 $$R_{total}=\frac{V_T}{V_0}-1=\prod_{t=1}^T(1+r_t)-1,\qquad \text{CAGR}=\left(\frac{V_T}{V_0}\right)^{1/Y}-1,\quad Y=\frac TP$$
 
-- **策略 S：** $1.04\times1.025\times0.97\times\cdots\times1.03=1.1809$，總報酬 18.09%。$T=12,\ P=12$，所以 $Y=1$，CAGR 也是 18.09%。
+- **策略 S：** $1.04\times1.025\times0.97\times\cdots\times1.03=1.1809$，總報酬 18.09%。 $T=12,\ P=12$，所以 $Y=1$，CAGR 也是 18.09%。
 - **多年的例子：** 100 → 150，歷時 3 年，CAGR $=1.5^{1/3}-1=14.47\%$，**不是** $50\%/3=16.67\%$。
 - **報酬是連乘，不是相加：** 12 個月相加是 17.5%，連乘是 18.09%。
 - 限制：只看頭尾、忽略過程；對起訖日期敏感；期間太短時年化會放大誤差。
@@ -140,7 +140,7 @@ $$\bar r=\frac1T\sum r_t,\qquad g=\left[\prod(1+r_t)\right]^{1/T}-1\approx\bar r
 ### 📝 Exercises 的證明
 
 > ⚠️ **投影片第二題的正負號寫反了。** 投影片寫 $\bar r\approx g-\frac{\sigma^2}{2}$，老師在 1104 影片也照著念（1104 影片 12:07–12:31）。正確的是 $\bar r\approx g+\frac{\sigma^2}{2}$，也就是同一頁左邊的公式 $g\approx\bar r-\frac{\sigma^2}{2}$。
-> 檢查：若投影片的式子成立，$\bar r$ 會比 $g$ 小，和第一題 $\bar r\ge g$ 矛盾。
+> 檢查：若投影片的式子成立， $\bar r$ 會比 $g$ 小，和第一題 $\bar r\ge g$ 矛盾。
 
 **第一題：證明 $\bar r\ge g$。** 用算幾不等式。令 $x_t=1+r_t>0$：
 
@@ -152,11 +152,11 @@ $$1+\bar r=\frac1T\sum x_t\ \ge\ \left(\prod x_t\right)^{1/T}=1+g$$
 
 $$\ln(1+g)=\frac1T\sum\ln(1+r_t)\approx\bar r-\frac{1}{2T}\sum r_t^2$$
 
-因為 $\frac1T\sum r_t^2=\sigma^2+\bar r^2$（$\sigma^2$ 用分母 $T$ 的變異數，$T$ 大時和 $T-1$ 差很少）：
+因為 $\frac1T\sum r_t^2=\sigma^2+\bar r^2$（ $\sigma^2$ 用分母 $T$ 的變異數， $T$ 大時和 $T-1$ 差很少）：
 
 $$\ln(1+g)\approx\bar r-\frac{\sigma^2+\bar r^2}{2}$$
 
-左邊同樣展開成 $g-g^2/2$。$g$ 和 $\bar r$ 很接近，$g^2/2$ 與 $\bar r^2/2$ 幾乎抵銷，得到
+左邊同樣展開成 $g-g^2/2$。 $g$ 和 $\bar r$ 很接近， $g^2/2$ 與 $\bar r^2/2$ 幾乎抵銷，得到
 
 $$g\approx\bar r-\frac{\sigma^2}{2}$$
 
@@ -164,7 +164,7 @@ $$g\approx\bar r-\frac{\sigma^2}{2}$$
 
 $$R_{ann}=(1+g)^P-1,\qquad \sigma_{ann}=\sigma_p\sqrt P$$
 
-📝 **投影片說「$\bar r\times P$ 會高估」，不一定成立。** 用策略 S 算就知道：
+📝 **投影片說「 $\bar r\times P$ 會高估」，不一定成立。** 用策略 S 算就知道：
 
 | 計算方式 | 結果 | 和正確值比 |
 |---|---|---|
@@ -235,7 +235,7 @@ $$DD_t=\frac{V_t}{\max_{s\le t}V_s}-1,\qquad\text{MDD}=\min_tDD_t$$
 | $DD_t$（%） | 0 | 0 | 0 | −3.0 | 0 | −6.0 | **−7.88** | −4.66 | 0 | −1.5 | 0 | 0 | 0 |
 
 - **MDD** $=100.02/108.57-1=-7.88\%$（M4 → M6）。
-- **MDD 不是最大單月虧損（−6%）：** 連續虧損會累積，$0.94\times0.98-1=-7.88\%$。
+- **MDD 不是最大單月虧損（−6%）：** 連續虧損會累積， $0.94\times0.98-1=-7.88\%$。
 - **回復期（Time Under Water）：** 從高點到重新創新高，M4 → M8 共 **4 個月**（17:58–18:39）。
 - 限制：只看單一最壞事件；回測期間越長，MDD 通常越大，所以不同長度的回測不能直接比較。
 
@@ -280,7 +280,7 @@ $$S_m=\frac{\mu_m-\mu_{m0}}{\sigma_m},\qquad S_y=S_m\sqrt{12}$$
 
 ![p.13 Sharpe Ratio 的直覺](img/metrics/p13.png)
 
-- X：$(10-2)/5=1.6$；Y：$(10-2)/20=0.4$。平均報酬相同，波動大的 Sharpe 較低。
+- X： $(10-2)/5=1.6$；Y： $(10-2)/20=0.4$。平均報酬相同，波動大的 Sharpe 較低。
 
 ### 開槓桿不改變 Sharpe
 
@@ -290,7 +290,7 @@ $$R_{lev}=4R_X-3R_f=4\times10\%-3\times2\%=34\%,\qquad\sigma_{lev}=4\times5\%=20
 
 $$SR=\frac{34-2}{20}=1.6$$
 
-一般情形：$k$ 倍槓桿的超額報酬 $R_{lev}-R_f=k(R_X-R_f)$，σ 也變 $k$ 倍，分子和分母同時放大，所以 Sharpe 不變。
+一般情形： $k$ 倍槓桿的超額報酬 $R_{lev}-R_f=k(R_X-R_f)$，σ 也變 $k$ 倍，分子和分母同時放大，所以 Sharpe 不變。
 
 **最容易錯的地方：** 不能把報酬直接乘 4 變成 40%，借來的 3 份要付利息。實務上還有較高的借貸成本、保證金追繳等問題，而且回撤也會放大。
 
@@ -329,11 +329,11 @@ $$\text{Skew}=\frac{\frac1T\sum(r_t-\bar r)^3}{\sigma^3}$$
 
 $$SE(\widehat{SR})\approx\sqrt{\frac{1+SR^2/2}{T}}$$
 
-推導（delta method）：$SR=\mu/\sqrt v$，其中 $v=\sigma^2$。常態假設下 $\text{Var}(\hat\mu)=\sigma^2/T$、$\text{Var}(\hat v)\approx2\sigma^4/T$，而且兩者獨立：
+推導（delta method）： $SR=\mu/\sqrt v$，其中 $v=\sigma^2$。常態假設下 $\text{Var}(\hat\mu)=\sigma^2/T$、 $\text{Var}(\hat v)\approx2\sigma^4/T$，而且兩者獨立：
 
 $$\text{Var}(\widehat{SR})\approx\left(\frac1\sigma\right)^2\frac{\sigma^2}{T}+\left(-\frac{\mu}{2\sigma^3}\right)^2\frac{2\sigma^4}{T}=\frac1T\left(1+\frac{SR^2}{2}\right)$$
 
-**策略 S：** 月 SR = 0.34、$T=12$，標準誤約 0.297，年化約 1.03。年化 Sharpe 1.18 的 95% 信賴區間大約是 **−0.8 到 3.2**，包含 0，無法證明策略有效。注意公式裡的 SR 和 $T$ 要用同一頻率（都用月）。
+**策略 S：** 月 SR = 0.34、 $T=12$，標準誤約 0.297，年化約 1.03。年化 Sharpe 1.18 的 95% 信賴區間大約是 **−0.8 到 3.2**，包含 0，無法證明策略有效。注意公式裡的 SR 和 $T$ 要用同一頻率（都用月）。
 
 ---
 
@@ -357,7 +357,7 @@ $$\text{Sortino}=\frac{\bar r-\text{MAR}}{\sigma_D}\sqrt P$$
 
 $$\text{Calmar}=\frac{\text{CAGR}}{\lvert\text{MDD}\rvert}$$
 
-- S：$18.09/7.88=2.30$；A：$22.4/37.2=0.60$；B：$10.3/7.5=1.37$。CAGR 最高的 A，Calmar 反而最低。
+- S： $18.09/7.88=2.30$；A： $22.4/37.2=0.60$；B： $10.3/7.5=1.37$。CAGR 最高的 A，Calmar 反而最低。
 - 通常用月資料計算 MDD，只看過去 **36 個月**（28:49–29:33）。
 - 期間長度不同時不宜比較：S 只有 12 個月，A、B 有 3 年。
 - Sharpe 看「平均有多顛簸」，Calmar 看「最痛的一次」。
@@ -401,7 +401,7 @@ $$pR=1-p\quad\Rightarrow\quad p^*=\frac{1}{1+R}$$
 
 📝 **推導 $PF=\frac{pR}{1-p}$：** 總獲利 $=Np\bar W$，總虧損 $=N(1-p)\bar L$，相除即得。
 
-📝 **反例：勝率 80% 也會虧。** 平均賺 1%、平均賠 5%，$E=0.8\times1-0.2\times5=-0.2\%$／筆。
+📝 **反例：勝率 80% 也會虧。** 平均賺 1%、平均賠 5%， $E=0.8\times1-0.2\times5=-0.2\%$／筆。
 
 ---
 
@@ -416,17 +416,17 @@ $$R_{p,t}-R_f=\alpha+\beta(R_{m,t}-R_f)+\varepsilon_t$$
 
 > 老師：「所以這是一個最小平方法的問題」（34:28）
 
-📝 **黃色框：推導 α 和 β。** 令 $y_t=R_{p,t}-R_f,\ x_t=R_{m,t}-R_f$，模型是 $y=\alpha+\beta x$。套用 [OLS 筆記](<Ordinary least squares.md>)的正規方程式 $A^TA\hat\theta=A^Ty$，$A$ 的每一列是 $[1,\ x_t]$：
+📝 **黃色框：推導 α 和 β。** 令 $y_t=R_{p,t}-R_f,\ x_t=R_{m,t}-R_f$，模型是 $y=\alpha+\beta x$。套用 [OLS 筆記](<Ordinary least squares.md>)的正規方程式 $A^TA\hat\theta=A^Ty$， $A$ 的每一列是 $[1,\ x_t]$：
 
 $$\begin{bmatrix}T&\sum x_t\\\sum x_t&\sum x_t^2\end{bmatrix}\begin{bmatrix}\alpha\\\beta\end{bmatrix}=\begin{bmatrix}\sum y_t\\\sum x_ty_t\end{bmatrix}$$
 
-第一列除以 $T$：$\alpha=\bar y-\beta\bar x$。代入第二列整理：
+第一列除以 $T$： $\alpha=\bar y-\beta\bar x$。代入第二列整理：
 
 $$\beta=\frac{\sum(x_t-\bar x)(y_t-\bar y)}{\sum(x_t-\bar x)^2}=\frac{\text{Cov}(R_p,R_m)}{\text{Var}(R_m)},\qquad\alpha=(\bar R_p-R_f)-\beta(\bar R_m-R_f)$$
 
 $R_f$ 是常數，減掉它不影響共變異數和變異數。
 
-**策略 S 計算**（單位 %）：$\bar R_p=1.458,\ \bar R_m=0.75$
+**策略 S 計算**（單位 %）： $\bar R_p=1.458,\ \bar R_m=0.75$
 
 $$\beta=\frac{69.125}{46.75}=1.479,\qquad\alpha=1.258-1.479\times0.55=0.445\%/月\ \Rightarrow\ \times12=5.34\%/年$$
 
@@ -498,7 +498,7 @@ $$TE=\sigma(R_p-R_b)\sqrt P,\qquad IR=\frac{\overline{R_p-R_b}}{\sigma(R_p-R_b)}
 | 存活者偏差 survivorship bias | 只用現存股票回測，高估報酬 | 納入已下市公司 |
 | 忽略交易成本 | 沒算手續費、稅、滑價；高週轉策略影響最大 | 扣除成本後再評估 |
 | 樣本太短 | 信賴區間很大 | 涵蓋完整多空循環 |
-| 定義不一致 | 年化方式、$R_f$、MAR、頻率不同 | 統一定義並寫清楚 |
+| 定義不一致 | 年化方式、 $R_f$、MAR、頻率不同 | 統一定義並寫清楚 |
 
 ---
 
@@ -525,7 +525,7 @@ $$TE=\sigma(R_p-R_b)\sqrt P,\qquad IR=\frac{\overline{R_p-R_b}}{\sigma(R_p-R_b)}
 | p.3 | 退休基金經理人會選 A 還是 B？年輕人呢？ | 沒有絕對答案，看風險承受度和資金性質；風險調整後指標提供較公平的比較基準 |
 | p.4 | 哪些指標需要 $R_f$？ | Sharpe、Sortino 通常需要；α 的 CAPM 迴歸也需要 |
 | p.7 | 廣告寫「平均年報酬 15%」，要追問什麼？ | 是算術平均還是幾何平均？波動多大？ |
-| p.11 | CAGR 15% 的策略遇到 −50% 回撤，要幾年回本？ | 要漲一倍：$\ln2/\ln1.15\approx4.96$ 年 |
+| p.11 | CAGR 15% 的策略遇到 −50% 回撤，要幾年回本？ | 要漲一倍： $\ln2/\ln1.15\approx4.96$ 年 |
 | p.13 | Sharpe 高的策略一定賺比較多嗎？ | 不一定，可能波動和報酬都很小（例如 B） |
 | p.14 | 基金宣稱回測 Sharpe = 4，要問什麼？ | 回測期多長？樣本外表現如何？成本和滑價算了嗎？也要看偏態和 MDD |
 | p.24 | 只能放三個指標，選哪三個？ | 常見答案：CAGR、MDD、Sharpe（報酬、極端風險、風險效率） |

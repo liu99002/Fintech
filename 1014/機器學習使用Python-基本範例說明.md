@@ -22,8 +22,8 @@
 
 | 推測重點（📝） | 對應投影片 | 要會什麼（可直接作答） | 關鍵提醒 |
 |---|---|---|---|
-| **混淆矩陣與 Precision / Recall / F1 / Accuracy 計算** | p.16–p.17 | 給定多類別或二元混淆矩陣，計算各類 Precision、Recall、$F_1$、整體 Accuracy、macro avg 與 weighted avg | 張老師慣例（**直行＝真實、橫列＝預測**）與 Python `sklearn`（**橫列＝真實、直行＝預測**）相反；作答必標示行列名稱！此外 p.17 投影片框錯欄且講者口頭將 Precision/Recall 說反，務必以正確定義為準 |
-| **K-fold 交叉驗證與 LOO 概念** | p.16, p.18, p.19 | 說明 $k$-fold CV 步驟（切 $k$ 份、輪流取 1 份驗證、其餘 $k-1$ 份訓練，取 $k$ 次平均）及 LOO（$k=N$）的差異與計算 | 搭配 p.19 理解調整超參數 $K$ 時「$K$ 太大或太小都不一定較準」 |
+| **混淆矩陣與 Precision / Recall / F1 / Accuracy 計算** | p.16–p.17 | 給定多類別或二元混淆矩陣，計算各類 Precision、Recall、 $F_1$、整體 Accuracy、macro avg 與 weighted avg | 張老師慣例（**直行＝真實、橫列＝預測**）與 Python `sklearn`（**橫列＝真實、直行＝預測**）相反；作答必標示行列名稱！此外 p.17 投影片框錯欄且講者口頭將 Precision/Recall 說反，務必以正確定義為準 |
+| **K-fold 交叉驗證與 LOO 概念** | p.16, p.18, p.19 | 說明 $k$-fold CV 步驟（切 $k$ 份、輪流取 1 份驗證、其餘 $k-1$ 份訓練，取 $k$ 次平均）及 LOO（ $k=N$）的差異與計算 | 搭配 p.19 理解調整超參數 $K$ 時「 $K$ 太大或太小都不一定較準」 |
 | **ROC 曲線與 AUC** | p.20 | 說明 ROC 軸（橫軸 FPR、縱軸 TPR）、原生適用二元分類，並由折點計算幾何 AUC | 了解 `iris.data[50:, :]` 只取後兩類的原因 |
 | **類別編碼選擇** | p.8–p.9 | 區分有序離散值（Label Encoding）與無序離散值（One-Hot Encoding）及不當使用 Label Encoding 的問題 | 無序類別（如國家）用 Label Encoding 會誤引入 $0 < 1 < 2$ 的假大小關係 |
 | **餘弦相似度計算** | p.23 | 寫出 $\cos\theta = \frac{\mathbf{v}_1 \cdot \mathbf{v}_2}{\lVert \mathbf{v}_1 \rVert \lVert \mathbf{v}_2 \rVert}$ 並判斷兩向量相似度與分類結果 | `scipy.spatial.distance.cosine` 回傳的是餘弦**距離** $1 - \cos\theta$，非相似度 |
@@ -140,9 +140,9 @@ plt.show()
 | `mean` | 5.843333 | 3.057333 | 3.758000 | 1.199333 |
 | `std` | 0.828066 | 0.435866 | 1.765298 | 0.762238 |
 | `min` | 4.300000 | 2.000000 | 1.000000 | 0.100000 |
-| `25%`（$Q_1$） | 5.100000 | 2.800000 | 1.600000 | 0.300000 |
+| `25%`（ $Q_1$） | 5.100000 | 2.800000 | 1.600000 | 0.300000 |
 | `50%`（中位數） | 5.800000 | 3.000000 | 4.350000 | 1.300000 |
-| `75%`（$Q_3$） | 6.400000 | 3.300000 | 5.100000 | 1.800000 |
+| `75%`（ $Q_3$） | 6.400000 | 3.300000 | 5.100000 | 1.800000 |
 | `max` | 7.900000 | 4.400000 | 6.900000 | 2.500000 |
 
 - 首先檢查 **`count`**（總筆數）：四欄皆為 `150` 代表資料齊全；若某欄僅 `148` 筆，即代表遺失 2 筆（04:00–04:20）。
@@ -152,7 +152,7 @@ plt.show()
 
 📝 **補充（Tukey 盒狀圖離群值判準與驗算）**：
 盒狀圖預設以四分位距 $\text{IQR} = Q_3 - Q_1$ 定義正常範圍 $[Q_1 - 1.5\,\text{IQR},\; Q_3 + 1.5\,\text{IQR}]$，超出範圍即標記為菱形離群點。以 p.7 表格的 `SepalWidth`（欄 `1`）驗算：
-- $Q_1 = 2.80$、$Q_3 = 3.30$ $\implies$ $\text{IQR} = 3.30 - 2.80 = 0.50$
+- $Q_1 = 2.80$、 $Q_3 = 3.30$ $\implies$ $\text{IQR} = 3.30 - 2.80 = 0.50$
 - 下界 $= 2.80 - 1.5 \times 0.50 = 2.05$；上界 $= 3.30 + 1.5 \times 0.50 = 4.05$
 - 經 Python 檢查 Iris 全部 150 筆，共有 **4 個離群值**：下方 `2.0`（1 筆，圖中橘箱下方菱形點），以及上方 `4.1, 4.2, 4.4`（3 筆，即投影片橘框圈出處）。另 `iris.describe()` 所有數值皆已用 Python 驗算與投影片小數點後六位完全吻合。
 
@@ -267,15 +267,15 @@ for each in [0, 2]:
      - $< 100\text{K}$ 樣本：先試 `Linear SVC` $\rightarrow$ 若為文字資料用 `Naive Bayes`，否則試 `KNeighborsClassifier`，若表現不佳再試 `SVC` 或 `Ensemble Classifiers`（如隨機森林）。
      - $\ge 100\text{K}$ 樣本：`SGD Classifier` 或 `kernel approximation`。
    - **預測類別 ＋ 無標籤（unlabeled data）** $\rightarrow$ **分群（Clustering，非監督式學習）**：
-     - 已知群數：$< 10\text{K}$ 用 `KMeans`（不佳再試 `Spectral Clustering`、`GMM`）；$\ge 10\text{K}$ 用 `MiniBatch KMeans`。
-     - 未知群數：$< 10\text{K}$ 用 `MeanShift`、`VBGMM`。
+     - 已知群數： $< 10\text{K}$ 用 `KMeans`（不佳再試 `Spectral Clustering`、`GMM`）； $\ge 10\text{K}$ 用 `MiniBatch KMeans`。
+     - 未知群數： $< 10\text{K}$ 用 `MeanShift`、`VBGMM`。
    - **預測連續數值** $\rightarrow$ **迴歸（Regression）**：
      - $< 100\text{K}$ 且僅少數特徵重要：`Lasso`、`ElasticNet`；否則用 `RidgeRegression`、`SVR(kernel='linear')`，不佳改試 `SVR(kernel='rbf')`、`EnsembleRegressors`。
      - $\ge 100\text{K}$：`SGD Regressor`。
    - **非預測類別／數值，僅觀察結構** $\rightarrow$ **降維（Dimensionality Reduction）**：`Randomized PCA`、`Isomap`、`Spectral Embedding`、`LLE` 等。
 
 - **有標籤 vs. 無標籤直覺舉例（07:19–07:58）**：
-  - 輸入 1000 張照片，每張都告訴機器「是貓／不是貓」$\rightarrow$ **有標籤，做分類（Classification）**。
+  - 輸入 1000 張照片，每張都告訴機器「是貓／不是貓」 $\rightarrow$ **有標籤，做分類（Classification）**。
   - 1000 張照片直接輸入、不給答案 $\rightarrow$ **無標籤，做分群（Clustering）**，機器僅能將特徵相近的樣本聚在一起。
 
 ---
@@ -296,8 +296,8 @@ print(y_test)
 ```
 
 - **切分比例**：Iris 共 150 筆，`test_size=0.2` 代表取 20% 作為測試資料：
-  - **訓練資料（`X_train`, `y_train`）**：$150 \times 0.8 = \mathbf{120}$ 筆
-  - **測試資料（`X_test`, `y_test`）**：$150 \times 0.2 = \mathbf{30}$ 筆
+  - **訓練資料（`X_train`, `y_train`）**： $150 \times 0.8 = \mathbf{120}$ 筆
+  - **測試資料（`X_test`, `y_test`）**： $150 \times 0.2 = \mathbf{30}$ 筆
 - **生活比喻（08:33–09:02）**：老師想測學生有沒有真的學會，不會把 10 題全教完才拿原題考，而是先藏起 2 題（測試集），用前 8 題教導練習（訓練集），最後拿沒見過的 2 題測驗泛化能力。
 
 📝 **補充**：
@@ -400,8 +400,8 @@ scores = cross_val_score(knn, X_test, y_test, cv=LeaveOneOut(), scoring='accurac
    $$d_p(\mathbf{x}, \mathbf{y}) = \left( \sum_{j=1}^{D} \lvert x_j - y_j \rvert^p \right)^{1/p}$$
    當 $p = 2$ 時即為歐氏距離 $d_2(\mathbf{x}, \mathbf{y}) = \sqrt{\sum_{j=1}^{D} (x_j - y_j)^2}$。
 2. **驗算例（`weights='uniform'` vs. `weights='distance'`）**：
-   設測試點 $\mathbf{x} = (5.0, 3.0)$，$K = 3$ 個最近鄰為 $A=(5.0, 3.4)$（類別 0）、$B=(6.0, 3.0)$（類別 1）、$C=(5.0, 2.0)$（類別 1）。
-   - 歐氏距離：$d_A = 0.40$、$d_B = 1.00$、$d_C = 1.00$。
+   設測試點 $\mathbf{x} = (5.0, 3.0)$， $K = 3$ 個最近鄰為 $A=(5.0, 3.4)$（類別 0）、 $B=(6.0, 3.0)$（類別 1）、 $C=(5.0, 2.0)$（類別 1）。
+   - 歐氏距離： $d_A = 0.40$、 $d_B = 1.00$、 $d_C = 1.00$。
    - 若採 **`weights='uniform'`**：類別 0 得 1 票、類別 1 得 2 票 $\implies$ 預測**類別 1**。
    - 若採 **`weights='distance'`**：類別 0 權重 $= 1/0.40 = 2.50$；類別 1 權重 $= 1/1.00 + 1/1.00 = 2.00$ $\implies$ 預測**類別 0**。
 3. **`cross_val_score` 寫法提醒**：p.16 最後一行將 `(X_test, y_test)` 傳入 `cross_val_score`，在實務上並不恰當——交叉驗證應該對**完整資料集 `(X, y)`**（如 p.19 寫法）或**訓練集 `(X_train, y_train)`** 進行，而不是只在 30 筆測試集上做（會浪費 120 筆訓練資料）。此外，p.16 未執行 `print(scores.mean())`，圖中輸出的矩陣與報表皆來自上面的 `confusion_matrix` 與 `classification_report`。
@@ -432,7 +432,7 @@ scores = cross_val_score(knn, X_test, y_test, cv=LeaveOneOut(), scoring='accurac
 
 #### （2）📝 各項分類指標定義與本題完整驗算
 
-對單一類別 $c$（將類別 $c$ 視為正類、其餘類別視為負類），令 $\text{TP}_c$ 為真實為 $c$ 且預測為 $c$ 的筆數、$\text{FP}_c$ 為非 $c$ 卻被誤判為 $c$ 的筆數、$\text{FN}_c$ 為真實為 $c$ 卻被漏判為他類的筆數：
+對單一類別 $c$（將類別 $c$ 視為正類、其餘類別視為負類），令 $\text{TP}_c$ 為真實為 $c$ 且預測為 $c$ 的筆數、 $\text{FP}_c$ 為非 $c$ 卻被誤判為 $c$ 的筆數、 $\text{FN}_c$ 為真實為 $c$ 卻被漏判為他類的筆數：
 
 $$\text{Precision}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FP}_c} = \frac{\text{正確預測為 } c \text{ 的筆數}}{\text{所有預測為 } c \text{ 的筆數（看預測方向）}}$$
 
@@ -450,16 +450,16 @@ $$\text{Accuracy} = \frac{\sum_{c} \text{TP}_c}{N}$$
 | 1（Versicolor） | 11 | $11/(11+1) = 0.9167 \to 0.92$ | $11/(11+1) = 0.9167 \to 0.92$ | $0.92$ | 12 |
 | 2（Virginica） | 9 | $9/(1+9) = 0.9000 \to 0.90$ | $9/(1+9) = 0.9000 \to 0.90$ | $0.90$ | 10 |
 
-- **整體準確率（`accuracy`）**：$\frac{8 + 11 + 9}{30} = \frac{28}{30} \approx 0.9333 \to \mathbf{0.93}$
-- **宏平均（`macro avg`，各類等權平均）**：$\frac{1.0000 + 11/12 + 0.9000}{3} \approx 0.9389 \to \mathbf{0.94}$
-- **加權平均（`weighted avg`，依 `support` 加權）**：$\frac{8 \times 1.00 + 12 \times \frac{11}{12} + 10 \times 0.90}{30} = \frac{28}{30} \approx 0.9333 \to \mathbf{0.93}$
+- **整體準確率（`accuracy`）**： $\frac{8 + 11 + 9}{30} = \frac{28}{30} \approx 0.9333 \to \mathbf{0.93}$
+- **宏平均（`macro avg`，各類等權平均）**： $\frac{1.0000 + 11/12 + 0.9000}{3} \approx 0.9389 \to \mathbf{0.94}$
+- **加權平均（`weighted avg`，依 `support` 加權）**： $\frac{8 \times 1.00 + 12 \times \frac{11}{12} + 10 \times 0.90}{30} = \frac{28}{30} \approx 0.9333 \to \mathbf{0.93}$
 
 #### （3）📝 重大錯誤提醒：p.17 投影片與講者口頭的三處錯誤（考試極易踩雷！）
 
-本題混淆矩陣剛好是**對稱矩陣**（$\text{CM}_{1,2} = \text{CM}_{2,1} = 1$），導致每個類別的 Precision、Recall、$F_1$ 數值完全一樣，掩蓋了以下三處嚴重錯誤：
+本題混淆矩陣剛好是**對稱矩陣**（ $\text{CM}_{1,2} = \text{CM}_{2,1} = 1$），導致每個類別的 Precision、Recall、 $F_1$ 數值完全一樣，掩蓋了以下三處嚴重錯誤：
 
 1. **投影片表格框錯欄位**：左上報表中，橘框原意要標示類別 1 的 **precision**，卻框到了 **recall** 欄的 `0.92`；藍框原意要標示類別 2 的 **recall**，卻框到了 **f1-score** 欄的 `0.90`。
-2. **藍框文字筆誤**：投影片藍框寫「真實資料有 **11 筆**資料是 virginica 品種，有 9 筆分為 virginica、1 筆分錯，因此 recall = 9/10 = 0.90」——$9 + 1 = \mathbf{10}$ 筆，不是 11 筆。
+2. **藍框文字筆誤**：投影片藍框寫「真實資料有 **11 筆**資料是 virginica 品種，有 9 筆分為 virginica、1 筆分錯，因此 recall = 9/10 = 0.90」—— $9 + 1 = \mathbf{10}$ 筆，不是 11 筆。
 3. **講者口頭將 Precision 與 Recall 定義完全說反（12:28–13:07）**：
    - 投影片文字框本身的方向是**對的**（Precision 看直向預測結果；Recall 看橫向真實資料）。
    - 但講者 12:28–12:41 講 Precision 時卻說「看真實的資料，本來的變色鳶尾有 11+1=12 筆」（這其實是 **Recall** 的定義）；12:45–13:07 講 Recall 時卻說「從它的預測資料去看，維吉尼亞鳶尾有 10 筆被預測出來」（這其實是 **Precision** 的定義）。
@@ -478,7 +478,7 @@ $$\begin{bmatrix} 8 & 0 & 0 \\ 0 & 10 & 2 \\ 0 & 0 & 10 \end{bmatrix}$$
   - $\text{Precision}_2 = \frac{10}{12} \approx \mathbf{0.8333}$（預測為 2 者混入 2 筆誤判）
   - $\text{Recall}_2 = \frac{10}{10} = \mathbf{1.0000}$（所有真實為 2 者全找出）
   - $F_{1,2} = \frac{2 \times \frac{10}{12} \times 1.0000}{\frac{10}{12} + 1.0000} = \frac{20}{22} \approx \mathbf{0.9091}$
-- **整體準確率**：$\frac{8+10+10}{30} = \frac{28}{30} \approx \mathbf{0.9333}$
+- **整體準確率**： $\frac{8+10+10}{30} = \frac{28}{30} \approx \mathbf{0.9333}$
 
 ---
 
@@ -531,7 +531,7 @@ plt.ylabel('CrossValidation accuracy')
 plt.show()
 ```
 
-- **核心觀察**（14:46–14:59）：不同的鄰居個數 $K$ 會明顯影響分類準確率；$K$ 取越大並不一定越準確。
+- **核心觀察**（14:46–14:59）：不同的鄰居個數 $K$ 會明顯影響分類準確率； $K$ 取越大並不一定越準確。
 
 📝 **補充（Python 實測核對與偏差–變異權衡）**：
 - 以 Python 重跑 p.19 完整程式（scikit-learn 對分類任務預設使用 Stratified 10-fold CV），所得曲線與投影片折線圖完全一致：
@@ -575,10 +575,10 @@ plt.show()
 📝 **補充（ROC/AUC 定義、幾何面積驗算與新版 API 更新）**：
 1. **ROC 座標軸公式**：隨分類機率門檻（threshold）由高到低變動，繪出各門檻下的點：
    $$\text{TPR（真陽性率，縱軸）} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \text{Recall}, \qquad \text{FPR（偽陽性率，橫軸）} = \frac{\text{FP}}{\text{FP} + \text{TN}}$$
-   - 理想分類器曲線貼近左上角 $(0, 1)$，$\text{AUC} = 1.0$；隨機猜測為對角線，$\text{AUC} = 0.5$。
+   - 理想分類器曲線貼近左上角 $(0, 1)$， $\text{AUC} = 1.0$；隨機猜測為對角線， $\text{AUC} = 0.5$。
    - 本題 `irisy` 標籤為 `{1, 2}`，scikit-learn 預設以較大值 `2`（Virginica）作為正類（`pos_label=2`）。
 2. **本頁 ROC 曲線 AUC 幾何驗算**：
-   觀察 p.20 圖中 4 個頂點依序為 $(0, 0) \to (\frac{1}{6}, 0.75) \to (\frac{1}{6}, 1.0) \to (1, 1)$（對應 20 筆測試集中負類 12 筆、正類 8 筆，其中 $\frac{2}{12} = \frac{1}{6} \approx 0.167$、$\frac{6}{8} = 0.75$）。其線下面積為左側直角三角形加上右側矩形：
+   觀察 p.20 圖中 4 個頂點依序為 $(0, 0) \to (\frac{1}{6}, 0.75) \to (\frac{1}{6}, 1.0) \to (1, 1)$（對應 20 筆測試集中負類 12 筆、正類 8 筆，其中 $\frac{2}{12} = \frac{1}{6} \approx 0.167$、 $\frac{6}{8} = 0.75$）。其線下面積為左側直角三角形加上右側矩形：
    $$\text{AUC} = \frac{1}{2} \times \frac{1}{6} \times 0.75 + \left(1 - \frac{1}{6}\right) \times 1.0 = \frac{1}{16} + \frac{5}{6} = \frac{43}{48} \approx 0.8958 \approx \mathbf{0.90}$$
    與圖例顯示的 `AUC = 0.90` 完全吻合！
 3. **API 更新提醒**：`plot_roc_curve` 自 **scikit-learn 1.2 起已移除**，現行版本應改寫為：
@@ -687,10 +687,10 @@ print("Predict Label:", predict_labels(bc.encode(sents)))
 1. **餘弦相似度與餘弦距離公式**：
    給定兩非零向量 $\mathbf{v}_1, \mathbf{v}_2 \in \mathbb{R}^d$：
    $$\text{cosine\_sim}(\mathbf{v}_1, \mathbf{v}_2) = \cos\theta = \frac{\mathbf{v}_1 \cdot \mathbf{v}_2}{\lVert \mathbf{v}_1 \rVert_2 \,\lVert \mathbf{v}_2 \rVert_2} \in [-1, 1]$$
-   而 `scipy.spatial.distance.cosine(v1, v2)` 回傳的是**餘弦距離** $d_{\text{cos}} = 1 - \cos\theta \in [0, 2]$，因此程式碼以 `1 - spatial.distance.cosine(v1, v2)` 還原為餘弦相似度；夾角 $\theta$ 越小，$\cos\theta$ 越接近 $1$，代表語意越相近。
+   而 `scipy.spatial.distance.cosine(v1, v2)` 回傳的是**餘弦距離** $d_{\text{cos}} = 1 - \cos\theta \in [0, 2]$，因此程式碼以 `1 - spatial.distance.cosine(v1, v2)` 還原為餘弦相似度；夾角 $\theta$ 越小， $\cos\theta$ 越接近 $1$，代表語意越相近。
 2. **導正講者口頭敘述（18:55–19:22）**：影片中講者稱「這三種都會分別有各自的 cos 值，問題輸進去也會算出一個 cos 值，看哪個最接近」，這在數學上並不正確——**單一向量本身沒有獨立的 $\cos$ 值**！實際上程式碼 `cosine_sim(v, c)` 是將問題向量 $\mathbf{v}$ **成對地**與三個類別向量 $\mathbf{c}_0, \mathbf{c}_1, \mathbf{c}_2$ 分別計算兩向量間的夾角餘弦值，再以 `argmax(cos_sim)` 選出**最大**的餘弦相似度對應類別。
 3. **Python 驗算小例**：
-   設簡化的 3 維句向量中，問題句為 $\mathbf{v}_q = (1, 2, 0)$，三個類別向量分別為 $\mathbf{c}_0 = (2, 3, 0)$、$\mathbf{c}_1 = (0, 1, 2)$、$\mathbf{c}_2 = (-1, 0, 1)$：
+   設簡化的 3 維句向量中，問題句為 $\mathbf{v}_q = (1, 2, 0)$，三個類別向量分別為 $\mathbf{c}_0 = (2, 3, 0)$、 $\mathbf{c}_1 = (0, 1, 2)$、 $\mathbf{c}_2 = (-1, 0, 1)$：
    - $\text{sim}(\mathbf{v}_q, \mathbf{c}_0) = \frac{1(2) + 2(3) + 0(0)}{\sqrt{5}\sqrt{13}} = \frac{8}{\sqrt{65}} \approx \mathbf{0.9923}$（餘弦距離 $0.0077$）
    - $\text{sim}(\mathbf{v}_q, \mathbf{c}_1) = \frac{0 + 2 + 0}{\sqrt{5}\sqrt{5}} = \frac{2}{5} = \mathbf{0.4000}$（餘弦距離 $0.6000$）
    - $\text{sim}(\mathbf{v}_q, \mathbf{c}_2) = \frac{-1 + 0 + 0}{\sqrt{5}\sqrt{2}} = \frac{-1}{\sqrt{10}} \approx \mathbf{-0.3162}$（餘弦距離 $1.3162$）

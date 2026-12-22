@@ -27,7 +27,7 @@
 | ★★ | p.12 🔴🔇 | 寫出 Mean、Median、Mode 的定義，並判斷左偏（負偏態）、對稱、右偏（正偏態）分佈下三者的大小關係（左偏 $\text{mean} < \text{median} < \text{mode}$；對稱三者相等；右偏 $\text{mean} > \text{median} > \text{mode}$） | 只有 `Quiz!` 標籤，影片未涵蓋 🔇 |
 | ★ | p.13–p.14 🔇 | 寫出連續機率密度函數 $f(x)$ 的 Mode、Median、Mean 積分公式（並理解為何 $x_{\text{mean}}$ 永遠是單一數值），以及計算分段線性 PDF-like histogram 的 Mean、Median、Mode（📝 延續 p.12 🔴 且為數學計算題） | 無 `Quiz!` 標籤，影片未涵蓋 🔇 |
 | ★ | p.17–p.18 🔇 | 掌握補值兩步驟（決定鄰域 → 推導數值），並能手算歷屆考題 Problem 96（20%）：同性別平均、同性別同類別平均、1D 線性內插、2-NN 平均（📝 直接測驗 p.5 🔴 與 p.17 方法） | 無 `Quiz!` 標籤（但 p.18 本身為歷屆 20% 考題截圖），影片未涵蓋 🔇 |
-| ★ | p.4 | 列出異常值偵測方法（domain know-how、box plot、多模型 LOO-CV），並解釋為何單一類別中某特徵全為定值會導致 Naïve Bayes 錯誤（$\sigma = 0$ 造成除以零） | 無 `Quiz!` 標籤；老師針對投影片 `Why?` 提示：「算它的 standard deviation 就發覺等於 0……就會發生除以零的問題，這個 Why 同學們可以自己去算一遍試看看」（07:29–07:53） |
+| ★ | p.4 | 列出異常值偵測方法（domain know-how、box plot、多模型 LOO-CV），並解釋為何單一類別中某特徵全為定值會導致 Naïve Bayes 錯誤（ $\sigma = 0$ 造成除以零） | 無 `Quiz!` 標籤；老師針對投影片 `Why?` 提示：「算它的 standard deviation 就發覺等於 0……就會發生除以零的問題，這個 Why 同學們可以自己去算一遍試看看」（07:29–07:53） |
 | ★ | p.6–p.8 | 說明 MICE 迭代流程與為何僅能用於訓練集、測試集缺漏值處理流程（複製 $c$ 份 → 補值 → 分類取 $\arg\max_i P_i$），以及 Cross Validation 時先補值（Approximate）為何有資料洩漏而須改用 Exact method | 無 `Quiz!` 標籤；老師強調：「這個做法有點 tricky……這就是各位要小心的地方」（18:05–21:28）、「進行 cross validation 的時候也要特別小心……這樣做是錯的」（21:35–25:07） |
 | ★ | p.9 | 說明高缺漏率且大型資料集可直接刪除特徵（列）或資料筆（行），且挑選刪除 $n$ 個特徵／資料筆使整體缺漏率最小化對應 **Maximum Coverage Problem**（常用 greedy search） | 無 `Quiz!` 標籤；老師：「跟這個 maximum coverage problem 很接近……通常就用一個 greedy 的 search」（25:13–29:35） |
 
@@ -57,7 +57,7 @@
 - **Feature matrix（特徵矩陣）**：維度 $d \times n$
   - $d$：特徵維度（feature dimension，橫列數）
   - $n$：資料筆數（data count，即 $n$ 個 I/O pairs，直行數）
-- **Class label（類別標籤）**：維度 $1 \times n$，數值範圍為 $1 \sim c$（$c$ 為類別總數）
+- **Class label（類別標籤）**：維度 $1 \times n$，數值範圍為 $1 \sim c$（ $c$ 為類別總數）
 - **I/O pair**：每一行（column）代表一筆完整資料，上方為輸入特徵向量（Input），最下方為真實類別標籤（Output / ground truth）。
 
 ### Column-major vs. Row-major
@@ -67,7 +67,7 @@
 | **Column-major（本課程採用）** | 每**直行**＝一筆 I/O pair；每**橫列**＝一個 feature | 符合數學家慣例（向量預設為行向量 column vector），一筆資料位於連續記憶體空間；但對人類閱讀較不直覺（02:35–03:39） |
 | **Row-major** | 每**橫列**＝一筆 I/O pair；每**直行**＝一個 feature | 較符合人類逐筆檢視表格的直覺（如一般 CSV／DataFrame）（03:12–03:25） |
 
-- **圖示驗算**：投影片中 $d = 6$、$n = 10$、$c = 3$，類別標籤序列為 $[3, 3, 2, 1, 1, 2, 2, 2, 1, 2]$。
+- **圖示驗算**：投影片中 $d = 6$、 $n = 10$、 $c = 3$，類別標籤序列為 $[3, 3, 2, 1, 1, 2, 2, 2, 1, 2]$。
   - Class 1 共 $3$ 筆、Class 2 共 $5$ 筆、Class 3 共 $2$ 筆 → **Class size ratio = $3 : 5 : 2$**（驗算正確）。
 
 ---
@@ -123,9 +123,9 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 
 📝 **補充算例（Mean vs. Median 受極端值影響）：**
 假設 6 位受訪者的月收入（千元）為 $[40, 45, 50, 50, 55, 1000]$（含一位極端高薪者 $1000$），第 7 筆收入缺漏：
-- **Mean**：$\frac{40 + 45 + 50 + 50 + 55 + 1000}{6} = \frac{1240}{6} = \frac{620}{3} \approx 206.67$（千元）→ 嚴重高估一般人收入。
+- **Mean**： $\frac{40 + 45 + 50 + 50 + 55 + 1000}{6} = \frac{1240}{6} = \frac{620}{3} \approx 206.67$（千元）→ 嚴重高估一般人收入。
 - **Median**：排序後取中間兩數平均 $\frac{50 + 50}{2} = 50$（千元）→ 完全不受極端值 $1000$ 影響。
-- **Mode**：$50$（千元）。
+- **Mode**： $50$（千元）。
 
 ### Simple Imputing 的優缺點（Pros and Cons）
 - **優點（Pros）**：快速、容易實作（Quick and easy）；不會增加新資料也不會刪除原始資料（11:13–11:22）。
@@ -167,15 +167,15 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
    - 需要把**類別標籤當作特徵（use the labels as a feature）**參與建模——測試集未知真實標籤，故無法直接套用！
 
 📝 **補充數值算例（MICE 迭代收斂過程，Python 驗算）：**
-假設訓練集有 5 筆樣本、兩個數值特徵 $(x_1, x_2)$（實務分類問題會再把 class label 也納入自變數），其中 $s_4$ 缺 $x_2$、$s_5$ 缺 $x_1$：
-- 原始資料：$s_1(10, 22)$、$s_2(20, 38)$、$s_3(30, 62)$、$s_4(40, \text{?})$、$s_5(\text{?}, 50)$（真實趨勢約為 $x_2 \approx 2x_1$）。
+假設訓練集有 5 筆樣本、兩個數值特徵 $(x_1, x_2)$（實務分類問題會再把 class label 也納入自變數），其中 $s_4$ 缺 $x_2$、 $s_5$ 缺 $x_1$：
+- 原始資料： $s_1(10, 22)$、 $s_2(20, 38)$、 $s_3(30, 62)$、 $s_4(40, \text{?})$、 $s_5(\text{?}, 50)$（真實趨勢約為 $x_2 \approx 2x_1$）。
 
 | 迭代階段 | $s_4$ 的 $x_2$ 補值 | $s_5$ 的 $x_1$ 補值 | 說明 |
 |---|---|---|---|
-| **初始（Simple Mean）** | $43.0000$ | $25.0000$ | $x_2$ 已知平均 $\frac{22+38+62+50}{4}=43$；$x_1$ 已知平均 $\frac{10+20+30+40}{4}=25$ |
+| **初始（Simple Mean）** | $43.0000$ | $25.0000$ | $x_2$ 已知平均 $\frac{22+38+62+50}{4}=43$； $x_1$ 已知平均 $\frac{10+20+30+40}{4}=25$ |
 | **第 1 輪（Linear Reg.）** | $80.2857$ | $24.7142$ | 先用 $\{s_1,s_2,s_3,s_5\}$ 擬合 $\hat{x}_2 = 1.9886 x_1 + 0.7429$ 預測 $s_4$；再更新 $s_4$ 後用 $\{s_1,s_2,s_3,s_4\}$ 擬合 $\hat{x}_1 = 0.5002 x_2 - 0.2940$ 預測 $s_5$ |
 | **第 2 輪** | $80.6137$ | $24.6748$ | 因 $s_5$ 已更新，重新迴歸預測 $s_4$ 與 $s_5$ |
-| **第 3 輪** | $80.6577$ | $24.6695$ | 變動量大幅縮小（$< 0.05$） |
+| **第 3 輪** | $80.6577$ | $24.6695$ | 變動量大幅縮小（ $< 0.05$） |
 | **第 4 輪** | $80.6635$ | $24.6688$ | 趨近收斂 |
 | **第 5 輪** | $80.6643$ | $24.6687$ | 收斂（變化 $< 0.001$）；可見初始簡單平均 $43$ 嚴重偏低，MICE 透過特徵相關性修正至合理值 $\approx 80.66$ |
 
@@ -196,7 +196,7 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 2. **Impute（依各假設類別分別補值）**：
    - 利用已補值完成並建好模型的訓練集，對這 $c$ 筆測試輸入各自補齊缺漏特徵，得到 $c$ 個完整向量 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_c$（19:12–19:35）。
 3. **Classify（分別評估對應類別的機率／概似度）**：
-   - 將每個 $\mathbf{v}_i$ 輸入已訓練好的分類器，計算「$\mathbf{v}_i$ 屬於其假設類別 $i$ 的機率或概似度（probability / likelihood）」$P_i$（19:37–20:13）：
+   - 將每個 $\mathbf{v}_i$ 輸入已訓練好的分類器，計算「 $\mathbf{v}_i$ 屬於其假設類別 $i$ 的機率或概似度（probability / likelihood）」 $P_i$（19:37–20:13）：
      - $P_1 = P(\text{class } 1 \mid \mathbf{v}_1)$（或概似度 $p(\mathbf{v}_1 \mid \text{class } 1)$）
      - $P_2 = P(\text{class } 2 \mid \mathbf{v}_2)$
      - $P_3 = P(\text{class } 3 \mid \mathbf{v}_3)$
@@ -205,10 +205,10 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
    （20:14–21:04）
 
 📝 **補充理解（與 p.15 連結）：**
-例如在性別—身高—體重（GHW）分類問題（$c = 2$：男、女）中，收到測試資料 `(height = 180, weight = NaN)`：
+例如在性別—身高—體重（GHW）分類問題（ $c = 2$：男、女）中，收到測試資料 `(height = 180, weight = NaN)`：
 1. **Duplicate**：複製為 `(180, NaN, male)` 與 `(180, NaN, female)`。
 2. **Impute**：利用訓練集分別補值，得到 $\mathbf{v}_{\text{male}} = (180, 86)$ 與 $\mathbf{v}_{\text{female}} = (180, 74)$。
-3. **Classify**：用分類器評估 $P_{\text{male}} = P(\text{male} \mid 180, 86)$ 與 $P_{\text{female}} = P(\text{female} \mid 180, 74)$；因身高 180 cm 在男性分佈機率密度遠高於女性，$P_{\text{male}} > P_{\text{female}}$，故判定為 **male**。
+3. **Classify**：用分類器評估 $P_{\text{male}} = P(\text{male} \mid 180, 86)$ 與 $P_{\text{female}} = P(\text{female} \mid 180, 74)$；因身高 180 cm 在男性分佈機率密度遠高於女性， $P_{\text{male}} > P_{\text{female}}$，故判定為 **male**。
 
 ---
 
@@ -243,12 +243,12 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
    - 給定刪除數量上限 $n$（📝 注意：此處 $n$ 指要刪除的特徵數或資料筆數，與 p.3 代表資料總筆數的 $n$ 意義不同），挑選刪除 $n$ 個特徵（列）或 $n$ 個 I/O pairs（行），使剩下的**整體缺漏率（overall missing data ratio）最小化**（等價於**整體有效資料率 overall regular data ratio 最大化**）（27:21–28:17）。
    - 此問題對應演算法領域的 **Maximum Coverage Problem**（NP-hard，不易求精確最佳解），實務上通常採用 **Greedy search（貪婪搜尋）** 啟發式求解（28:19–29:17）。
 
-### 投影片兩張矩陣圖數字驗算（$d = 6, n_{\text{data}} = 10$，共 $60$ 格）
+### 投影片兩張矩陣圖數字驗算（ $d = 6, n_{\text{data}} = 10$，共 $60$ 格）
 - **左圖（適合刪特徵／列）**：
-  - 缺漏格數（由第 1 列至第 6 列）：$8 + 8 + 1 + 2 + 1 + 1 = 21$ 格 → **Missing data ratio $= 21/60 = 35.0\%$**（與投影片相符）。
+  - 缺漏格數（由第 1 列至第 6 列）： $8 + 8 + 1 + 2 + 1 + 1 = 21$ 格 → **Missing data ratio $= 21/60 = 35.0\%$**（與投影片相符）。
   - 📝 **刪除效果驗算**：若直接刪除缺漏最嚴重的前 2 個特徵（各缺 8/10），剩下 $4 \times 10 = 40$ 格中僅剩 $5$ 格缺漏，整體缺漏率大幅降至 **$5/40 = 12.5\%$**。
 - **右圖（適合刪資料筆／行）**：
-  - 缺漏格數（由第 1 行至第 10 行）：$1 + 0 + 1 + 0 + 0 + 1 + 0 + 1 + 5 + 5 = 14$ 格 → **Missing data ratio $= 14/60 \approx 23.33\%$**（與投影片相符）。
+  - 缺漏格數（由第 1 行至第 10 行）： $1 + 0 + 1 + 0 + 0 + 1 + 0 + 1 + 5 + 5 = 14$ 格 → **Missing data ratio $= 14/60 \approx 23.33\%$**（與投影片相符）。
   - 📝 **刪除效果驗算**：若直接刪除最後 2 筆資料（各缺 5/6），剩下 $6 \times 8 = 48$ 格中僅剩 $4$ 格缺漏，整體缺漏率大幅降至 **$4/48 \approx 8.33\%$**。
 
 ---
@@ -273,7 +273,7 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 - **流程**：`Data → Histogram → PDF`
 - 📝 **補充講解**：
   - 投影片左圖（`Data histogram`）呈現原始資料的次數直方圖（縱軸為 `Counts`）與平滑擬合曲線（多峰分佈，如核密度估計 KDE 或高斯混合模型 GMM）。
-  - 右圖（`1D Gaussian PDF identified by MLE`）則是將直方圖面積正規化（使總面積為 $1$）後，以最大概似估計（MLE）配適一維高斯機率密度函數（PDF）$f(x)$。
+  - 右圖（`1D Gaussian PDF identified by MLE`）則是將直方圖面積正規化（使總面積為 $1$）後，以最大概似估計（MLE）配適一維高斯機率密度函數（PDF） $f(x)$。
   - **為何放這頁？** 作為 p.12–p.14 的橋梁：將離散樣本的統計量（Mean、Median、Mode）推廣到**連續機率密度函數 $f(x)$** 上的數學定義。
 
 ---
@@ -285,7 +285,7 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 > ⚠️ 本頁有 **`Quiz!`** 標籤，但影片未涵蓋（🔇），務必熟記三者定義與三大偏態分佈的大小順序！
 
 ### 分佈的代表數值（Representative Numbers of Distributions）
-- **Mean（平均數）**：所有樣本的算術平均（Average of samples），$\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$。
+- **Mean（平均數）**：所有樣本的算術平均（Average of samples）， $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$。
 - **Median（中位數）**：將樣本排序後位於正中央的數值（Middle number of sample after sorting；偶數筆則取中間兩數平均）。
 - **Mode（眾數）**：樣本中出現次數最多的數值（Most-appearing number of samples；在連續分佈中即 PDF 最高峰的位置）。
 
@@ -306,9 +306,9 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
    - 因此看尾巴指向哪邊，**Mean 就在最靠近尾巴的那一側**！
 
 📝 **離散樣本數值驗算例（Python 驗算）：**
-- **左偏樣本** $[1, 9, 10, 11, 11, 12]$：$\text{mean} = 9 < \text{median} = 10.5 < \text{mode} = 11$。
-- **對稱樣本** $[1, 2, 3, 3, 4, 5]$：$\text{mean} = 3 = \text{median} = 3 = \text{mode} = 3$。
-- **右偏樣本** $[1, 2, 2, 3, 4, 12]$：$\text{mean} = 4 > \text{median} = 2.5 > \text{mode} = 2$。
+- **左偏樣本** $[1, 9, 10, 11, 11, 12]$： $\text{mean} = 9 < \text{median} = 10.5 < \text{mode} = 11$。
+- **對稱樣本** $[1, 2, 3, 3, 4, 5]$： $\text{mean} = 3 = \text{median} = 3 = \text{mode} = 3$。
+- **右偏樣本** $[1, 2, 2, 3, 4, 12]$： $\text{mean} = 4 > \text{median} = 2.5 > \text{mode} = 2$。
 
 ---
 
@@ -316,7 +316,7 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 
 ![p.13 Definitions of Mean, Median, and Mode over Distributions](img/missing_data/p13.png)
 
-給定隨機變數 $x$ 的機率密度函數（或未正規化的 PDF-like 函數）$f(x) \ge 0$：
+給定隨機變數 $x$ 的機率密度函數（或未正規化的 PDF-like 函數） $f(x) \ge 0$：
 
 1. **眾數（Mode）**：使密度函數 $f(x)$ 達到最大值的 $x$
    $$x_{\text{mode}} = \arg\max_{x} f(x)$$
@@ -329,7 +329,7 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 📝 **補充關鍵細節（為何要寫分母 $\int_{-\infty}^{\infty} f(x)\,dx$？為何只有 Mean 保證是單一數值？）：**
 - **為何保留分母 $\int_{-\infty}^{\infty} f(x)\,dx$？**
   - 對標準 PDF 而言，分母恆等於 $1$，式子退化為期望值 $E[X] = \int_{-\infty}^{\infty} x f(x)\,dx$。
-  - 若題目給的是**未正規化的 PDF-like histogram**（總面積 $\neq 1$，例如 p.14 總面積為 $15$），加上分母就能**直接套用而不必先將 $f(x)$ 除以總面積**！同樣地，$x_{\text{median}}$ 寫成「左右積分差最小」對未正規化函數也直接成立（等價於 $\int_{-\infty}^{u} f(x)\,dx = \frac{1}{2}\int_{-\infty}^{\infty} f(x)\,dx$）。
+  - 若題目給的是**未正規化的 PDF-like histogram**（總面積 $\neq 1$，例如 p.14 總面積為 $15$），加上分母就能**直接套用而不必先將 $f(x)$ 除以總面積**！同樣地， $x_{\text{median}}$ 寫成「左右積分差最小」對未正規化函數也直接成立（等價於 $\int_{-\infty}^{u} f(x)\,dx = \frac{1}{2}\int_{-\infty}^{\infty} f(x)\,dx$）。
 - **為何標註 `Always a single number!`？**
   - **$x_{\text{mean}}$**：只要積分存在（收斂），計算出來**永遠是唯一的單一數值**。
   - **$x_{\text{mode}}$**：未必唯一！雙峰分佈會有兩個 mode；平頂分佈（如 p.14 在 $[4,7]$ 為水平線）甚至會有一整個**區間**都是 mode。
@@ -350,9 +350,9 @@ $$p(x_j \mid C_k) = \frac{1}{\sqrt{2\pi}\,\sigma_{jk}} \exp\!\left(-\frac{(x_j -
 $$f(x) = \begin{cases} \dfrac{3}{4} x, & 0 \le x \le 4 \\ 3, & 4 \le x \le 7 \\ 0, & \text{otherwise} \end{cases}$$
 
 計算總面積（即 $x_{\text{mean}}$ 的分母）：
-- 左側三角形面積：$A_1 = \dfrac{1}{2} \times 4 \times 3 = 6$
-- 右側長方形面積：$A_2 = (7 - 4) \times 3 = 9$
-- 總面積：$\displaystyle \int_{-\infty}^{\infty} f(x)\,dx = A_1 + A_2 = 6 + 9 = 15$
+- 左側三角形面積： $A_1 = \dfrac{1}{2} \times 4 \times 3 = 6$
+- 右側長方形面積： $A_2 = (7 - 4) \times 3 = 9$
+- 總面積： $\displaystyle \int_{-\infty}^{\infty} f(x)\,dx = A_1 + A_2 = 6 + 9 = 15$
 
 ### 步驟 2：求 Mode（眾數）
 $f(x)$ 的最大值為 $3$，在整個閉區間 $x \in [4, 7]$ 上都達到最大值：
@@ -377,9 +377,9 @@ $$x_{\text{mean}} = \frac{16 + 49.5}{15} = \frac{65.5}{15} = \frac{131}{30} \app
   $$x_{\text{mean}} = \frac{A_1 x_1 + A_2 x_2}{A_1 + A_2} = \frac{6 \times \frac{8}{3} + 9 \times 5.5}{6 + 9} = \frac{16 + 49.5}{15} = \frac{131}{30} \approx 4.3667$$
 
 ### 結果整理與偏態驗證
-- **Mean**：$\dfrac{131}{30} \approx 4.3667$（單一數值）
-- **Median**：$4.5$
-- **Mode**：$[4, 7]$
+- **Mean**： $\dfrac{131}{30} \approx 4.3667$（單一數值）
+- **Median**： $4.5$
+- **Mode**： $[4, 7]$
 - **偏態檢查**：圖形左側斜坡形成長左尾，屬於**左偏（負偏態）分佈**，結果滿足 $x_{\text{mean}} (4.367) < x_{\text{median}} (4.5)$，且高峰區間在右側 $[4, 7]$，完全呼應 p.12 🔴！
 
 ---
@@ -462,23 +462,23 @@ $$x_{\text{mean}} = \frac{16 + 49.5}{15} = \frac{65.5}{15} = \frac{131}{30} \app
 
 #### (c) Find $X_1$ based on same-gender height-dependent linear interpolation
 - 篩選 `Gender = ♂` 且 Weight 已知的資料，依 **Height** 由小到大排序：
-  - Index 3：$(158, 60)$
-  - **Index 1：$(165, 50)$**
-  - **Index 4：$(175, 65)$**
-  - Index 8：$(185, 85)$
+  - Index 3： $(158, 60)$
+  - **Index 1： $(165, 50)$**
+  - **Index 4： $(175, 65)$**
+  - Index 8： $(185, 85)$
 - 目標身高為 $h = 172$，落在 $165$ 與 $175$ 之間，取左右最相鄰兩點 $(165, 50)$ 與 $(175, 65)$ 做線性內插：
   $$X_1 = 50 + \frac{172 - 165}{175 - 165} \times (65 - 50) = 50 + \frac{7}{10} \times 15 = 50 + 10.5 = \mathbf{60.5}\text{ (kg)}$$
 
 #### (d) Find $X_2$ based on age-dependent linear interpolation
 - 注意本題**未限制性別**，納入所有 Monthly income 已知的 8 筆資料，依 **Age** 由小到大排序：
-  - Index 6 (♀)：$(11, 2)$
-  - Index 1 (♂)：$(15, 2)$
-  - Index 8 (♂)：$(20, 30)$
-  - Index 2 (♀)：$(30, 80)$
-  - **Index 3 (♂)：$(40, 60)$**
-  - **Index 9 (♂)：$(50, 90)$**
-  - Index 7 (♀)：$(55, 100)$
-  - Index 4 (♂)：$(65, 120)$
+  - Index 6 (♀)： $(11, 2)$
+  - Index 1 (♂)： $(15, 2)$
+  - Index 8 (♂)： $(20, 30)$
+  - Index 2 (♀)： $(30, 80)$
+  - **Index 3 (♂)： $(40, 60)$**
+  - **Index 9 (♂)： $(50, 90)$**
+  - Index 7 (♀)： $(55, 100)$
+  - Index 4 (♂)： $(65, 120)$
 - 目標年齡為 $a = 45$，落在 $40$ 與 $50$ 之間，取左右相鄰兩點 $(40, 60)$ 與 $(50, 90)$ 做線性內插：
   $$X_2 = 60 + \frac{45 - 40}{50 - 40} \times (90 - 60) = 60 + \frac{5}{10} \times 30 = 60 + 15 = \mathbf{75}\text{ (k)}$$
 
@@ -492,9 +492,9 @@ $$x_{\text{mean}} = \frac{16 + 49.5}{15} = \frac{65.5}{15} = \frac{131}{30} \app
 
 #### (f) Find $X_2$ based on same-gender age-dependent linear interpolation
 - 同樣篩選 `Gender = ♀` 且 Monthly income 已知的資料，依 **Age** 排序：
-  - Index 6：$(11, 2)$
-  - **Index 2：$(30, 80)$**
-  - **Index 7：$(55, 100)$**
+  - Index 6： $(11, 2)$
+  - **Index 2： $(30, 80)$**
+  - **Index 7： $(55, 100)$**
 - 目標年齡為 $a = 45$，落在 $30$ 與 $55$ 之間，取左右相鄰兩點 $(30, 80)$ 與 $(55, 100)$ 做線性內插：
   $$X_2 = 80 + \frac{45 - 30}{55 - 30} \times (100 - 80) = 80 + \frac{15}{25} \times 20 = 80 + 12 = \mathbf{92}\text{ (k)}$$
 

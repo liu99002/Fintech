@@ -21,7 +21,7 @@
 
 | 優先 | 投影片 | 要會什麼 | 老師原話（影片時間） |
 |---|---|---|---|
-| ★★★ | p.4 🔴🎤 | 完整寫出計算 $\text{lcs}(\vec{A}, \vec{B})$ 的 **DP 三部曲（3-step formula）**：1. Optimum-value function 定義、2. Recurrent formula（$x=y$ 與 $x\neq y$）與 Boundary condition、3. Answer | 「Quiz，今天會考的題目，各位特別注意，Quiz right here。」（04:04–04:06）、「那因為我們 quiz 要考這一題，請你們花十秒鐘把它記下來」（10:44–10:47） |
+| ★★★ | p.4 🔴🎤 | 完整寫出計算 $\text{lcs}(\vec{A}, \vec{B})$ 的 **DP 三部曲（3-step formula）**：1. Optimum-value function 定義、2. Recurrent formula（ $x=y$ 與 $x\neq y$）與 Boundary condition、3. Answer | 「Quiz，今天會考的題目，各位特別注意，Quiz right here。」（04:04–04:06）、「那因為我們 quiz 要考這一題，請你們花十秒鐘把它記下來」（10:44–10:47） |
 | ★★★ | p.7 🔴🎤（解答見 p.8） | 給定兩個新字串（考試會換題目），建立 $(m+1)\times(n+1)$ 表格、先將第 0 列與第 0 行填 0、逐格填寫 DP 值與回溯箭頭（平手時可雙向標記），並回溯找出 LCS 長度與所有對應的 LCS 子序列（找 45° 對角線配對點） | 「然後因為待會考試就會考這一題」（17:21）、「好 Quiz 在這裡，但是 Quiz 的字串跟這一題是不一樣的，所以這一題是讓各位練習，到時候我會換不同的字串進去，各位要真的做一遍」（17:40–17:51） |
 | ★ | p.5–p.6 | 理解遞迴式如何對應到二維格點的路徑方向（字元相等走 45° 對角線加 1；不相等比較水平 0° 與垂直 90° 取最大值），以及保留多條回溯路徑以找出多重 LCS | 「在走那個路徑的時候，就一旦碰到兩個相等，加 1 你就直接走主對角線；如果兩個不等，你就是要一個走水平、一個走垂直，那找出一個最大值把它放進去」（15:21–15:30）、「只要走 45 度角就是一個 match」（16:59） |
 | ★ | p.2–p.3 | 掌握 Subsequence（不需連續）與 LCS 定義，並能說明暴力法為何有 $2^n$ 個子序列（指數時間）而需要改用 DP | 「假設這個 $X$ 是長度是 $n$，那每一個字元你可以選或不選，就會出現 $2^n$ 的 subsequence……暴力法是一個 exponential-time 的 algorithm，這個不好，太慢了」（03:30–03:55） |
@@ -31,10 +31,10 @@
 ## 1. LCS 定義與應用（p.1–p.2）｜影片 00:00–02:57
 
 - **子序列（Subsequence）**：給定一個字串，從中**刪除任意個字元**（維持剩餘字元的原本相對順序）所留下的序列。
-  - 範例：$s_1 = \texttt{uvwxyz}$，刪除 `v` 與 `x` 後得到 $s_2 = \texttt{uwyz}$，則稱 $s_2$ 是 $s_1$ 的一個 subsequence（00:23–00:51）。
+  - 範例： $s_1 = \texttt{uvwxyz}$，刪除 `v` 與 `x` 後得到 $s_2 = \texttt{uwyz}$，則稱 $s_2$ 是 $s_1$ 的一個 subsequence（00:23–00:51）。
 - **最長共同子序列（Longest Common Subsequence, LCS）**：兩個字串共有的子序列中，長度最長者。
   - **相似度衡量（Similarity）**：兩字串之間的相似度可定義為其 LCS 的長度；LCS 越長，代表兩字串越相似（01:12–01:25）。
-  - **投影片範例**：$\texttt{abcdefg}$ 與 $\texttt{xzackdfwgh}$ 的 LCS 為 **$\texttt{acdfg}$**（長度 5：**a**b**cd**e**fg** 與 xz**ac**k**df**w**g**h）。📝 Python 驗算確認 $\texttt{acdfg}$ 為此對字串的**唯一** LCS。
+  - **投影片範例**： $\texttt{abcdefg}$ 與 $\texttt{xzackdfwgh}$ 的 LCS 為 **$\texttt{acdfg}$**（長度 5：**a**b**cd**e**fg** 與 xz**ac**k**df**w**g**h）。📝 Python 驗算確認 $\texttt{acdfg}$ 為此對字串的**唯一** LCS。
 - **應用：Word 拼字建議（For word suggestion!）**（01:29–02:24）：
   - 概念上可在字典中找出與拼錯字有最長 LCS 的候選字。
   - 老師補充實務做法：字典通常有上萬個詞，若每次都逐一計算 LCS 速度太慢；實務上常將輸入字刪除少數字元後，直接透過 **Hash Table** 查詢字典中是否存在對應字詞。
@@ -55,7 +55,7 @@
   - 若 $X$ 的長度為 $n$，每個字元都有「選」或「不選」兩種可能，共有 **$2^n$** 個 subsequences。
   - 當 $n = 100$ 時就有 $2^{100}$ 種組合，為**指數時間（exponential-time）演算法**，無法在合理時間內算完。
 
-📝 **補充**：若 $\lvert X \rvert = n$、$\lvert Y \rvert = m$，檢查單一子序列是否為 $Y$ 的子序列（雙指標掃描）需 $O(m)$ 時間，因此暴力法總時間複雜度為 $O(m \cdot 2^n)$。相較之下，後續動態規劃（DP）演算法只需 $O(mn)$ 多項式時間。
+📝 **補充**：若 $\lvert X \rvert = n$、 $\lvert Y \rvert = m$，檢查單一子序列是否為 $Y$ 的子序列（雙指標掃描）需 $O(m)$ 時間，因此暴力法總時間複雜度為 $O(m \cdot 2^n)$。相較之下，後續動態規劃（DP）演算法只需 $O(mn)$ 多項式時間。
 
 ---
 
@@ -68,7 +68,7 @@
 
 ### 作答範本：Three-step DP formula for computing $\text{lcs}(\vec{A}, \vec{B})$
 
-> 符號說明：$\vec{A}, \vec{B}, \vec{p}, \vec{q}, \vec{a}, \vec{b}$ 上方的箭頭用來表示它們是**字串（向量記法）**（04:13–04:19）；$\vec{a}x$ 表示前綴字串 $\vec{a}$ 接上最後一個字元 $x$（例如 $\vec{p} = \texttt{DEFG}$ 時，$\vec{a} = \texttt{DEF}$、$x = \texttt{G}$，10:07–10:33）；$[]$ 表示空字串。
+> 符號說明： $\vec{A}, \vec{B}, \vec{p}, \vec{q}, \vec{a}, \vec{b}$ 上方的箭頭用來表示它們是**字串（向量記法）**（04:13–04:19）； $\vec{a}x$ 表示前綴字串 $\vec{a}$ 接上最後一個字元 $x$（例如 $\vec{p} = \texttt{DEFG}$ 時， $\vec{a} = \texttt{DEF}$、 $x = \texttt{G}$，10:07–10:33）； $[]$ 表示空字串。
 
 1. **Optimum-value function**（最佳值函數）：
    $$\text{lcs}(\vec{p}, \vec{q}) \text{ is the length of LCS between string } \vec{p} \text{ and } \vec{q}.$$
@@ -80,20 +80,20 @@
 
 ### 觀念與課堂 Q&A 重點
 
-- **為何會收斂到邊界條件**（07:32–09:10）：設 $\lvert \vec{a}x \rvert = m$、$\lvert \vec{b}y \rvert = n$，遞迴展開後的三個子問題規模分別為 $(m-1, n-1)$、$(m, n-1)$、$(m-1, n)$，字串長度皆嚴格縮短，最終必抵達其中一方為空字串 $[]$ 的邊界條件（LCS 長度為 0）。
+- **為何會收斂到邊界條件**（07:32–09:10）：設 $\lvert \vec{a}x \rvert = m$、 $\lvert \vec{b}y \rvert = n$，遞迴展開後的三個子問題規模分別為 $(m-1, n-1)$、 $(m, n-1)$、 $(m-1, n)$，字串長度皆嚴格縮短，最終必抵達其中一方為空字串 $[]$ 的邊界條件（LCS 長度為 0）。
 - **只算得出長度，如何取得實際子序列？**（11:16–11:53）：學生提問此公式是否只能得出最長長度。老師確認 $\text{lcs}(\vec{p}, \vec{q})$ 定義為「數值（長度）」；要還原實際的 LCS 字串，必須透過後續的**填表（table filling）與回溯（backtracking）**。
 
 📝 **補充推導（為何此遞迴式正確？最優子結構證明）**：
 設 $Z = z_1 z_2 \dots z_k$ 為 $\vec{a}x$ 與 $\vec{b}y$ 的任一最長共同子序列（長度 $k$）：
-1. **若 $x = y$**：必然滿足 $z_k = x = y$（若 $z_k \neq x$，則把 $x$ 接在 $Z$ 尾端可得長度 $k+1$ 的共同子序列，與最長矛盾）。去掉尾字元後，$z_1 \dots z_{k-1}$ 必為 $\vec{a}$ 與 $\vec{b}$ 的 LCS（否則若 $\vec{a}, \vec{b}$ 有更長共同子序列，尾端補上 $x$ 會比 $Z$ 更長）。故 $\text{lcs}(\vec{a}x, \vec{b}y) = \text{lcs}(\vec{a}, \vec{b}) + 1$。
-2. **若 $x \neq y$**：$Z$ 的尾字元 $z_k$ 不可能同時等於 $x$ 又等於 $y$，因此至少有一者不在 $Z$ 中：
+1. **若 $x = y$**：必然滿足 $z_k = x = y$（若 $z_k \neq x$，則把 $x$ 接在 $Z$ 尾端可得長度 $k+1$ 的共同子序列，與最長矛盾）。去掉尾字元後， $z_1 \dots z_{k-1}$ 必為 $\vec{a}$ 與 $\vec{b}$ 的 LCS（否則若 $\vec{a}, \vec{b}$ 有更長共同子序列，尾端補上 $x$ 會比 $Z$ 更長）。故 $\text{lcs}(\vec{a}x, \vec{b}y) = \text{lcs}(\vec{a}, \vec{b}) + 1$。
+2. **若 $x \neq y$**： $Z$ 的尾字元 $z_k$ 不可能同時等於 $x$ 又等於 $y$，因此至少有一者不在 $Z$ 中：
    - 若 $z_k \neq y$，則 $Z$ 必為 $\vec{a}x$ 與 $\vec{b}$ 的共同子序列，故 $k \le \text{lcs}(\vec{a}x, \vec{b})$；
    - 若 $z_k \neq x$，則 $Z$ 必為 $\vec{a}$ 與 $\vec{b}y$ 的共同子序列，故 $k \le \text{lcs}(\vec{a}, \vec{b}y)$。
    另一方面，兩子問題的任意共同子序列也是原問題的共同子序列，故 $k \ge \max\{\text{lcs}(\vec{a}x, \vec{b}),\, \text{lcs}(\vec{a}, \vec{b}y)\}$。兩側夾擠即得等式成立。
 
-📝 **補充（索引版遞迴式與複雜度）**：寫程式或填 $(m+1)\times(n+1)$ 表格時，令 $A = a_1 \dots a_m$、$B = b_1 \dots b_n$，定義 $dp[i][j] = \text{lcs}(A[1..i], B[1..j])$：
+📝 **補充（索引版遞迴式與複雜度）**：寫程式或填 $(m+1)\times(n+1)$ 表格時，令 $A = a_1 \dots a_m$、 $B = b_1 \dots b_n$，定義 $dp[i][j] = \text{lcs}(A[1..i], B[1..j])$：
 $$dp[i][j] = \begin{cases} 0, & \text{if } i = 0 \text{ or } j = 0 \\ dp[i-1][j-1] + 1, & \text{if } i,j > 0 \text{ and } a_i = b_j \\ \max(dp[i-1][j],\, dp[i][j-1]), & \text{if } i,j > 0 \text{ and } a_i \neq b_j \end{cases}$$
-- **時間複雜度**：$O(mn)$（共填 $mn$ 格，每格 $O(1)$；回溯耗時 $O(m+n)$）。
+- **時間複雜度**： $O(mn)$（共填 $mn$ 格，每格 $O(1)$；回溯耗時 $O(m+n)$）。
 - **空間複雜度**：保留整張表供回溯需 $O(mn)$；若只需 LCS 長度不需還原字串，滾動陣列可壓至 $O(\min(m, n))$。
 
 ---
@@ -109,9 +109,9 @@ $$dp[i][j] = \begin{cases} 0, & \text{if } i = 0 \text{ or } j = 0 \\ dp[i-1][j-
   - Y 軸（**由下至上**）：`String2 = properties`
   - 任何 DP 問題皆可視為二維網格上的**路徑搜尋（path finding）**問題。
 - **投影片兩點示範**：
-  - **橘紅點** `('prosp', 'prop')`（13:36–14:25）：尾字元同為 `p`（$x = y$），故由左下角 45° 對角線前一點加 1 而來：
+  - **橘紅點** `('prosp', 'prop')`（13:36–14:25）：尾字元同為 `p`（ $x = y$），故由左下角 45° 對角線前一點加 1 而來：
     $$\text{lcs}(\texttt{prosp}, \texttt{prop}) = \text{lcs}(\texttt{pros}, \texttt{pro}) + 1$$
-  - **藍點** `('pro', 'prope')`（14:30–15:13）：尾字元為 `o` 與 `e`（$x \neq y$），故比較下方點（刪去 $y$）與左方點（刪去 $x$）取最大值：
+  - **藍點** `('pro', 'prope')`（14:30–15:13）：尾字元為 `o` 與 `e`（ $x \neq y$），故比較下方點（刪去 $y$）與左方點（刪去 $x$）取最大值：
     $$\text{lcs}(\texttt{pro}, \texttt{prope}) = \max\begin{cases} \text{lcs}(\texttt{pro}, \texttt{prop}) \\ \text{lcs}(\texttt{pr}, \texttt{prope}) \end{cases}$$
 
 | 尾字元比較 | 遞迴式 | 前進方向（填表來源） | 回溯箭頭方向 |
@@ -157,7 +157,7 @@ $$dp[i][j] = \begin{cases} 0, & \text{if } i = 0 \text{ or } j = 0 \\ dp[i-1][j-
    - 若題目**只問 LCS 長度**：不需記錄回溯箭頭，直接看最右上角 `(m, n)` 的數值即可。
    - 若題目要求**寫出 LCS 子序列**：從最右上角沿箭頭回溯至第 0 列或第 0 行，圈出所有 **45° 對角線 `↙`** 的格子，由左下往右上依序讀出字元即為 LCS。
 
-### 課堂示範題完整填表：`String1 = about`（$m=5$）vs `String2 = aeiopu`（$n=6$）
+### 課堂示範題完整填表：`String1 = about`（ $m=5$）vs `String2 = aeiopu`（ $n=6$）
 
 > 以下表格依投影片座標方向排列（Y 軸由下而上為 `[] → a → e → i → o → p → u`，X 軸由左而右為 `[] → a → b → o → u → t`），並完整標出平手時的雙向箭頭（📝 經 Python 驗算與課堂 18:15–26:53 逐行演算完全一致）。
 
@@ -182,7 +182,7 @@ $$dp[i][j] = \begin{cases} 0, & \text{if } i = 0 \text{ or } j = 0 \\ dp[i-1][j-
 
 因老師預告考試會換新字串，以下設計一題同樣為 $5 \times 6$、但具有**兩組相異 LCS** 的模擬題，練習「平手保留雙箭頭」的完整回溯。
 
-- **題目**：求 `String1 = trade`（$m=5$）與 `String2 = traced`（$n=6$）的 LCS 長度與**所有** LCS 子序列。
+- **題目**：求 `String1 = trade`（ $m=5$）與 `String2 = traced`（ $n=6$）的 LCS 長度與**所有** LCS 子序列。
 - **完整 $(5+1)\times(6+1)$ DP 表格與箭頭**：
 
 | Y \ X | `[]` (0) | `t` (1) | `r` (2) | `a` (3) | `d` (4) | `e` (5) |
@@ -199,8 +199,8 @@ $$dp[i][j] = \begin{cases} 0, & \text{if } i = 0 \text{ or } j = 0 \\ dp[i-1][j-
   1. **往左分岔**（得 **`trad`**）：
      $$(5,6)\xrightarrow{\leftarrow} \mathbf{(4,6)[\texttt{d}]}\xrightarrow{\swarrow} (3,5)\xrightarrow{\downarrow} (3,4)\xrightarrow{\downarrow} \mathbf{(3,3)[\texttt{a}]}\xrightarrow{\swarrow} \mathbf{(2,2)[\texttt{r}]}\xrightarrow{\swarrow} \mathbf{(1,1)[\texttt{t}]}\xrightarrow{\swarrow} (0,0)$$
   2. **往下分岔**（得 **`trae`**，在 `(4,4)` 處另有兩條等價路徑皆匯聚回 `(3,3)`）：
-     - 路徑 A：$(5,6)\xrightarrow{\downarrow} \mathbf{(5,5)[\texttt{e}]}\xrightarrow{\swarrow} (4,4)\xrightarrow{\leftarrow} (3,4)\xrightarrow{\downarrow} \mathbf{(3,3)[\texttt{a}]}\xrightarrow{\swarrow} \mathbf{(2,2)[\texttt{r}]}\xrightarrow{\swarrow} \mathbf{(1,1)[\texttt{t}]}\xrightarrow{\swarrow} (0,0)$
-     - 路徑 B：$(5,6)\xrightarrow{\downarrow} \mathbf{(5,5)[\texttt{e}]}\xrightarrow{\swarrow} (4,4)\xrightarrow{\downarrow} (4,3)\xrightarrow{\leftarrow} \mathbf{(3,3)[\texttt{a}]}\xrightarrow{\swarrow} \mathbf{(2,2)[\texttt{r}]}\xrightarrow{\swarrow} \mathbf{(1,1)[\texttt{t}]}\xrightarrow{\swarrow} (0,0)$
+     - 路徑 A： $(5,6)\xrightarrow{\downarrow} \mathbf{(5,5)[\texttt{e}]}\xrightarrow{\swarrow} (4,4)\xrightarrow{\leftarrow} (3,4)\xrightarrow{\downarrow} \mathbf{(3,3)[\texttt{a}]}\xrightarrow{\swarrow} \mathbf{(2,2)[\texttt{r}]}\xrightarrow{\swarrow} \mathbf{(1,1)[\texttt{t}]}\xrightarrow{\swarrow} (0,0)$
+     - 路徑 B： $(5,6)\xrightarrow{\downarrow} \mathbf{(5,5)[\texttt{e}]}\xrightarrow{\swarrow} (4,4)\xrightarrow{\downarrow} (4,3)\xrightarrow{\leftarrow} \mathbf{(3,3)[\texttt{a}]}\xrightarrow{\swarrow} \mathbf{(2,2)[\texttt{r}]}\xrightarrow{\swarrow} \mathbf{(1,1)[\texttt{t}]}\xrightarrow{\swarrow} (0,0)$
 - **結論**：LCS 長度為 **4**，共有兩組相異 LCS：**`trad`** 與 **`trae`**（全表共 3 條最佳回溯路徑）。
 
 ---

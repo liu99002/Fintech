@@ -65,7 +65,7 @@
 
 ![p.3 Distance between Clusters](img/hier/p03.png)
 
-設 $C_i$、$C_j$ 是兩群，$a\in C_i$、$b\in C_j$，$d(a,b)$ 是兩點的距離。
+設 $C_i$、 $C_j$ 是兩群， $a\in C_i$、 $b\in C_j$， $d(a,b)$ 是兩點的距離。
 
 | 方法 | 別名 | 公式 | 白話 |
 |---|---|---|---|
@@ -74,7 +74,7 @@
 | Average-linkage algorithm | average method | $D_{\text{ave}}(C_i,C_j)=\dfrac{1}{\lvert C_i\rvert\lvert C_j\rvert}\sum\limits_{a\in C_i}\sum\limits_{b\in C_j}d(a,b)$ | 所有跨群點對距離的**平均** |
 | Ward's method | minimum-variance method | $D_{\text{ward}}(C_i,C_j)=\sum\limits_{x\in C_i\cup C_j}\lVert x-\mu\rVert^2,\ \mu=\text{mean}(C_i\cup C_j)$ | 兩群合起來之後的**群內變異**（每點到合併後平均的距離平方和） |
 
-老師的例子（03:07–06:12）：$C_i$ 有 5 個點、$C_j$ 有 4 個點。
+老師的例子（03:07–06:12）： $C_i$ 有 5 個點、 $C_j$ 有 4 個點。
 
 - Average：跨群的點對共有 5 × 4 = **20** 種，把 20 個距離加起來除以 20。
 - Ward：兩群合起來共 5 + 4 = **9** 個點，先算 9 點的平均 μ，再把每一點到 μ 的距離平方加起來。

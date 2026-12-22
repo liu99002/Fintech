@@ -162,7 +162,7 @@ GHW（gender-height-weight）資料集共 10,000 筆、3 欄：
 
 ![p.10 Basic Case of Linear Regression: Polynomial Fitting](img/introml/p10.png)
 
-- **結構決定：** 選模型是 $y=\beta_0+\beta_1x$、$y=\beta_0+\beta_1x+\beta_2x^2$，還是 3 次式……
+- **結構決定：** 選模型是 $y=\beta_0+\beta_1x$、 $y=\beta_0+\beta_1x+\beta_2x^2$，還是 3 次式……
 - **參數鑑別：** 用**最小平方法**（least-squares method）求 $\beta_i$。
 - 左下是理想情況：資料大致落在一條直線附近。
 - 右邊的 4 張圖（「Real cases」）：四組資料差很多，但擬合出的直線幾乎一模一樣。
@@ -178,11 +178,11 @@ GHW（gender-height-weight）資料集共 10,000 筆、3 欄：
 
 📝 **最小平方法的公式**（用到 0916〈Matrix Formulas〉的梯度公式）：
 
-把 $m$ 筆資料寫成 $\mathbf{y}\approx X\boldsymbol\beta$，$X$ 的第 $i$ 列是 $[1,\ x_i,\ x_i^2,\ \ldots]$。要最小化
+把 $m$ 筆資料寫成 $\mathbf{y}\approx X\boldsymbol\beta$， $X$ 的第 $i$ 列是 $[1,\ x_i,\ x_i^2,\ \ldots]$。要最小化
 
 $$E(\boldsymbol\beta)=\lVert\mathbf{y}-X\boldsymbol\beta\rVert^2=\boldsymbol\beta^TX^TX\boldsymbol\beta-2\mathbf{y}^TX\boldsymbol\beta+\mathbf{y}^T\mathbf{y}$$
 
-這是二次式（$X^TX$ 對稱），套 $\nabla(\mathbf{x}^TA\mathbf{x}+\mathbf{b}^T\mathbf{x}+c)=2A\mathbf{x}+\mathbf{b}$：
+這是二次式（ $X^TX$ 對稱），套 $\nabla(\mathbf{x}^TA\mathbf{x}+\mathbf{b}^T\mathbf{x}+c)=2A\mathbf{x}+\mathbf{b}$：
 
 $$\nabla E=2X^TX\boldsymbol\beta-2X^T\mathbf{y}=\mathbf{0}\ \Rightarrow\ \boldsymbol\beta=(X^TX)^{-1}X^T\mathbf{y}$$
 
@@ -196,9 +196,9 @@ $$X^TX=\begin{bmatrix}4&6\\6&14\end{bmatrix},\quad X^T\mathbf{y}=\begin{bmatrix}
 
 **美國人口總數預測：**
 
-- 模型：$y=\beta_0+\beta_1x+\cdots+\beta_nx^n$，**模型複雜度就是冪次 $n$**。
-- 右上：$n=2$ 時擬合得不錯。
-- 右下：$n=1$ 到 $8$ 一起畫。在資料範圍內都差不多，但往外預測時，高次的曲線會亂飛。
+- 模型： $y=\beta_0+\beta_1x+\cdots+\beta_nx^n$，**模型複雜度就是冪次 $n$**。
+- 右上： $n=2$ 時擬合得不錯。
+- 右下： $n=1$ 到 $8$ 一起畫。在資料範圍內都差不多，但往外預測時，高次的曲線會亂飛。
 - 左下：用**交叉驗證**（cross validation）評估。
 
 📝 **怎麼看交叉驗證的圖：**

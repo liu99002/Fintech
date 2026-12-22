@@ -25,8 +25,8 @@
 | ★★★ | p.3 🔴🎤 | 背熟並計算方向導數 $\nabla_{\vec{u}} f = \nabla f \cdot \vec{u}$（切記 $\lVert\vec{u}\rVert = 1$）；說明斜率最大（同方向）、最小（反方向）與為 $0$（垂直）的條件 | 「所以這個公式很簡單，各位要把它記起來，因為這個公式……quiz 會碰到」（07:58–08:00，逐字稿誤辨識為「規則會噴到」） |
 | ★★★ | p.5 🔴🎤 | 寫出 Vanilla GD 更新公式 $\mathbf{x}_{\text{next}} = \mathbf{x}_{\text{now}} - \eta\nabla f(\mathbf{x}_{\text{now}})$、解釋學習率 $\eta$，並區分 Normalized GD 與 Momentum GD | 「這個公式各位要記得，因為你只要有這個概念，就可以做很多事情，我們 quiz 可能也會出現這樣的題目」（27:27–27:35） |
 | ★★★ | p.13 🔴🎤 | 條列並解釋 GD 的 3 大特性（不保證全域最佳解、允許有限個不可微分點、依賴起始點與步長）與 4 種常見變形（自適應步長、梯度正規化、動量項、線最小化） | 「這些特性就是我們考試最喜歡考這種東西」（45:31–45:35） |
-| ★★★ | p.17 🔴🎤 | ① 說明為何 $f(x)=\lvert x\rvert$ 可用 GD；② 將 $y=\frac{1}{1+e^{-x}}$、$y=\frac{1-e^{-x}}{1+e^{-x}}$ 之 $y'$ 以 $y$ 表示（$y(1-y)$ 與 $\frac{1}{2}(1-y^2)$）並解釋 $y=e^{ax}$ 為何可用 $y$ 表示；③ 指出 1D 曲線各駐點（含水平反曲點）的吸引盆 | 「好，我們的 exercise，這就是可能我們的期中考會考的題目」（54:43–54:47）；「再過來看這一題，也常考」（56:03–56:05） |
-| ★★ | p.6 🎤 | 對 $f(x)=x^2$ 推出 $x_{\text{next}}=(1-2\eta)x_{\text{now}}$，求收斂至 $0$ 的學習率範圍（$0 < \eta < 1$）並分析各區間收斂／震盪行為 | 「所以一個很有趣的 quiz 就是：請問在這個 case 裡面，$\eta$ 要介於哪兩個數中間，它才會收斂到 0？」（32:39–32:47） |
+| ★★★ | p.17 🔴🎤 | ① 說明為何 $f(x)=\lvert x\rvert$ 可用 GD；② 將 $y=\frac{1}{1+e^{-x}}$、 $y=\frac{1-e^{-x}}{1+e^{-x}}$ 之 $y'$ 以 $y$ 表示（ $y(1-y)$ 與 $\frac{1}{2}(1-y^2)$）並解釋 $y=e^{ax}$ 為何可用 $y$ 表示；③ 指出 1D 曲線各駐點（含水平反曲點）的吸引盆 | 「好，我們的 exercise，這就是可能我們的期中考會考的題目」（54:43–54:47）；「再過來看這一題，也常考」（56:03–56:05） |
+| ★★ | p.6 🎤 | 對 $f(x)=x^2$ 推出 $x_{\text{next}}=(1-2\eta)x_{\text{now}}$，求收斂至 $0$ 的學習率範圍（ $0 < \eta < 1$）並分析各區間收斂／震盪行為 | 「所以一個很有趣的 quiz 就是：請問在這個 case 裡面， $\eta$ 要介於哪兩個數中間，它才會收斂到 0？」（32:39–32:47） |
 | ★★ | p.18 🎤 | 計算 $f(x,y)=\sin(x)e^y$ 在 $(\pi, 0)$ 的梯度 $(-1, 0)$，以及沿 $(3, 4)$ 方向（先正規化！）的方向導數 $-0.6$ | 承接 p.17 期中練習題：「好，現在這個題目各位可以自己去解看看……各位可以稍微算一下就得到結果」（1:01:07–1:01:45） |
 | ★ | p.4 | 用多變數鏈鎖律推導方向導數 $\nabla_{\vec{u}} f = \nabla f \cdot \vec{u}$，並用內積與一階泰勒展開證明負梯度是最陡下降方向 | 「它到底為什麼會……directional derivative 為什麼會等於它的 gradient 跟它的方向向量的內積……我們在下一頁我們來講這件事情」（08:44–09:09） |
 | ★ | p.7、p.9、p.11、p.12 | 理解 1D／2D 吸引盆與局部／全域極值；證明**為何梯度垂直於等高線**（p.9 提問）；說明 Rosenbrock 香蕉函數為何會走之字形而需要動量項（p.12） | 「它理想上走的路徑永遠會跟等高線垂直」（39:21–39:23）；「所以這就是你為什麼要加 momentum term」（45:07） |
@@ -77,7 +77,7 @@ $$f(x, y) = x^2 + y^2 \implies \nabla f(x, y) = \begin{bmatrix} \dfrac{\partial 
 
 ### 核心概念與公式
 
-- 梯度只給出「沿各座標軸（$x$ 軸、$y$ 軸）」的變化率；若想求沿**任意方向**的斜率，即為**方向導數（Directional Derivative）**。
+- 梯度只給出「沿各座標軸（ $x$ 軸、 $y$ 軸）」的變化率；若想求沿**任意方向**的斜率，即為**方向導數（Directional Derivative）**。
 - 設 $\vec{u} = [a, b]^T$ 為**單位方向向量**（必須滿足 $\|\vec{u}\| = \sqrt{a^2 + b^2} = 1$），則 $f(x, y)$ 沿 $\vec{u}$ 方向的方向導數為：
 
 $$\nabla_{\vec{u}} f(x, y) = \begin{bmatrix} \dfrac{\partial f(x, y)}{\partial x},\; \dfrac{\partial f(x, y)}{\partial y} \end{bmatrix} \cdot [a,\; b] = \nabla f(x, y) \cdot \vec{u}$$
@@ -87,8 +87,8 @@ $$\nabla_{\vec{u}} f(x, y) = \begin{bmatrix} \dfrac{\partial f(x, y)}{\partial x
 ### 📝 投影片敘述精確修正與必考陷阱
 
 1. **極值方向條件（投影片寫法修正）**：
-   - 投影片寫：「`For a give function f(x,y), ∇_u f(x,y) achieves its maximum when u = ∇f(x,y).`」（老師口頭說法為「$u$ 這個方向跟 gradient 方向一樣」，08:29–08:36）。
-   - **📝 嚴謹更正**：因為定義要求 $\vec{u}$ 必須是**單位向量**（$\|\vec{u}\| = 1$），而 $\nabla f(x, y)$ 的長度一般不等於 $1$，所以嚴格來說應寫為「$\vec{u}$ 與 $\nabla f(x, y)$ **同方向**」，即：
+   - 投影片寫：「`For a give function f(x,y), ∇_u f(x,y) achieves its maximum when u = ∇f(x,y).`」（老師口頭說法為「 $u$ 這個方向跟 gradient 方向一樣」，08:29–08:36）。
+   - **📝 嚴謹更正**：因為定義要求 $\vec{u}$ 必須是**單位向量**（ $\|\vec{u}\| = 1$），而 $\nabla f(x, y)$ 的長度一般不等於 $1$，所以嚴格來說應寫為「 $\vec{u}$ 與 $\nabla f(x, y)$ **同方向**」，即：
      $$\vec{u} = \frac{\nabla f(x, y)}{\|\nabla f(x, y)\|} \quad (\text{當 } \nabla f(x, y) \neq \mathbf{0})$$
      此時最大方向導數值為 $\|\nabla f(x, y)\|$。若考題要求寫出「上升最快的單位方向向量」，務必記得將梯度**除以長度正規化**！
 2. **非單位向量陷阱**：若題目只給方向向量 $\mathbf{v}$（如 p.18 的 $(3, 4)$），計算方向導數前**一定要先正規化** $\vec{u} = \frac{\mathbf{v}}{\|\mathbf{v}\|}$，否則答案會放大 $\|\mathbf{v}\|$ 倍。
@@ -103,7 +103,7 @@ $$\nabla_{\vec{u}} f(x, y) = \begin{bmatrix} \dfrac{\partial f(x, y)}{\partial x
 
 ### 步驟一：用多變數鏈鎖律（Chain Rule）推導方向導數（09:14–20:49）
 
-欲求曲面 $z = f(x, y)$ 在點 $(x_0, y_0)$ 沿單位向量 $\vec{u} = [a, b]^T$（$\sqrt{a^2+b^2}=1$）的斜率：
+欲求曲面 $z = f(x, y)$ 在點 $(x_0, y_0)$ 沿單位向量 $\vec{u} = [a, b]^T$（ $\sqrt{a^2+b^2}=1$）的斜率：
 
 1. **參數化直線**：在 $xy$ 平面上，從 $(x_0, y_0)$ 沿 $\vec{u}$ 方向移動距離 $t$ 的點為：
    $$x(t) = x_0 + a t, \qquad y(t) = y_0 + b t$$
@@ -129,11 +129,11 @@ $$\nabla_{\vec{u}} f(\mathbf{x}) = \nabla f(\mathbf{x}) \cdot \vec{u} = \|\nabla
 
 ### 📝 補充推導：由一階泰勒展開直接解釋為何負梯度是最陡下降方向
 
-將可微函數 $f(\mathbf{x})$ 在當前點 $\mathbf{x}$ 往小位移 $\Delta\mathbf{x} = \epsilon \vec{u}$（$\epsilon > 0$ 極小、$\|\vec{u}\|=1$）做**一階泰勒展開（First-order Taylor expansion）**：
+將可微函數 $f(\mathbf{x})$ 在當前點 $\mathbf{x}$ 往小位移 $\Delta\mathbf{x} = \epsilon \vec{u}$（ $\epsilon > 0$ 極小、 $\|\vec{u}\|=1$）做**一階泰勒展開（First-order Taylor expansion）**：
 
 $$f(\mathbf{x} + \epsilon \vec{u}) = f(\mathbf{x}) + \epsilon\, \nabla f(\mathbf{x})^T \vec{u} + O(\epsilon^2) \approx f(\mathbf{x}) + \epsilon\, \|\nabla f(\mathbf{x})\|\cos\theta$$
 
-目標是讓下一步函數值 $f(\mathbf{x} + \epsilon \vec{u})$ 下降最多，等同於最小化一階變化量 $\epsilon \|\nabla f(\mathbf{x})\|\cos\theta$。由 Cauchy–Schwarz 不等式可知 $\cos\theta \ge -1$，當且僅當 $\cos\theta = -1$（即 $\vec{u} = -\frac{\nabla f(\mathbf{x})}{\|\nabla f(\mathbf{x})\|}$）時下降幅度最大，因此取 $\Delta\mathbf{x} = -\eta \nabla f(\mathbf{x})$（$\eta > 0$ 足夠小）保證在局部可讓函數值嚴格下降。
+目標是讓下一步函數值 $f(\mathbf{x} + \epsilon \vec{u})$ 下降最多，等同於最小化一階變化量 $\epsilon \|\nabla f(\mathbf{x})\|\cos\theta$。由 Cauchy–Schwarz 不等式可知 $\cos\theta \ge -1$，當且僅當 $\cos\theta = -1$（即 $\vec{u} = -\frac{\nabla f(\mathbf{x})}{\|\nabla f(\mathbf{x})\|}$）時下降幅度最大，因此取 $\Delta\mathbf{x} = -\eta \nabla f(\mathbf{x})$（ $\eta > 0$ 足夠小）保證在局部可讓函數值嚴格下降。
 
 ---
 
@@ -165,21 +165,21 @@ $$f(\mathbf{x} + \epsilon \vec{u}) = f(\mathbf{x}) + \epsilon\, \nabla f(\mathbf
 
 ### 📝 補充算例：三種 GD 在二維橢圓谷上的迭代比較（Python 驗算）
 
-考慮狹長二次函數 $f(x, y) = x^2 + 10y^2$（全域最小值在 $(0, 0)$，$f(0,0)=0$），梯度為 $\nabla f(x, y) = [2x,\; 20y]^T$，起始點 $\mathbf{x}_0 = (10, 1)$（初始 $f = 110$，$\nabla f(\mathbf{x}_0) = (20, 20)$）：
+考慮狹長二次函數 $f(x, y) = x^2 + 10y^2$（全域最小值在 $(0, 0)$， $f(0,0)=0$），梯度為 $\nabla f(x, y) = [2x,\; 20y]^T$，起始點 $\mathbf{x}_0 = (10, 1)$（初始 $f = 110$， $\nabla f(\mathbf{x}_0) = (20, 20)$）：
 
-1. **Vanilla GD**（$\eta = 0.08$）：
-   - $k=1$：$\mathbf{x}_1 = (10, 1) - 0.08(20, 20) = (8.4,\; -0.6)$，$f = 74.16$（注意 $y$ 已越過 $0$ 開始震盪）
-   - $k=2$：$\nabla f(\mathbf{x}_1) = (16.8, -12)$，$\mathbf{x}_2 = (8.4, -0.6) - 0.08(16.8, -12) = (7.056,\; 0.36)$，$f = 51.0831$
-   - $k=3$：$\mathbf{x}_3 = (5.9270,\; -0.2160)$，$f = 35.5964$
-   - $k=4$：$\mathbf{x}_4 = (4.9787,\; 0.1296)$，$f = 24.9556$
-2. **Normalized GD**（$\eta = 2.0$）：
-   - $k=0$：$\|\nabla f(\mathbf{x}_0)\| = \sqrt{20^2 + 20^2} = 20\sqrt{2} \approx 28.2843$
-   - $k=1$：$\Delta\mathbf{x}_1 = -2.0 \cdot \frac{(20, 20)}{20\sqrt{2}} = (-\sqrt{2}, -\sqrt{2}) \approx (-1.4142, -1.4142)$，移動距離恰為 $\|\Delta\mathbf{x}_1\| = 2.0 = \eta$；得 $\mathbf{x}_1 \approx (8.5858,\; -0.4142)$，$f \approx 75.4315$。
-3. **GD with Momentum**（$\eta = 0.08,\; \alpha = 0.5$，設初始 $(\Delta\mathbf{x})_0 = (0, 0)$）：
-   - $k=1$：$\Delta\mathbf{x}_1 = -0.08(20, 20) + 0 = (-1.6,\; -1.6) \implies \mathbf{x}_1 = (8.4,\; -0.6)$，$f = 74.16$
-   - $k=2$：$\Delta\mathbf{x}_2 = -0.08(16.8, -12) + 0.5(-1.6, -1.6) = (-2.144,\; +0.16) \implies \mathbf{x}_2 = (6.256,\; -0.44)$，$f = 41.0735$（可見 $x$ 方向因同號疊加而**加速**，$y$ 方向因異號相消而**抑制震盪**！）
-   - $k=3$：$\mathbf{x}_3 = (4.1830,\; 0.3440)$，$f = 18.6812$
-   - $k=4$：$\mathbf{x}_4 = (2.4773,\; 0.1856)$，$f = 6.4814$（同樣 4 步，目標函數值比 Vanilla GD 的 $24.96$ 小將近 4 倍！）
+1. **Vanilla GD**（ $\eta = 0.08$）：
+   - $k=1$： $\mathbf{x}_1 = (10, 1) - 0.08(20, 20) = (8.4,\; -0.6)$， $f = 74.16$（注意 $y$ 已越過 $0$ 開始震盪）
+   - $k=2$： $\nabla f(\mathbf{x}_1) = (16.8, -12)$， $\mathbf{x}_2 = (8.4, -0.6) - 0.08(16.8, -12) = (7.056,\; 0.36)$， $f = 51.0831$
+   - $k=3$： $\mathbf{x}_3 = (5.9270,\; -0.2160)$， $f = 35.5964$
+   - $k=4$： $\mathbf{x}_4 = (4.9787,\; 0.1296)$， $f = 24.9556$
+2. **Normalized GD**（ $\eta = 2.0$）：
+   - $k=0$： $\|\nabla f(\mathbf{x}_0)\| = \sqrt{20^2 + 20^2} = 20\sqrt{2} \approx 28.2843$
+   - $k=1$： $\Delta\mathbf{x}_1 = -2.0 \cdot \frac{(20, 20)}{20\sqrt{2}} = (-\sqrt{2}, -\sqrt{2}) \approx (-1.4142, -1.4142)$，移動距離恰為 $\|\Delta\mathbf{x}_1\| = 2.0 = \eta$；得 $\mathbf{x}_1 \approx (8.5858,\; -0.4142)$， $f \approx 75.4315$。
+3. **GD with Momentum**（ $\eta = 0.08,\; \alpha = 0.5$，設初始 $(\Delta\mathbf{x})_0 = (0, 0)$）：
+   - $k=1$： $\Delta\mathbf{x}_1 = -0.08(20, 20) + 0 = (-1.6,\; -1.6) \implies \mathbf{x}_1 = (8.4,\; -0.6)$， $f = 74.16$
+   - $k=2$： $\Delta\mathbf{x}_2 = -0.08(16.8, -12) + 0.5(-1.6, -1.6) = (-2.144,\; +0.16) \implies \mathbf{x}_2 = (6.256,\; -0.44)$， $f = 41.0735$（可見 $x$ 方向因同號疊加而**加速**， $y$ 方向因異號相消而**抑制震盪**！）
+   - $k=3$： $\mathbf{x}_3 = (4.1830,\; 0.3440)$， $f = 18.6812$
+   - $k=4$： $\mathbf{x}_4 = (2.4773,\; 0.1856)$， $f = 6.4814$（同樣 4 步，目標函數值比 Vanilla GD 的 $24.96$ 小將近 4 倍！）
 
 ---
 
@@ -187,13 +187,13 @@ $$f(\mathbf{x} + \epsilon \vec{u}) = f(\mathbf{x}) + \epsilon\, \nabla f(\mathbf
 
 ![p.6 Example of Single-Input Functions](img/gradient_descent/p06.png)
 
-> 老師：「你可以看到這是一個等比級數，公比是 $1-2\eta$……所以一個很有趣的 quiz 就是：請問在這個 case 裡面，$\eta$ 要介於哪兩個數中間，它才會收斂到 0？」（32:05–32:47，註：逐字稿於 32:15 將 $\eta$ 誤辨識為 $\theta$）
+> 老師：「你可以看到這是一個等比級數，公比是 $1-2\eta$……所以一個很有趣的 quiz 就是：請問在這個 case 裡面， $\eta$ 要介於哪兩個數中間，它才會收斂到 0？」（32:05–32:47，註：逐字稿於 32:15 將 $\eta$ 誤辨識為 $\theta$）
 
-### 投影片推導（$n=1$）
+### 投影片推導（ $n=1$）
 
 當 $n = 1$ 時，GD 簡化為「決定往左走還是往右走」。以 $f(x) = x^2$ 為例：
 
-- 導數：$\nabla f(x) = f'(x) = 2x$
+- 導數： $\nabla f(x) = f'(x) = 2x$
 - 更新式：
   $$x_{\text{next}} = x_{\text{now}} - \eta(2 x_{\text{now}}) = (1 - 2\eta) x_{\text{now}}$$
 - 遞迴展開成**等比數列**（公比 $r = 1 - 2\eta$）：
@@ -218,7 +218,7 @@ $$|1 - 2\eta| < 1 \iff -1 < 1 - 2\eta < 1 \iff -2 < -2\eta < 0 \iff \mathbf{0 < 
 | $\eta = 1$ | $r = -1$ | $\eta=1.0$: $1,\; -1,\; 1,\; -1,\; 1$ | **等幅震盪**，不收斂 |
 | $\eta > 1$ | $r < -1$ | $\eta=1.2$: $1,\; -1.4,\; 1.96,\; -2.744,\; 3.8416$ | **震盪發散（爆掉）** |
 
-- **📝 推廣公式（防變化題）**：若考題改成 $f(x) = a x^2 + b x + c$（$a > 0$），令最小值 $x^* = -\frac{b}{2a}$，則 $x_{\text{next}} - x^* = (1 - 2a\eta)(x_{\text{now}} - x^*)$，收斂條件為 $0 < \eta < \frac{1}{a} = \frac{2}{f''(x)}$；高維正定二次函數 $f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T H \mathbf{x}$ 則為 $0 < \eta < \frac{2}{\lambda_{\max}(H)}$（其中 $\lambda_{\max}(H)$ 為 Hessian 矩陣最大特徵值）。
+- **📝 推廣公式（防變化題）**：若考題改成 $f(x) = a x^2 + b x + c$（ $a > 0$），令最小值 $x^* = -\frac{b}{2a}$，則 $x_{\text{next}} - x^* = (1 - 2a\eta)(x_{\text{now}} - x^*)$，收斂條件為 $0 < \eta < \frac{1}{a} = \frac{2}{f''(x)}$；高維正定二次函數 $f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T H \mathbf{x}$ 則為 $0 < \eta < \frac{2}{\lambda_{\max}(H)}$（其中 $\lambda_{\max}(H)$ 為 Hessian 矩陣最大特徵值）。
 
 ---
 
@@ -226,17 +226,17 @@ $$|1 - 2\eta| < 1 \iff -1 < 1 - 2\eta < 1 \iff -2 < -2\eta < 0 \iff \mathbf{0 < 
 
 ![p.7 Basin of Attraction in 1D](img/gradient_descent/p07.png)
 
-> 老師：「每一個函數當它的 gradient 等於 0 的時候，它就會有一個叫 basin of attraction……$A_1$ 跟 $A_2$ 它有沒有 basin of attraction？也有，但它只有一點……通常最希望找到的是 global minima，但是事與願違，其實通常是找不到。」（33:13–33:25、34:15–34:21、35:27–35:29）
+> 老師：「每一個函數當它的 gradient 等於 0 的時候，它就會有一個叫 basin of attraction…… $A_1$ 跟 $A_2$ 它有沒有 basin of attraction？也有，但它只有一點……通常最希望找到的是 global minima，但是事與願違，其實通常是找不到。」（33:13–33:25、34:15–34:21、35:27–35:29）
 
-- **Basin of Attraction（吸引盆）**：每個零梯度點或區域（$\nabla f = 0$，即駐點）所對應的初始點集合——只要球（起始點）放在這個區間內，沿梯度下降滾動最終都會收斂到該點。
+- **Basin of Attraction（吸引盆）**：每個零梯度點或區域（ $\nabla f = 0$，即駐點）所對應的初始點集合——只要球（起始點）放在這個區間內，沿梯度下降滾動最終都會收斂到該點。
 - **對照 p.7 右圖**：
-  - **Local maxima（局部極大值）**：$A_1, A_2, A_3$；其中最大者 $A_2$ 為 **Global maximum（全域極大值）**。
-  - **Local minima（局部極小值）**：$B_1, B_2$；其中最小者 $B_1$ 為 **Global minimum（全域極小值）**。
+  - **Local maxima（局部極大值）**： $A_1, A_2, A_3$；其中最大者 $A_2$ 為 **Global maximum（全域極大值）**。
+  - **Local minima（局部極小值）**： $B_1, B_2$；其中最小者 $B_1$ 為 **Global minimum（全域極小值）**。
   - **各點吸引盆**：
     - $B_1$ 的吸引盆：開區間 $(x_{A_1},\; x_{A_2})$。
     - $B_2$ 的吸引盆：開區間 $(x_{A_2},\; x_{A_3})$。
     - $A_1, A_2, A_3$ 的吸引盆：皆只有**單一點** $\{x_{A_i}\}$（因為該點導數為 $0$，剛好放上去會停住不動，但只要稍微擾動就會往兩側滾下，屬不穩定平衡點）。
-    - 📝 區間 $[a, x_{A_1})$ 與 $(x_{A_3}, b]$ 的點會分別往左右邊界 $a$、$b$ 滑出，不會進入 $B_1$ 或 $B_2$。
+    - 📝 區間 $[a, x_{A_1})$ 與 $(x_{A_3}, b]$ 的點會分別往左右邊界 $a$、 $b$ 滑出，不會進入 $B_1$ 或 $B_2$。
 
 ---
 
@@ -244,7 +244,7 @@ $$|1 - 2\eta| < 1 \iff -1 < 1 - 2\eta < 1 \iff -2 < -2\eta < 0 \iff \mathbf{0 < 
 
 > 老師：「等高線就是這樣一圈一圈……規點（梯度）最大的方向是往上走，最小的方向是往下走，等於 0 的方向是沿著切線在走，因為在等高線上面斜率都是等於 0。」（36:51–37:35）
 
-- 函數：$z = f(x, y) = x^2 + y^2$，3D 圖形為向上開口的拋物面（碗狀），在 $xy$ 平面的等高線（contour）為以原點為中心的同心圓 $x^2 + y^2 = c$。
+- 函數： $z = f(x, y) = x^2 + y^2$，3D 圖形為向上開口的拋物面（碗狀），在 $xy$ 平面的等高線（contour）為以原點為中心的同心圓 $x^2 + y^2 = c$。
 - 在等高線任一點 $(x, y)$：
   - 梯度 $\nabla f = [2x, 2y]^T$ 沿半徑**向外**指（最陡上升）。
   - 負梯度 $-\nabla f = [-2x, -2y]^T$ 沿半徑**指向圓心 $(0, 0)$**（最陡下降，垂直於同心圓）。
@@ -274,7 +274,7 @@ $$f(x, y) = 3(1-x)^2 e^{-x^2-(y+1)^2} - 10\left(\frac{x}{5} - x^3 - y^5\right)e^
 
 ### 複雜梯度與計算方法（p.10，40:41–42:09）
 
-投影片 p.10 列出由電腦符號計算所得之 `peaks` 函數偏導數 $\frac{\partial z}{\partial x}$、$\frac{\partial z}{\partial y}$ 與二階偏導數 $\frac{\partial^2 z}{\partial x^2}$（📝 經 Python SymPy 逐項驗算，p.10 三條式子皆完全正確）。
+投影片 p.10 列出由電腦符號計算所得之 `peaks` 函數偏導數 $\frac{\partial z}{\partial x}$、 $\frac{\partial z}{\partial y}$ 與二階偏導數 $\frac{\partial^2 z}{\partial x^2}$（📝 經 Python SymPy 逐項驗算，p.10 三條式子皆完全正確）。
 
 當目標函數過於複雜、無法手算解析梯度（analytical gradient）時，實務上常用解法：
 
@@ -320,8 +320,8 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
   - 📝 **數學量化（Python SymPy 驗算）**：梯度為 $\nabla f = [-2(1-x) - 400x(y-x^2),\; 200(y-x^2)]^T$；在最小值 $(1,1)$ 處的 Hessian 矩陣為 $H = \begin{bmatrix} 802 & -400 \\ -400 & 200 \end{bmatrix}$，兩特徵值約為 $1001.60$ 與 $0.3994$，**條件數高達 $\kappa \approx 2508$**，正是造成嚴重之字形的根源。
 - **Momentum 的作用**：把前一步的更新向量 $\alpha (\Delta\mathbf{x})_{\text{prev}}$ 加進來後，兩壁之間「一左一右」互相反向的橫向分量會**彼此抵消**，而沿著谷底一致向前的分量會**持續疊加**，大幅加快收斂。
   - 📝 **Python 實測對照**：從 $(-1.2, 1.0)$ 出發、固定 $\eta = 0.001$ 迭代 $1000$ 次：
-    - Vanilla GD：僅走到 $(0.3273,\; 0.1040)$，$f = 0.453529$。
-    - Momentum GD（$\alpha = 0.9$）：走到 $(0.9950,\; 0.9900)$，$f = 0.000025$（幾乎精準收斂至 $(1, 1)$！）。
+    - Vanilla GD：僅走到 $(0.3273,\; 0.1040)$， $f = 0.453529$。
+    - Momentum GD（ $\alpha = 0.9$）：走到 $(0.9950,\; 0.9900)$， $f = 0.000025$（幾乎精準收斂至 $(1, 1)$！）。
 
 ---
 
@@ -345,21 +345,21 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 ### 四種常見變形（Variants，必背 🔴🎤）
 
 1. **自適應步長（Use adaptive step sizes）**：隨迭代過程動態調整 $\eta$（例如前期大步探索、接近極小值時越走越小步，或目標值下降時微幅放大、上升時縮小退回）。
-2. **以梯度長度正規化（Normalize the gradient by its length）**：$\Delta\mathbf{x} = -\eta\frac{\nabla f(\mathbf{x})}{\|\nabla f(\mathbf{x})\|}$，控制每步移動距離恆為 $\eta$。
-3. **加入動量項減少之字形路徑（Use the momentum term to reduce zig-zag paths）**：$\Delta\mathbf{x} = -\eta\nabla f(\mathbf{x}) + \alpha(\Delta\mathbf{x})_{\text{prev}}$。
+2. **以梯度長度正規化（Normalize the gradient by its length）**： $\Delta\mathbf{x} = -\eta\frac{\nabla f(\mathbf{x})}{\|\nabla f(\mathbf{x})\|}$，控制每步移動距離恆為 $\eta$。
+3. **加入動量項減少之字形路徑（Use the momentum term to reduce zig-zag paths）**： $\Delta\mathbf{x} = -\eta\nabla f(\mathbf{x}) + \alpha(\Delta\mathbf{x})_{\text{prev}}$。
 4. **每次迭代執行線最小化（Use line minimization at each iteration）**：決定負梯度方向 $\mathbf{d}_k = -\nabla f(\mathbf{x}_k)$ 後，沿該射線切出一條 1D 剖面函數 $\phi(\eta) = f(\mathbf{x}_k + \eta \mathbf{d}_k)$，先找出該線上最低點對應的最佳步長 $\eta_k^* = \arg\min_{\eta > 0} \phi(\eta)$，再一步直接跨到該點。
 
 ### 📝 補充推導：精確線搜尋（Exact Line Search）與正交性質（Python 驗算）
 
 - 欲求 $\eta_k^* = \arg\min_{\eta > 0} f\bigl(\mathbf{x}_k - \eta \nabla f(\mathbf{x}_k)\bigr)$，令對 $\eta$ 的導數為 $0$（鏈鎖律）：
   $$\phi'(\eta_k^*) = -\nabla f(\mathbf{x}_{k+1})^T \nabla f(\mathbf{x}_k) = 0 \implies \mathbf{\nabla f(\mathbf{x}_{k+1}) \perp \nabla f(\mathbf{x}_k)}$$
-  **重要結論**：使用精確線最小化的最速下降法，**相鄰兩步的移動方向必然互相垂直（$90^\circ$）**！
-- **二次函數閉式公式**：對 $f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T H \mathbf{x} + \mathbf{b}^T \mathbf{x} + c$（$H$ 對稱正定），令 $\mathbf{g}_k = \nabla f(\mathbf{x}_k)$，解 $\phi'(\eta)=0$ 得：
+  **重要結論**：使用精確線最小化的最速下降法，**相鄰兩步的移動方向必然互相垂直（ $90^\circ$）**！
+- **二次函數閉式公式**：對 $f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T H \mathbf{x} + \mathbf{b}^T \mathbf{x} + c$（ $H$ 對稱正定），令 $\mathbf{g}_k = \nabla f(\mathbf{x}_k)$，解 $\phi'(\eta)=0$ 得：
   $$\eta_k^* = \frac{\mathbf{g}_k^T \mathbf{g}_k}{\mathbf{g}_k^T H \mathbf{g}_k}$$
-- **算例驗算**：沿用第 5 節的 $f(x, y) = x^2 + 10y^2$（$H = \text{diag}(2, 20)$），從 $\mathbf{x}_0 = (10, 1)$ 出發，$\mathbf{g}_0 = (20, 20)$：
+- **算例驗算**：沿用第 5 節的 $f(x, y) = x^2 + 10y^2$（ $H = \text{diag}(2, 20)$），從 $\mathbf{x}_0 = (10, 1)$ 出發， $\mathbf{g}_0 = (20, 20)$：
   - $\eta_0^* = \frac{20^2 + 20^2}{2(20^2) + 20(20^2)} = \frac{800}{8800} = \frac{1}{11} \approx 0.090909$
-  - $\mathbf{x}_1 = (10, 1) - \frac{1}{11}(20, 20) = \left(\frac{90}{11},\; -\frac{9}{11}\right) \approx (8.1818,\; -0.8182)$，$f(\mathbf{x}_1) = \frac{810}{11} \approx 73.6364$
-  - 檢查正交性：$\mathbf{g}_1 = \left(\frac{180}{11},\; -\frac{180}{11}\right)$，$\mathbf{g}_0 \cdot \mathbf{g}_1 = 20\cdot\frac{180}{11} - 20\cdot\frac{180}{11} = 0$（精準垂直！）。
+  - $\mathbf{x}_1 = (10, 1) - \frac{1}{11}(20, 20) = \left(\frac{90}{11},\; -\frac{9}{11}\right) \approx (8.1818,\; -0.8182)$， $f(\mathbf{x}_1) = \frac{810}{11} \approx 73.6364$
+  - 檢查正交性： $\mathbf{g}_1 = \left(\frac{180}{11},\; -\frac{180}{11}\right)$， $\mathbf{g}_0 \cdot \mathbf{g}_1 = 20\cdot\frac{180}{11} - 20\cdot\frac{180}{11} = 0$（精準垂直！）。
 - 一般非二次函數無法直接求 $\phi'(\eta)=0$ 的閉式解，實務會用 **黃金分割搜尋（Golden Section Search）** 或 **回溯線搜尋（Backtracking Line Search）** 近似尋找步長。
 
 ---
@@ -390,9 +390,9 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
   $$\boldsymbol{\theta}_{\text{next}} = \boldsymbol{\theta}_{\text{now}} + \eta (A^T A)^{-1} A^T \mathbf{B}$$
 
 - **📝 補齊符號定義與推導**：
-  - 設共有 $m$ 筆訓練資料 $(x_i, y_i)$、$p$ 個參數 $\boldsymbol{\theta} = [\theta_1, \dots, \theta_p]^T$。
-  - 矩陣 $A \in \mathbb{R}^{m\times p}$ 為模型的 **Jacobian 矩陣**：$A_{ij} = \left.\frac{\partial f(x_i, \boldsymbol{\theta})}{\partial \theta_j}\right|_{\boldsymbol{\theta}_{\text{now}}}$。
-  - 向量 $\mathbf{B} \in \mathbb{R}^m$ 為當前**殘差向量**：$B_i = y_i - f(x_i, \boldsymbol{\theta}_{\text{now}})$。
+  - 設共有 $m$ 筆訓練資料 $(x_i, y_i)$、 $p$ 個參數 $\boldsymbol{\theta} = [\theta_1, \dots, \theta_p]^T$。
+  - 矩陣 $A \in \mathbb{R}^{m\times p}$ 為模型的 **Jacobian 矩陣**： $A_{ij} = \left.\frac{\partial f(x_i, \boldsymbol{\theta})}{\partial \theta_j}\right|_{\boldsymbol{\theta}_{\text{now}}}$。
+  - 向量 $\mathbf{B} \in \mathbb{R}^m$ 為當前**殘差向量**： $B_i = y_i - f(x_i, \boldsymbol{\theta}_{\text{now}})$。
   - 移項得線性近似方程 $A \Delta\boldsymbol{\theta} \approx \mathbf{B}$（其中 $\Delta\boldsymbol{\theta} = \boldsymbol{\theta} - \boldsymbol{\theta}_{\text{now}}$）。最小化平方誤差 $\frac{1}{2}\|A\Delta\boldsymbol{\theta} - \mathbf{B}\|^2$，令梯度 $A^T(A\Delta\boldsymbol{\theta} - \mathbf{B}) = \mathbf{0}$，即得正規方程解 $\Delta\boldsymbol{\theta} = (A^T A)^{-1} A^T \mathbf{B}$，乘上阻尼步長 $\eta$ 即為投影片公式。
 
 ### Levenberg-Marquardt Method（p.16，53:51–54:43）
@@ -402,23 +402,23 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 - **更新公式**：
   $$\boldsymbol{\theta}_{\text{next}} = \boldsymbol{\theta}_{\text{now}} + \eta (A^T A + \lambda I)^{-1} A^T \mathbf{B}$$
 - **$\lambda$ 的效果（重點概念）**：
-  - **$\lambda$ 很小（$\lambda \to 0$）** $\implies$ $\lambda I$ 項可忽略 $\implies$ 趨近 **Gauss-Newton method**（大步快速逼近）。
-  - **$\lambda$ 很大（$\lambda \to \infty$）** $\implies$ 趨近 **Gradient descent**（小步穩健下降）。
+  - **$\lambda$ 很小（ $\lambda \to 0$）** $\implies$ $\lambda I$ 項可忽略 $\implies$ 趨近 **Gauss-Newton method**（大步快速逼近）。
+  - **$\lambda$ 很大（ $\lambda \to \infty$）** $\implies$ 趨近 **Gradient descent**（小步穩健下降）。
 - **如何調整 $\lambda$**：
-  - **Greedy policy（貪婪策略）**：曲面平緩（誤差成功下降）$\implies$ 調**小** $\lambda$（更像 GN，加速收斂）。
-  - **Cautious policy（保守策略）**：曲面凹凸不平（誤差上升或不穩）$\implies$ 調**大** $\lambda$（更像 GD，保守穩健）。
+  - **Greedy policy（貪婪策略）**：曲面平緩（誤差成功下降） $\implies$ 調**小** $\lambda$（更像 GN，加速收斂）。
+  - **Cautious policy（保守策略）**：曲面凹凸不平（誤差上升或不穩） $\implies$ 調**大** $\lambda$（更像 GD，保守穩健）。
 
 - **📝 補充證明：為何 $\lambda$ 很大時 LM 會退化成 Gradient Descent？（含 Python 驗算）**
   - 定義資料擬合的誤差目標函數 $E(\boldsymbol{\theta}) = \frac{1}{2}\sum_{i=1}^m \bigl(y_i - f(x_i, \boldsymbol{\theta})\bigr)^2 = \frac{1}{2}\|\mathbf{B}\|^2$。
   - 對 $\theta_j$ 求偏導數：
     $$\frac{\partial E}{\partial \theta_j} = -\sum_{i=1}^m \bigl(y_i - f(x_i, \boldsymbol{\theta})\bigr)\frac{\partial f(x_i, \boldsymbol{\theta})}{\partial \theta_j} = -(A^T \mathbf{B})_j \implies \mathbf{A^T \mathbf{B} = -\nabla E(\boldsymbol{\theta}_{\text{now}})}$$
-  - 當 $\lambda \gg \|A^T A\|$ 時，$(A^T A + \lambda I)^{-1} \approx \frac{1}{\lambda} I$，代入 LM 公式得：
+  - 當 $\lambda \gg \|A^T A\|$ 時， $(A^T A + \lambda I)^{-1} \approx \frac{1}{\lambda} I$，代入 LM 公式得：
     $$\boldsymbol{\theta}_{\text{next}} \approx \boldsymbol{\theta}_{\text{now}} + \frac{\eta}{\lambda} A^T \mathbf{B} = \boldsymbol{\theta}_{\text{now}} - \frac{\eta}{\lambda} \nabla E(\boldsymbol{\theta}_{\text{now}})$$
-    正好就是學習率為 $\frac{\eta}{\lambda}$ 的 **Vanilla Gradient Descent**！同時加上 $\lambda I$（$\lambda > 0$）也保證 $A^T A + \lambda I$ 必為正定可逆矩陣，解決 GN 可能奇異的問題。
-  - **Python 數值驗證**：以模型 $y = e^{\theta x}$ 擬合兩點 $(1, e^2), (2, e^4)$（真實 $\theta^* = 2$），從 $\theta_{\text{now}} = 1$（$E = 1125.26$）出發、取 $\eta = 1$：
-    - 算得 $A^T A = 225.7817$，$A^T B = 710.3578 = -\nabla E$。
-    - 純 GN（$\lambda = 0$）：跨步過猛至 $\theta_{\text{next}} = 4.1462$，誤差反而暴增至 $E = 7.76 \times 10^6$！
-    - 保守策略調大 $\lambda = 1000$：$\Delta\theta = \frac{710.3578}{225.7817 + 1000} = 0.5795$，溫和前進至 $\theta_{\text{next}} = 1.5795$，誤差穩健下降至 $E = 485.28$！
+    正好就是學習率為 $\frac{\eta}{\lambda}$ 的 **Vanilla Gradient Descent**！同時加上 $\lambda I$（ $\lambda > 0$）也保證 $A^T A + \lambda I$ 必為正定可逆矩陣，解決 GN 可能奇異的問題。
+  - **Python 數值驗證**：以模型 $y = e^{\theta x}$ 擬合兩點 $(1, e^2), (2, e^4)$（真實 $\theta^* = 2$），從 $\theta_{\text{now}} = 1$（ $E = 1125.26$）出發、取 $\eta = 1$：
+    - 算得 $A^T A = 225.7817$， $A^T B = 710.3578 = -\nabla E$。
+    - 純 GN（ $\lambda = 0$）：跨步過猛至 $\theta_{\text{next}} = 4.1462$，誤差反而暴增至 $E = 7.76 \times 10^6$！
+    - 保守策略調大 $\lambda = 1000$： $\Delta\theta = \frac{710.3578}{225.7817 + 1000} = 0.5795$，溫和前進至 $\theta_{\text{next}} = 1.5795$，誤差穩健下降至 $E = 485.28$！
 
 ---
 
@@ -439,11 +439,11 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 ### 題目 2：Sigmoidal 函數的微分以 $y$ 表示 ＋ 紅框 Quiz（常考 ★★★，56:03–1:00:59）
 
 老師先複習三條必背微積分規則（57:03–58:15）：
-- 指數微分：$(e^x)' = e^x$
-- 鏈鎖律（Chain Rule）：$\bigl(f(g(x))\bigr)' = f'(g(x))\,g'(x)$
-- 商的微分法則（Quotient Rule）：$\left(\dfrac{f(x)}{g(x)}\right)' = \dfrac{g(x)f'(x) - f(x)g'(x)}{\bigl(g(x)\bigr)^2}$
+- 指數微分： $(e^x)' = e^x$
+- 鏈鎖律（Chain Rule）： $\bigl(f(g(x))\bigr)' = f'(g(x))\,g'(x)$
+- 商的微分法則（Quotient Rule）： $\left(\dfrac{f(x)}{g(x)}\right)' = \dfrac{g(x)f'(x) - f(x)g'(x)}{\bigl(g(x)\bigr)^2}$
 
-#### (a) Logistic Sigmoid：$y = \dfrac{1}{1 + e^{-x}}$（Python SymPy 驗證）
+#### (a) Logistic Sigmoid： $y = \dfrac{1}{1 + e^{-x}}$（Python SymPy 驗證）
 
 1. **直接微分**（寫成 $(1 + e^{-x})^{-1}$ 用鏈鎖律）：
    $$y' = -1 \cdot (1 + e^{-x})^{-2} \cdot (e^{-x}) \cdot (-1) = \frac{e^{-x}}{(1 + e^{-x})^2}$$
@@ -454,7 +454,7 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 
 （註：老師於 1:00:45–1:00:57 口頭給出 $y' = y(1-y)$ 並要同學自己驗證；逐字稿於 1:00:47 將等號右邊的 `y` 誤辨識為 `y'`。）
 
-#### (b) Bipolar Sigmoid：$y = \dfrac{1 - e^{-x}}{1 + e^{-x}}$（📝 完整補完推導，Python SymPy 驗證）
+#### (b) Bipolar Sigmoid： $y = \dfrac{1 - e^{-x}}{1 + e^{-x}}$（📝 完整補完推導，Python SymPy 驗證）
 
 1. **以商的微分法則求導**：
    $$y' = \frac{(1 + e^{-x})(e^{-x}) - (1 - e^{-x})(-e^{-x})}{(1 + e^{-x})^2} = \frac{e^{-x}(1 + e^{-x} + 1 - e^{-x})}{(1 + e^{-x})^2} = \frac{2 e^{-x}}{(1 + e^{-x})^2}$$
@@ -471,21 +471,21 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 - **📝 完整作答範本**：
   1. **計算結果**：由指數微分與鏈鎖律得：
      $$y' = \frac{d}{dx}(e^{ax}) = e^{ax} \cdot \frac{d}{dx}(ax) = a e^{ax} = \mathbf{a y}$$
-  2. **為什麼（Why）**：自然指數函數 $e^u$ 的導函數仍等於自己（$(e^u)' = e^u \cdot u'$），因此微分後只多出常數係數 $a$，原本的 $e^{ax}$ 因子被完整保留而直接替換為 $y$。
+  2. **為什麼（Why）**：自然指數函數 $e^u$ 的導函數仍等於自己（ $(e^u)' = e^u \cdot u'$），因此微分後只多出常數係數 $a$，原本的 $e^{ax}$ 因子被完整保留而直接替換為 $y$。
   3. **延伸與實務意義（為何兩個 Sigmoid 也做得到，且類神經網路很愛用）**：前述兩個 sigmoidal 函數皆是 $e^{-x}$ 的有理函數，微分後只產生 $e^{-x}$，而由原式又可反解出 $e^{-x}$ 與 $y$ 的代數關係，故 $y'$ 均可改寫為 $y$ 的簡單多項式。在類神經網路反向傳播時，前向傳播已經算好輸出值 $y$，直接代入 $y(1-y)$ 或 $\frac{1}{2}(1-y^2)$ 即可求導，**不必重算耗時的指數運算 $\exp$**，大幅加快訓練速度。
 
 ### 題目 3：What are the basins of attraction of the following curve?（1:01:01–1:01:05）
 
 老師於影片中僅一句帶過（「這個看一看就出來」），但**此圖刻意包含一個水平反曲點（inflection point）**，為極易考的細節！
 
-📝 **完整解答**：設圖中四個水平切線（$f'(x) = 0$）駐點的橫座標由左到右依序為 $x_{\text{gmin}}$（global minimum）、$x_{\text{inf}}$（inflection point）、$x_{\text{gmax}}$（global maximum）、$x_{\text{lmin}}$（local minimum），曲線左右端點為 $x_L$ 與 $x_R$：
+📝 **完整解答**：設圖中四個水平切線（ $f'(x) = 0$）駐點的橫座標由左到右依序為 $x_{\text{gmin}}$（global minimum）、 $x_{\text{inf}}$（inflection point）、 $x_{\text{gmax}}$（global maximum）、 $x_{\text{lmin}}$（local minimum），曲線左右端點為 $x_L$ 與 $x_R$：
 
 | 零梯度點（駐點） | 穩定性 | 吸引盆（Basin of Attraction） | 說明 |
 |---|---|---|---|
-| **Global minimum**（$x_{\text{gmin}}$） | 穩定 | $[x_L,\; x_{\text{inf}})$ | 左側斜率 $<0$ 往右滾；$(x_{\text{gmin}}, x_{\text{inf}})$ 斜率 $>0$ 往左滾，均收斂至此 |
-| **Inflection point**（$x_{\text{inf}}$，水平反曲點） | 半穩定（一維鞍點） | 嚴格連續梯度流：$[x_{\text{inf}},\; x_{\text{gmax}})$；若考慮離散步長越過／微小擾動：僅 $\{x_{\text{inf}}\}$ | 在 $(x_{\text{inf}}, x_{\text{gmax}})$ 區間斜率 $>0$ 會往左滾，**理論上**到 $x_{\text{inf}}$ 時因 $f'(x_{\text{inf}})=0$ 會停住卡死；但只要受極小向左擾動或有限步長越過 $x_{\text{inf}}$，就會繼續滑入 $x_{\text{gmin}}$ |
-| **Global maximum**（$x_{\text{gmax}}$） | 不穩定 | 僅單一點 $\{x_{\text{gmax}}\}$ | 剛好放在頂點時 $f'=0$ 不動，稍偏左或偏右即滾離 |
-| **Local minimum**（$x_{\text{lmin}}$） | 穩定 | $(x_{\text{gmax}},\; x_R]$ | $(x_{\text{gmax}}, x_{\text{lmin}})$ 斜率 $<0$ 往右滾；右側斜率 $>0$ 往左滾，均收斂至此 |
+| **Global minimum**（ $x_{\text{gmin}}$） | 穩定 | $[x_L,\; x_{\text{inf}})$ | 左側斜率 $<0$ 往右滾； $(x_{\text{gmin}}, x_{\text{inf}})$ 斜率 $>0$ 往左滾，均收斂至此 |
+| **Inflection point**（ $x_{\text{inf}}$，水平反曲點） | 半穩定（一維鞍點） | 嚴格連續梯度流： $[x_{\text{inf}},\; x_{\text{gmax}})$；若考慮離散步長越過／微小擾動：僅 $\{x_{\text{inf}}\}$ | 在 $(x_{\text{inf}}, x_{\text{gmax}})$ 區間斜率 $>0$ 會往左滾，**理論上**到 $x_{\text{inf}}$ 時因 $f'(x_{\text{inf}})=0$ 會停住卡死；但只要受極小向左擾動或有限步長越過 $x_{\text{inf}}$，就會繼續滑入 $x_{\text{gmin}}$ |
+| **Global maximum**（ $x_{\text{gmax}}$） | 不穩定 | 僅單一點 $\{x_{\text{gmax}}\}$ | 剛好放在頂點時 $f'=0$ 不動，稍偏左或偏右即滾離 |
+| **Local minimum**（ $x_{\text{lmin}}$） | 穩定 | $(x_{\text{gmax}},\; x_R]$ | $(x_{\text{gmax}}, x_{\text{lmin}})$ 斜率 $<0$ 往右滾；右側斜率 $>0$ 往左滾，均收斂至此 |
 
 > 📝 **作答技巧**：考試若問這張圖各駐點的吸引盆，**務必明確寫出水平反曲點 $x_{\text{inf}}$ 的特殊性**——理論上 $[x_{\text{inf}}, x_{\text{gmax}})$ 往左滾會在 $x_{\text{inf}}$ 處梯度歸零而停住，但因屬半穩定點，若有限步長跨過或有擾動則會繼續掉進 global minimum！
 
@@ -506,7 +506,7 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 2. **代入點 $(x, y) = (\pi, 0)$**：
    $$\frac{\partial f}{\partial x}(\pi, 0) = \cos(\pi) e^0 = (-1)(1) = -1$$
    $$\frac{\partial f}{\partial y}(\pi, 0) = \sin(\pi) e^0 = (0)(1) = 0$$
-3. **答案**：$\nabla f(\pi, 0) = \mathbf{(-1,\; 0)}$（或行向量 $[-1, 0]^T$）。
+3. **答案**： $\nabla f(\pi, 0) = \mathbf{(-1,\; 0)}$（或行向量 $[-1, 0]^T$）。
 
 ### 題目 2：求 $f(x, y) = \sin(x) e^y$ 在 $(\pi, 0)$ 沿 $(3, 4)$ 方向的方向導數
 
@@ -514,4 +514,4 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
    $$\|(3, 4)\| = \sqrt{3^2 + 4^2} = \sqrt{25} = 5 \implies \vec{u} = \frac{(3, 4)}{5} = \left(\frac{3}{5},\; \frac{4}{5}\right) = (0.6,\; 0.8)$$
 2. **套用方向導數內積公式**：
    $$\nabla_{\vec{u}} f(\pi, 0) = \nabla f(\pi, 0) \cdot \vec{u} = (-1,\; 0) \cdot (0.6,\; 0.8) = (-1)(0.6) + (0)(0.8) = \mathbf{-0.6}$$
-3. **答案**：$\mathbf{-0.6}$（若忘了正規化會錯算成 $-3$，務必當心！）。
+3. **答案**： $\mathbf{-0.6}$（若忘了正規化會錯算成 $-3$，務必當心！）。

@@ -24,9 +24,9 @@
 
 | 優先 | 投影片 | 要會什麼 | 依據（影片時間） |
 |---|---|---|---|
-| ★★ | p.8 🔴 | **算幾不等式**的敘述與等號條件；**用 Jensen 不等式證明**（取 $f(x)=\ln x$、$\lambda_i=1/n$） | Quiz 標籤標在「AM-GM inequality」旁（21:58–23:52） |
-| ★ | p.6–7 | Jensen 不等式（凹函數）：$f(\sum\lambda_ix_i)\ge\sum\lambda_if(x_i)$，以及幾何解釋 | p.8 的證明直接套用它（14:20–21:54） |
-| ★ | p.2–5 | Convex combination 的定義（$\lambda_i\ge0$、$\sum\lambda_i=1$）；凸函數與凹函數的三種等價說法 | Jensen 不等式的基礎（00:50–14:20） |
+| ★★ | p.8 🔴 | **算幾不等式**的敘述與等號條件；**用 Jensen 不等式證明**（取 $f(x)=\ln x$、 $\lambda_i=1/n$） | Quiz 標籤標在「AM-GM inequality」旁（21:58–23:52） |
+| ★ | p.6–7 | Jensen 不等式（凹函數）： $f(\sum\lambda_ix_i)\ge\sum\lambda_if(x_i)$，以及幾何解釋 | p.8 的證明直接套用它（14:20–21:54） |
+| ★ | p.2–5 | Convex combination 的定義（ $\lambda_i\ge0$、 $\sum\lambda_i=1$）；凸函數與凹函數的三種等價說法 | Jensen 不等式的基礎（00:50–14:20） |
 | ★ | p.11–15 🔇 | 用算幾不等式解最佳化：無蓋盒子、圓柱、圓錐的最大體積 | 投影片的練習題；影片沒講，下面附完整解答 |
 
 ---
@@ -45,8 +45,8 @@ $$\sum_{i=1}^n\lambda_i\mathbf{x}_i,\qquad \lambda_i\ge0,\quad \sum_{i=1}^n\lamb
 | 3 | 三角形內部（含邊界），三角形外的點 Q 表示不出來 |
 | 4 以上 | 這些點的 convex hull |
 
-- **$\lambda$ 是比值，不是長度**（02:36–02:42）。$n=2$ 時，$\lambda_1\to1$ 點就靠近 $\mathbf{x}_1$；$\lambda_1\to0$ 點就靠近 $\mathbf{x}_2$。
-- **$n=3$ 的證明**（03:46–06:06）：三角形內任一點 P，先連 $\mathbf{x}_3$P 延伸交 $\mathbf{x}_1\mathbf{x}_2$ 於 Q。
+- **$\lambda$ 是比值，不是長度**（02:36–02:42）。 $n=2$ 時， $\lambda_1\to1$ 點就靠近 $\mathbf{x}_1$； $\lambda_1\to0$ 點就靠近 $\mathbf{x}_2$。
+- **$n=3$ 的證明**（03:46–06:06）：三角形內任一點 P，先連 $\mathbf{x}_3$ P 延伸交 $\mathbf{x}_1\mathbf{x}_2$ 於 Q。
   1. $Q=\alpha_1\mathbf{x}_1+\alpha_2\mathbf{x}_2$，其中 $\alpha_1+\alpha_2=1$。
   2. $P=\beta_1Q+\beta_2\mathbf{x}_3$，其中 $\beta_1+\beta_2=1$。
   3. 代入得 $P=\beta_1\alpha_1\mathbf{x}_1+\beta_1\alpha_2\mathbf{x}_2+\beta_2\mathbf{x}_3$。
@@ -71,7 +71,7 @@ $$\sum_{i=1}^n\lambda_i\mathbf{x}_i,\qquad \lambda_i\ge0,\quad \sum_{i=1}^n\lamb
 | 兩點連線 | 在函數圖形**上方** | 在函數圖形**下方** |
 | 二階導數 | $f''\ge0$（nonnegative） | $f''\le0$（nonpositive） |
 | 凸集合 | 函數圖形**上方**的區域是 convex set | 函數圖形**下方**的區域是 convex set |
-| 例子 | $y=x^2$、$y=e^x$ | $y=\ln x$：$y'=\frac1x$、$y''=-\frac{1}{x^2}<0$ |
+| 例子 | $y=x^2$、 $y=e^x$ | $y=\ln x$： $y'=\frac1x$、 $y''=-\frac{1}{x^2}<0$ |
 
 - **Convex set 的另一個定義**（11:00–11:16）：集合中任取兩點，連線上的每一點都還在集合裡。
 - $f''\ge0$ 表示斜率一路增加，所以曲線向上彎（11:48–12:01）。
@@ -100,7 +100,7 @@ $$f\left(\sum_{i=1}^n\lambda_ix_i\right)\ge\sum_{i=1}^n\lambda_if(x_i),\qquad \s
 
 **老師的幾何證明**（17:20–21:54，不用歸納法）：
 
-1. 曲線上的 $n$ 個點 $(x_i,f(x_i))$ 圍成一個 convex hull（$n=3$ 時是三角形）。
+1. 曲線上的 $n$ 個點 $(x_i,f(x_i))$ 圍成一個 convex hull（ $n=3$ 時是三角形）。
 2. 因為 $f$ 是凹函數，這個 convex hull **整個在曲線下方**。
 3. 點 $\left(\sum\lambda_ix_i,\ \sum\lambda_if(x_i)\right)$ 是這 $n$ 點的 convex combination，所以落在 convex hull 裡面。
 4. 同一個 $x$ 座標 $\sum\lambda_ix_i$ 上，曲線的高度 $f(\sum\lambda_ix_i)$ 一定 ≥ 這個點的高度 $\sum\lambda_if(x_i)$。
@@ -119,13 +119,13 @@ $$\frac{1}{n}\sum_{i=1}^nx_i\ \ge\ \left(\prod_{i=1}^nx_i\right)^{1/n},\qquad x_
 
 **等號成立：** 只有在 $x_1=x_2=\cdots=x_n$ 時。
 
-**用 Jensen 不等式證明**（23:02–23:40）：取 $f(x)=\ln x$（凹函數）、$\lambda_i=\frac1n$。
+**用 Jensen 不等式證明**（23:02–23:40）：取 $f(x)=\ln x$（凹函數）、 $\lambda_i=\frac1n$。
 
 1. 套 Jensen 不等式：
 
 $$\ln\left(\frac{\sum_{i=1}^nx_i}{n}\right)\ge\frac1n\sum_{i=1}^n\ln x_i$$
 
-2. 右邊用對數性質，把加法變乘法、$\frac1n$ 移進去當次方：
+2. 右邊用對數性質，把加法變乘法、 $\frac1n$ 移進去當次方：
 
 $$\frac1n\sum_{i=1}^n\ln x_i=\frac1n\ln\left(\prod_{i=1}^nx_i\right)=\ln\left(\left(\prod_{i=1}^nx_i\right)^{1/n}\right)$$
 
@@ -141,7 +141,7 @@ $$\frac1n\sum_{i=1}^n\ln x_i=\frac1n\ln\left(\prod_{i=1}^nx_i\right)=\ln\left(\l
 
 **p.9 歸納法證明**（23:54–24:10）：老師說「看起來就是比較笨一點，你看不到它的直覺」。
 
-- $n=2$：$\ln\frac{x_1+x_2}{2}\ge\frac{\ln x_1+\ln x_2}{2}$，也可以從 $(\sqrt{x_1}-\sqrt{x_2})^2\ge0$ 開始證。
+- $n=2$： $\ln\frac{x_1+x_2}{2}\ge\frac{\ln x_1+\ln x_2}{2}$，也可以從 $(\sqrt{x_1}-\sqrt{x_2})^2\ge0$ 開始證。
 - 由 $n=k$ 推 $n=k+1$：把前 $k$ 個數的平均看成一個數，以權重 $\frac{k}{k+1}$ 和 $\frac{1}{k+1}$ 和 $x_{k+1}$ 做兩點的 Jensen 不等式，再套用 $n=k$ 的假設。
 
 ## 6. 總結：看到直覺最重要（p.10）｜影片 31:20–33:52
@@ -171,23 +171,23 @@ $$\frac1n\sum_{i=1}^n\ln x_i=\frac1n\ln\left(\prod_{i=1}^nx_i\right)=\ln\left(\l
 
 📝 **解：**
 
-1. 表面積：$xy+2xh+2yh=12$；體積：$V=xyh$。
-2. 三項的乘積：$xy\cdot2xh\cdot2yh=4x^2y^2h^2=4V^2$。
+1. 表面積： $xy+2xh+2yh=12$；體積： $V=xyh$。
+2. 三項的乘積： $xy\cdot2xh\cdot2yh=4x^2y^2h^2=4V^2$。
 3. 算幾不等式：
 
 $$\frac{xy+2xh+2yh}{3}\ge\sqrt[3]{4V^2}\ \Rightarrow\ 4\ge\sqrt[3]{4V^2}\ \Rightarrow\ V\le4$$
 
-4. 等號條件：$xy=2xh=2yh=4$。由 $2xh=2yh$ 得 $x=y$；由 $xy=2xh$ 得 $y=2h$。所以 $x=y=2$、$h=1$。
+4. 等號條件： $xy=2xh=2yh=4$。由 $2xh=2yh$ 得 $x=y$；由 $xy=2xh$ 得 $y=2h$。所以 $x=y=2$、 $h=1$。
 
-**答案：$x+y+h=5$**（最大體積 4）。
+**答案： $x+y+h=5$**（最大體積 4）。
 
 ### 7.2 無蓋正方形底盒子（p.13）
 
 **題目：** 底是邊長 $x$ 的正方形、高 $h$，紙板 12 平方英尺。體積最大時 $x/h=$？
 
-📝 **解：** 表面積 $x^2+4xh=12$，拆成 $x^2+2xh+2xh$，乘積 $4x^4h^2=4V^2$，和上一題相同，得 $V\le4$。等號條件 $x^2=2xh$，所以 $x=2h$，即 $x=2$、$h=1$。
+📝 **解：** 表面積 $x^2+4xh=12$，拆成 $x^2+2xh+2xh$，乘積 $4x^4h^2=4V^2$，和上一題相同，得 $V\le4$。等號條件 $x^2=2xh$，所以 $x=2h$，即 $x=2$、 $h=1$。
 
-**答案：$x/h=2$**
+**答案： $x/h=2$**
 
 ### 7.3 無蓋圓柱（p.14）
 
@@ -195,12 +195,12 @@ $$\frac{xy+2xh+2yh}{3}\ge\sqrt[3]{4V^2}\ \Rightarrow\ 4\ge\sqrt[3]{4V^2}\ \Right
 
 📝 **解：**
 
-1. 表面積：$\pi r^2+2\pi rh=12$，拆成 $\pi r^2+\pi rh+\pi rh$。
-2. 乘積：$\pi^3r^4h^2=\pi(\pi r^2h)^2=\pi V^2$。
-3. 算幾不等式：$4\ge\sqrt[3]{\pi V^2}$，所以 $V\le\dfrac{8}{\sqrt\pi}\approx4.51$。
-4. 等號條件：$\pi r^2=\pi rh$，所以 $r=h=\dfrac{2}{\sqrt\pi}\approx1.128$。
+1. 表面積： $\pi r^2+2\pi rh=12$，拆成 $\pi r^2+\pi rh+\pi rh$。
+2. 乘積： $\pi^3r^4h^2=\pi(\pi r^2h)^2=\pi V^2$。
+3. 算幾不等式： $4\ge\sqrt[3]{\pi V^2}$，所以 $V\le\dfrac{8}{\sqrt\pi}\approx4.51$。
+4. 等號條件： $\pi r^2=\pi rh$，所以 $r=h=\dfrac{2}{\sqrt\pi}\approx1.128$。
 
-**答案：$r/h=1$**
+**答案： $r/h=1$**
 
 ### 7.4 無蓋圓錐（p.15）
 
@@ -208,10 +208,10 @@ $$\frac{xy+2xh+2yh}{3}\ge\sqrt[3]{4V^2}\ \Rightarrow\ 4\ge\sqrt[3]{4V^2}\ \Right
 
 📝 **解：**
 
-1. 側面積：$\pi r\sqrt{r^2+h^2}=12$，兩邊平方得 $r^4+r^2h^2=c$，其中 $c=(12/\pi)^2$ 是常數。
+1. 側面積： $\pi r\sqrt{r^2+h^2}=12$，兩邊平方得 $r^4+r^2h^2=c$，其中 $c=(12/\pi)^2$ 是常數。
 2. 體積 $V=\frac13\pi r^2h$，所以要最大化 $r^4h^2$。
-3. 把 $r^2h^2$ 拆成兩半：$r^4+\frac{r^2h^2}{2}+\frac{r^2h^2}{2}=c$，三項乘積 $=\frac{r^8h^4}{4}=\frac{(r^4h^2)^2}{4}$。
+3. 把 $r^2h^2$ 拆成兩半： $r^4+\frac{r^2h^2}{2}+\frac{r^2h^2}{2}=c$，三項乘積 $=\frac{r^8h^4}{4}=\frac{(r^4h^2)^2}{4}$。
 4. 算幾不等式：左邊平均是 $c/3$，固定；所以乘積最大、也就是 $r^4h^2$ 最大時，三項相等。
-5. 等號條件：$r^4=\frac{r^2h^2}{2}$，所以 $h^2=2r^2$。
+5. 等號條件： $r^4=\frac{r^2h^2}{2}$，所以 $h^2=2r^2$。
 
-**答案：$h^2/r^2=2$**（此時 $r\approx1.485$、$h\approx2.100$、$V\approx4.85$）。
+**答案： $h^2/r^2=2$**（此時 $r\approx1.485$、 $h\approx2.100$、 $V\approx4.85$）。
