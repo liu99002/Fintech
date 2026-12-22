@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>數學基礎與機器學習題庫：題目與詳解</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}};</script>
+<script src="assets/mathjax.js"></script>
+<style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  
+    body { font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    .topic { font-size: 1.25rem; color: var(--primary); margin: 2.25rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary); scroll-margin-top: 1rem; }
+    .topic small { color: var(--muted); font-weight: 400; font-size: 0.95rem; }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+    .toc a { font-size: 0.86rem; color: var(--primary-light); background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.75rem; text-decoration: none; }
+    .toc a:hover { border-color: var(--primary); }
+    .toc a.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .question-card { scroll-margin-top: 1rem; }
+    .q-text > * + *, .explanation > * + * { margin-top: 0.45rem; }
+    .q-text ol, .q-text ul, .explanation ul { padding-left: 1.8rem; }
+    .q-text img, .explanation img { max-width: 100%; height: auto; }
+    .q-text img { border: 1px solid var(--border); }
+    .explanation img { display: block; margin: 0.75rem auto; border-radius: 6px; }
+    .explanation img.w { max-width: min(100%, 620px); }
+    .explanation li { margin: 0.3rem 0; }
+    .explanation mjx-container:not([display]) > svg { margin-top: 6px; }
+    .zh { display: block; color: #64748b; font-size: 0.93rem; line-height: 1.65; margin: 0.1rem 0 0.35rem; }
+    .zh.in { display: inline; margin: 0 0 0 0.45rem; }
+    .q-title + .zh { font-weight: 600; margin-top: 0; }
+    .g { color: #64748b; font-size: 0.92em; font-weight: 400; }
+    .q-title { font-weight: 700; }
+    .q-id { font-size: 0.75rem; color: var(--muted); }
+    .q-tag.warn { background: #fef3c7; color: #92400e; }
+    .caution { background: #fffbeb; border-left: 3px solid #f59e0b; padding: 0.45rem 0.8rem; border-radius: 4px; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; background: #fff; font-size: 0.92rem; }
+    td, th { border: 1px solid var(--border); padding: 0.3rem 0.6rem; }
+    th { background: #f1f5f9; text-align: left; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+    @media print { .toc, .toc-card { display: none; } table, img { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header><h1>數學基礎與機器學習題庫：題目與詳解</h1><p>89 題完整詳解 &bull; 含重點公式、逐步計算、常見陷阱</p></header>
+<section class="formula-card toc-card"><h2>使用說明</h2>
+<p class="formula-notes">題目是老師的原文，灰色字是中文譯文，<strong>譯文、答案和詳解都是 Claude 做的，不是老師的標準答案</strong>。計算題都用 Python 驗算過。</p>
+<h2 style='margin-top:1rem'>主題</h2><div class='toc'><a href="#t1">算幾不等式（5）</a><a href="#t2">分群（1）</a><a href="#t3">動態規劃（1）</a><a href="#t4">資料集（6）</a><a href="#t5">文件分類與斷詞（6）</a><a href="#t6">特徵選取（5）</a><a href="#t7">梯度下降（13）</a><a href="#t8">最大概似估計（11）</a><a href="#t9">多層感知器（3）</a><a href="#t10">數學基礎（6）</a><a href="#t11">最佳化（6）</a><a href="#t12">效能評估（交叉驗證）（5）</a><a href="#t13">效能指標（15）</a><a href="#t14">隨機變數（6）</a></div>
+<h2 style="margin-top:1rem">答案需留意的題目</h2><p class="formula-notes">題目有歧義、可能有不同答案，或答案會隨時間改變。</p><div class="toc"><a class="warn" href="#q9">第 9 題</a><a class="warn" href="#q18">第 18 題</a><a class="warn" href="#q19">第 19 題</a><a class="warn" href="#q50">第 50 題</a><a class="warn" href="#q59">第 59 題</a><a class="warn" href="#q63">第 63 題</a></div>
+</section>
+<div class="controls"><button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">隱藏全部答案（自我測驗模式）</button><button class="btn" onclick="window.print()">列印／存成 PDF</button></div>
+<main id="quizContainer">
+<h2 class="topic" id="t1">AM-GM inequality <small>算幾不等式</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\dfrac{a_1+\cdots+a_n}{n}\ \ge\ \sqrt[n]{a_1\cdots a_n}$，等號在 $a_1=\cdots=a_n$ 時成立</div><p class="formula-notes">技巧：把固定的量（表面積）拆成幾項，讓各項的<strong>乘積</strong>剛好是體積的次方。</p></section>
+<article class="question-card" id="q1">
+<div class="q-header"><span class="q-number">Question 1（第 1 題）</span><span> <span class="q-tag">無蓋長方體</span></span></div>
+<div class="q-text"><p class="q-title">Max volume of an open box</p><p class="zh">無蓋盒子的最大體積</p>What is the maximum volume for a rectangular box (no top) made from 12 square meters of cardboard?<span class="zh">用 12 平方公尺的紙板做一個長方體盒子（沒有上蓋），最大體積是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：4 立方公尺</div>
+<div class="explanation"><p><strong>步驟 1 — 列式：</strong> 底是 $x\times y$、高 $z$，沒有蓋子：$xy+2xz+2yz=12$，要最大化 $V=xyz$。</p>
+<p><strong>步驟 2 — 算幾不等式：</strong></p>
+<p>$$\frac{xy+2xz+2yz}{3}\ge\sqrt[3]{(xy)(2xz)(2yz)}=\sqrt[3]{4V^2}$$</p>
+<p><strong>步驟 3：</strong> $4\ge\sqrt[3]{4V^2}\ \Rightarrow\ 64\ge4V^2\ \Rightarrow\ V\le\mathbf{4}$</p>
+<p><strong>等號成立：</strong> $xy=2xz=2yz=4$，得 $x=y=2,\ z=1$，體積 $2\times2\times1=4$ ✓</p></div></div>
+<p class="q-id">AM-GM inequality#boxVolumeMax.inc</p>
+</article>
+<article class="question-card" id="q2">
+<div class="q-header"><span class="q-number">Question 2（第 2 題）</span><span> <span class="q-tag">正方形底</span></span></div>
+<div class="q-text"><p class="q-title">Max volume of an open box</p><p class="zh">無蓋盒子的最大體積</p>What is the maximum volume for a rectangular box (square base, no top) made from 12 square meters of cardboard?<span class="zh">用 12 平方公尺的紙板做一個長方體盒子（底面是正方形、沒有上蓋），最大體積是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：4 立方公尺</div>
+<div class="explanation"><p>底是 $x\times x$、高 $h$：$x^2+4xh=12$，$V=x^2h$。把 $4xh$ 拆成兩個 $2xh$：</p>
+<p>$$\frac{x^2+2xh+2xh}{3}\ge\sqrt[3]{4x^4h^2}=\sqrt[3]{4V^2}\ \Rightarrow\ 4\ge\sqrt[3]{4V^2}\ \Rightarrow\ V\le\mathbf{4}$$</p>
+<p>等號成立時 $x^2=2xh=4$，$x=2,\ h=1$。上一題的最佳解剛好也是正方形底，所以答案相同。</p></div></div>
+<p class="q-id">AM-GM inequality#boxVolumeMax02.inc</p>
+</article>
+<article class="question-card" id="q3">
+<div class="q-header"><span class="q-number">Question 3（第 3 題）</span><span> <span class="q-tag">無蓋圓柱</span></span></div>
+<div class="q-text"><p class="q-title">Max volume of an open cylinder</p><p class="zh">無蓋圓柱的最大體積</p>What is the maximum volume for a cylinder (no top) made from 12 square meters of cardboard?<span class="zh">用 12 平方公尺的紙板做一個圓柱（沒有上蓋），最大體積是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\dfrac{8}{\sqrt\pi}\approx4.51$ 立方公尺</div>
+<div class="explanation"><p>底面積加側面積：$\pi r^2+2\pi rh=12$，$V=\pi r^2h$。把 $2\pi rh$ 拆成兩個 $\pi rh$：</p>
+<p>$$\frac{\pi r^2+\pi rh+\pi rh}{3}\ge\sqrt[3]{\pi^3r^4h^2}=\sqrt[3]{\pi V^2}$$</p>
+<p>$$4\ge\sqrt[3]{\pi V^2}\ \Rightarrow\ V\le\sqrt{\frac{64}{\pi}}=\frac{8}{\sqrt\pi}\approx\mathbf{4.51}$$</p>
+<p>等號成立時 $\pi r^2=\pi rh=4$，所以 $r=h=\dfrac{2}{\sqrt\pi}\approx1.13$。</p></div></div>
+<p class="q-id">AM-GM inequality#boxVolumeMax03.inc</p>
+</article>
+<article class="question-card" id="q4">
+<div class="q-header"><span class="q-number">Question 4（第 4 題）</span><span> <span class="q-tag">求最佳邊長</span></span></div>
+<div class="q-text"><p class="q-title">An open box with max volume</p><p class="zh">體積最大的無蓋盒子</p>A rectangular box without a top (a topless box) is to be made from 12 square foot of cardboard. Let x, y, and z be the length (in foot) of each side of the box.  What is $x+y+z$ when the volume of the box is maximized?<span class="zh">用 12 平方英尺的紙板做一個沒有上蓋的長方體盒子。令 x、y、z 是盒子各邊的長度（單位：英尺）。盒子體積最大時，$x+y+z$ 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：5（呎）</div>
+<div class="explanation"><p>和第 1 題同一個最佳解。等號成立時 $xy=2xz=2yz=\dfrac{12}{3}=4$：</p>
+<ul><li>$2xz=2yz\Rightarrow x=y$；$xy=4\Rightarrow x=y=2$；$2xz=4\Rightarrow z=1$</li></ul>
+<p>$$x+y+z=2+2+1=\mathbf{5}$$</p></div></div>
+<p class="q-id">AM-GM inequality#boxVolumeMax04.inc</p>
+</article>
+<article class="question-card" id="q5">
+<div class="q-header"><span class="q-number">Question 5（第 5 題）</span><span> <span class="q-tag">剪四個角</span></span></div>
+<div class="q-text"><p class="q-title">How to create an open box with max volume</p><p class="zh">如何做出體積最大的無蓋盒子</p>Given a square cardboard, we want to cut a square of each of the four corners such that the remaining cardboard can be folded into a topless box with a square base. What is the ratio of its base side to its height when the volume is maximized?<span class="zh">有一張正方形紙板，要在四個角各剪掉一個正方形，讓剩下的紙板可以摺成一個底面是正方形的無蓋盒子。體積最大時，底邊長和高的比值是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：4（底邊 : 高 = 4 : 1）</div>
+<div class="explanation"><p><strong>步驟 1 — 列式：</strong> 紙板邊長 $a$，四個角各剪掉邊長 $h$ 的正方形，底邊是 $a-2h$，$V=(a-2h)^2h$。</p>
+<p><strong>步驟 2 — 湊出固定的和：</strong> 把 $V$ 寫成 $\frac14(a-2h)(a-2h)(4h)$，三項的和是 $2a$，固定不變。</p>
+<p>$$\frac{(a-2h)+(a-2h)+4h}{3}\ge\sqrt[3]{(a-2h)^2(4h)}$$</p>
+<p><strong>步驟 3 — 等號成立：</strong> $a-2h=4h$，所以底邊 ÷ 高 $=\dfrac{a-2h}{h}=\mathbf{4}$（此時 $h=a/6$）。</p></div></div>
+<p class="q-id">AM-GM inequality#boxVolumeMax05.inc</p>
+</article>
+<h2 class="topic" id="t2">Clustering <small>分群</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$J(X;C,A)=\displaystyle\sum_{j=1}^{m}\sum_{i=1}^{n}a_{ji}\lVert x_i-c_j\rVert^2$</div><p class="formula-notes">固定 $C$ 求 $A$（每點歸到最近的中心），再固定 $A$ 求 $C$（中心 = 群內平均），輪流進行。</p></section>
+<article class="question-card" id="q6">
+<div class="q-header"><span class="q-number">Question 6（第 6 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About K-means Clustering</p><p class="zh">關於 K-means 分群</p>Which of the following statements about k-means clustering are correct?
+
+	<span class="zh">下列關於 k-means 分群的敘述，哪些是正確的？</span><ol type="a">
+<li> To initiate k-means clustering, you need either an initial set of cluster centers or an initial partitioning of the dataset.
+
+	<span class="zh">要開始 k-means 分群，需要一組初始的群中心，或是資料集的初始分群結果。</span></li><li> The iterative procedure in k-means clustering is guaranteed to convergence.
+
+	<span class="zh">k-means 分群的迭代過程保證會收斂。</span></li><li> K-means clustering is based on the concept of coordinate optimization.
+
+	<span class="zh">k-means 分群是以座標最佳化（coordinate optimization）的概念為基礎。</span></li><li> K-means clustering can reduce the dimensionality of a dataset.
+
+	<span class="zh">k-means 分群可以降低資料集的維度。</span></li><li> K-means clustering is an example of unsupervised learning.
+
+	<span class="zh">k-means 分群是非監督式學習的一個例子。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)(c)(e)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 兩種起始方式都可以：先給群中心，或先給分群結果。</li><li><strong>(b) 對：</strong> 每一步 $J$ 都不會變大，而且有下界 0，所以一定收斂（但不保證是全域最小）。</li><li><strong>(c) 對：</strong> 固定一組變數、最佳化另一組，輪流進行，就是 coordinate optimization<span class="g">（座標最佳化）</span>。</li><li><strong>(d) 錯：</strong> K-means<span class="g">（K 平均分群）</span>減少的是<strong>資料筆數</strong>（用 $m$ 個中心代表 $n$ 個點），每個中心的維度還是 $d$，沒有降維。</li><li><strong>(e) 對：</strong> 不需要類別標籤，是非監督式學習。</li></ul></div></div>
+<p class="q-id">Clustering#kMeansProperty.inc</p>
+</article>
+<h2 class="topic" id="t3">DP <small>動態規劃</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">三步驟：定義最佳值函數 → 寫出遞迴式與初始條件 → 用最佳值函數表示答案</div></section>
+<article class="question-card" id="q7">
+<div class="q-header"><span class="q-number">Question 7（第 7 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About DP</p><p class="zh">關於動態規劃（DP）</p>Which of the following statements about DP (dynamic programming) is/are correct?
+
+	<span class="zh">下列關於 DP（dynamic programming，動態規劃）的敘述，哪些是正確的？</span><ol type="a">
+<li>Every DP problem can be visualized as a path-finding problem.
+
+	<span class="zh">每一個 DP 問題都可以看成是找路徑的問題。</span></li><li>If DP solves a problem, all the subproblems involved in solving the original proglem are also solved.
+
+	<span class="zh">如果用 DP 解出一個問題，那麼解原問題時牽涉到的所有子問題也都解出來了。</span></li><li>Once the best path is obtained by DP, we can easily derive the second best, the third best, etc., based on the known best path.
+
+	<span class="zh">用 DP 得到最佳路徑後，就可以根據這條已知的最佳路徑，輕鬆推導出第二佳、第三佳等等的路徑。</span></li><li>If you want to obtain the optimal path derived by DP, you can store the back-tracking information along DP iteration to save computation.
+
+	<span class="zh">如果想得到 DP 推導出的最佳路徑，可以在 DP 迭代時儲存回溯（back-tracking）資訊，以節省計算。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)(d)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 老師說，DP<span class="g">（動態規劃）</span>的問題全部都可以換成找路徑（path finding）的問題。</li><li><strong>(b) 對：</strong> 解出原問題時，所有相關的子問題也同時解出來了。</li><li><strong>(c) 錯：</strong> DP 每一點只留最佳值，次佳的路徑可能中途就被丟掉，要用更複雜的 <strong>n-best<span class="g">（前 n 佳路徑）</span></strong> 方法。</li><li><strong>(d) 對：</strong> 一邊遞迴一邊記下每個 $\max$/$\min$ 選了誰，最後直接往回追，不必重算。</li></ul></div></div>
+<p class="q-id">DP#property.inc</p>
+</article>
+<h2 class="topic" id="t4">Dataset <small>資料集</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\hat x_i=\dfrac{x_i-\mu}{\sigma},\quad \sigma^2=\dfrac1n\displaystyle\sum(x_i-\mu)^2$；線性內插 $\hat y=y_1+\dfrac{x-x_1}{x_2-x_1}(y_2-y_1)$</div><p class="formula-notes">課堂上 Z normalization<span class="g">（Z 正規化）</span>的 $\sigma^2$ 分母用 $n$。</p></section>
+<article class="question-card" id="q8">
+<div class="q-header"><span class="q-number">Question 8（第 8 題）</span><span> <span class="q-tag">觀念單選</span></span></div>
+<div class="q-text"><p class="q-title">Definition of imbalanced dataset</p><p class="zh">不平衡資料集的定義</p>What is the definition of an imbalanced dataset?
+
+	<span class="zh">不平衡資料集的定義是什麼？</span><ol type="a">
+<li>A small-size dataset.
+
+	<span class="zh in">資料量小的資料集。</span></li><li>A small-dimensional dataset.
+
+	<span class="zh in">維度低的資料集。</span></li><li>A dataset with highly non-uniform class distribution.
+
+	<span class="zh">類別分布非常不平均的資料集。</span></li><li>A dataset with features of very different dynamic ranges.
+
+	<span class="zh">各特徵的數值範圍差異很大的資料集。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(c)</div>
+<div class="explanation"><p>資料不平衡是指<strong>各類別的筆數差很多</strong>，例如地震預測、罕見疾病篩檢。(a) 是資料量小，(b) 是維度低，(d) 是特徵的數值範圍差很多（要用 normalization<span class="g">（正規化）</span>處理），都和類別分布無關。</p></div></div>
+<p class="q-id">Dataset#iImbalanced.inc</p>
+</article>
+<article class="question-card" id="q9">
+<div class="q-header"><span class="q-number">Question 9（第 9 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">Z 正規化</span></span></div>
+<div class="q-text"><p class="q-title">Z normalization</p><p class="zh">Z 正規化</p>Given a vector z = [1 3 5], what is its value after z-normalization?<span class="zh">已知向量 z = [1 3 5]，經過 z 正規化（z-normalization）後的值是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：$[-1.2247\ \ 0\ \ 1.2247]$</div>
+<div class="explanation"><p><strong>步驟 1：</strong> $\mu=\dfrac{1+3+5}{3}=3$</p>
+<p><strong>步驟 2（課堂公式，分母 $n$）：</strong> $\sigma^2=\dfrac{4+0+4}{3}=\dfrac83$，$\sigma=1.633$</p>
+<p><strong>步驟 3：</strong> $\left[\dfrac{-2}{1.633},\ 0,\ \dfrac{2}{1.633}\right]=\left[-\sqrt{1.5},\ 0,\ \sqrt{1.5}\right]=\mathbf{[-1.2247\ \ 0\ \ 1.2247]}$</p>
+<p class="caution">⚠ 若分母用 $n-1$，$\sigma=\sqrt{8/2}=2$，答案是漂亮的 $[-1\ \ 0\ \ 1]$，出題者可能是用這個版本。題目沒寫明時，請把用的公式一起寫出來；若題目有附 Hint<span class="g">（提示）</span>就照 Hint。</p></div></div>
+<p class="q-id">Dataset#minMaxNormalization.inc</p>
+</article>
+<article class="question-card" id="q10">
+<div class="q-header"><span class="q-number">Question 10（第 10 題）</span><span> <span class="q-tag">六種補值</span></span></div>
+<div class="q-text"><p class="q-title">Missing value imputation</p><p class="zh">缺漏值補值</p>Given the following dataset with missing values denoted by $X_i, i=1, 2$:
+
+	<span class="zh">已知下列資料集，其中的缺漏值用 $X_i, i=1, 2$ 表示：</span><div class="tbl"><table>
+<tbody><tr><td>Feature name\Data index<span class="g"> 特徵名稱＼資料編號</span></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9
+
+	</td></tr><tr><td>Gender<span class="g"> 性別</span></td><td>♂</td><td>♀</td><td>♂</td><td>♂</td><td>♀</td><td>♀</td><td>♀</td><td>♂</td><td>♂
+
+	</td></tr><tr><td>Age<span class="g"> 年齡</span></td><td>15</td><td>10</td><td>25</td><td>65</td><td>45</td><td>11</td><td>55</td><td>20</td><td>50
+
+	</td></tr><tr><td>Height (cm)<span class="g"> 身高（公分）</span></td><td>160</td><td>130</td><td>158</td><td>179</td><td>164</td><td>148</td><td>168</td><td>154</td><td>132
+
+	</td></tr><tr><td>Weight (kg)<span class="g"> 體重（公斤）</span></td><td>55</td><td>30</td><td>55</td><td>65</td><td>$X_1$</td><td>35</td><td>55</td><td>85</td><td>95
+
+	</td></tr><tr><td>Monthly income (k)<span class="g"> 月收入（千元）</span></td><td>2</td><td>1</td><td>30</td><td>120</td><td>80</td><td>2</td><td>100</td><td>30</td><td>$X_2$
+
+	</td></tr><tr><td>BloodType<span class="g"> 血型</span></td><td>A</td><td>B</td><td>O</td><td>AB</td><td>A</td><td>B</td><td>O</td><td>AB</td><td>B
+
+	</td></tr><tr><td>Class<span class="g"> 類別</span></td><td>1</td><td>3</td><td>2</td><td>2</td><td>3</td><td>1</td><td>3</td><td>2</td><td>2
+
+	</td></tr></tbody></table></div>
+
+	Find those missing values based on the following guidelines:
+
+	<span class="zh">請依照下列方法找出這些缺漏值：</span><ol type="a">
+<li>Find $X_1$ based on same-gender average
+
+	<span class="zh in">用同性別的平均值求 $X_1$</span></li><li>Find $X_1$ based on same-gender/class average
+
+	<span class="zh in">用同性別且同類別的平均值求 $X_1$</span></li><li>Find $X_1$ based on same-gender height-dependent linear interpolation
+
+	<span class="zh">用同性別的資料，依身高做線性內插求 $X_1$</span></li><li>Find $X_2$ based on age-dependent linear interpolation
+
+	<span class="zh">依年齡做線性內插求 $X_2$</span></li><li>Find $X_2$ based on same-gender age-dependent 2-nearest-neighbor average
+
+	<span class="zh">用同性別、年齡最接近的 2 筆資料的平均值求 $X_2$</span></li><li>Find $X_2$ based on same-gender age-dependent linear interpolation
+
+	<span class="zh">用同性別的資料，依年齡做線性內插求 $X_2$</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 40；(b) 42.5；(c) 51；(d) 90；(e) 75；(f) 86.25</div>
+<div class="explanation"><p>$X_1$ 是第 5 筆（♀、45 歲、164 公分、類別 3）的體重；$X_2$ 是第 9 筆（♂、50 歲、類別 2）的月收入。</p>
+<p><strong>(a) 同性別平均：</strong> 女性第 2、6、7 筆：$\dfrac{30+35+55}{3}=\mathbf{40}$</p>
+<p><strong>(b) 同性別且同類別平均：</strong> 女性、類別 3 是第 2、7 筆：$\dfrac{30+55}{2}=\mathbf{42.5}$</p>
+<p><strong>(c) 同性別、依身高線性內插：</strong> 164 落在女性的 $(148,35)$ 和 $(168,55)$ 之間：</p>
+<p>$$X_1=35+\frac{164-148}{168-148}(55-35)=35+16=\mathbf{51}$$</p>
+<p><strong>(d) 依年齡線性內插（不分性別）：</strong> 50 落在 $(45,80)$ 和 $(55,100)$ 之間：</p>
+<p>$$X_2=80+\frac{50-45}{55-45}(100-80)=\mathbf{90}$$</p>
+<p><strong>(e) 同性別、年齡最近的 2 筆平均：</strong> 男性年齡和 50 的距離：65 歲差 15、25 歲差 25、20 歲差 30、15 歲差 35。取前兩名：$\dfrac{120+30}{2}=\mathbf{75}$</p>
+<p><strong>(f) 同性別、依年齡線性內插：</strong> 50 落在男性的 $(25,30)$ 和 $(65,120)$ 之間：</p>
+<p>$$X_2=30+\frac{50-25}{65-25}(120-30)=30+56.25=\mathbf{86.25}$$</p></div></div>
+<p class="q-id">Dataset#missingValueImputeTable01.inc</p>
+</article>
+<article class="question-card" id="q11">
+<div class="q-header"><span class="q-number">Question 11（第 11 題）</span><span> <span class="q-tag">六種補值</span></span></div>
+<div class="q-text"><p class="q-title">Missing value imputation</p><p class="zh">缺漏值補值</p>Given the following dataset with missing values denoted by $X_i, i=1, 2$:
+
+	<span class="zh">已知下列資料集，其中的缺漏值用 $X_i, i=1, 2$ 表示：</span><div class="tbl"><table>
+<tbody><tr><td>Feature name\Data index<span class="g"> 特徵名稱＼資料編號</span></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9
+
+	</td></tr><tr><td>Gender<span class="g"> 性別</span></td><td>♂</td><td>♀</td><td>♂</td><td>♂</td><td>♀</td><td>♀</td><td>♀</td><td>♂</td><td>♂
+
+	</td></tr><tr><td>Age<span class="g"> 年齡</span></td><td>15</td><td>30</td><td>40</td><td>65</td><td>45</td><td>11</td><td>55</td><td>20</td><td>50
+
+	</td></tr><tr><td>Height (cm)<span class="g"> 身高（公分）</span></td><td>165</td><td>130</td><td>158</td><td>175</td><td>164</td><td>148</td><td>168</td><td>185</td><td>172
+
+	</td></tr><tr><td>Weight (kg)<span class="g"> 體重（公斤）</span></td><td>50</td><td>50</td><td>60</td><td>65</td><td>50</td><td>35</td><td>55</td><td>85</td><td>$X_1$
+
+	</td></tr><tr><td>Monthly income (k)<span class="g"> 月收入（千元）</span></td><td>2</td><td>80</td><td>60</td><td>120</td><td>$X_2$</td><td>2</td><td>100</td><td>30</td><td>90
+
+	</td></tr><tr><td>BloodType<span class="g"> 血型</span></td><td>A</td><td>B</td><td>O</td><td>AB</td><td>A</td><td>B</td><td>O</td><td>AB</td><td>B
+
+	</td></tr><tr><td>Class<span class="g"> 類別</span></td><td>1</td><td>3</td><td>1</td><td>2</td><td>3</td><td>1</td><td>3</td><td>2</td><td>1
+
+	</td></tr></tbody></table></div>
+
+	Find those missing values based on the following guidelines:
+
+	<span class="zh">請依照下列方法找出這些缺漏值：</span><ol type="a">
+<li>Find $X_1$ based on same-gender average
+
+	<span class="zh in">用同性別的平均值求 $X_1$</span></li><li>Find $X_1$ based on same-gender/class average
+
+	<span class="zh in">用同性別且同類別的平均值求 $X_1$</span></li><li>Find $X_1$ based on same-gender height-dependent linear interpolation
+
+	<span class="zh">用同性別的資料，依身高做線性內插求 $X_1$</span></li><li>Find $X_2$ based on age-dependent linear interpolation
+
+	<span class="zh">依年齡做線性內插求 $X_2$</span></li><li>Find $X_2$ based on same-gender age-dependent 2-nearest-neighbor average
+
+	<span class="zh">用同性別、年齡最接近的 2 筆資料的平均值求 $X_2$</span></li><li>Find $X_2$ based on same-gender age-dependent linear interpolation
+
+	<span class="zh">用同性別的資料，依年齡做線性內插求 $X_2$</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 65；(b) 55；(c) 60.5；(d) 75；(e) 90；(f) 92</div>
+<div class="explanation"><p>$X_1$ 是第 9 筆（♂、50 歲、172 公分、類別 1）的體重；$X_2$ 是第 5 筆（♀、45 歲、類別 3）的月收入。</p>
+<p><strong>(a) 同性別平均：</strong> 男性第 1、3、4、8 筆：$\dfrac{50+60+65+85}{4}=\mathbf{65}$</p>
+<p><strong>(b) 同性別且同類別平均：</strong> 男性、類別 1 是第 1、3 筆：$\dfrac{50+60}{2}=\mathbf{55}$</p>
+<p><strong>(c) 同性別、依身高線性內插：</strong> 172 落在 $(165,50)$ 和 $(175,65)$ 之間：</p>
+<p>$$X_1=50+\frac{172-165}{175-165}(65-50)=\mathbf{60.5}$$</p>
+<p><strong>(d) 依年齡線性內插（不分性別）：</strong> 45 落在 $(40,60)$ 和 $(50,90)$ 之間：</p>
+<p>$$X_2=60+\frac{45-40}{50-40}(90-60)=\mathbf{75}$$</p>
+<p><strong>(e) 同性別、年齡最近的 2 筆平均：</strong> 女性 55 歲（差 10）和 30 歲（差 15）：$\dfrac{100+80}{2}=\mathbf{90}$</p>
+<p><strong>(f) 同性別、依年齡線性內插：</strong> 45 落在 $(30,80)$ 和 $(55,100)$ 之間：</p>
+<p>$$X_2=80+\frac{45-30}{55-30}(100-80)=\mathbf{92}$$</p>
+<p>這一題就是老師投影片「Missing value imputation: Example<span class="g">（缺漏值補值：範例）</span>」那頁的考題。</p></div></div>
+<p class="q-id">Dataset#missingValueImputeTable02.inc</p>
+</article>
+<article class="question-card" id="q12">
+<div class="q-header"><span class="q-number">Question 12（第 12 題）</span><span> <span class="q-tag">看圖數格子</span></span></div>
+<div class="q-text"><p class="q-title">Missing value ratio</p><p class="zh">缺漏值比例</p>Given the following dataset table with missing values:
+
+	<span class="zh">已知下列含有缺漏值的資料表：</span><p align="center"><a href="assets/missingValueRatio.png" target="_blank"><img alt="題目附圖" src="assets/missingValueRatio.png"/></a></p>
+<ol type="a">
+<li>What is the missing value ratio (in the input part)?
+
+	<span class="zh">缺漏值的比例是多少（只算輸入的部分）？</span></li><li>What is the minimum missing value ratio after deleting one row and one column from the table?
+
+	<span class="zh">從表格中刪掉一列和一行之後，缺漏值比例的最小值是多少？</span></li></ol>
+
+	(Please put your answers into the simplest fractions.)<span class="zh">（答案請寫成最簡分數。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\dfrac{7}{20}$；(b) $\dfrac29$</div>
+<div class="explanation"><p>空心方格是缺漏值，最下面的 3 3 2 1… 是類別標籤，不算在輸入裡。輸入共 $6\times10=60$ 格。</p>
+<p><strong>(a)</strong> 各列的缺漏數由上到下是 $8,8,1,2,1,1$，共 21 格：$\dfrac{21}{60}=\mathbf{\dfrac{7}{20}}$</p>
+<p><strong>(b)</strong> 刪掉一列一行後剩 $5\times9=45$ 格。先刪列再看哪一行最多：</p>
+<ul><li>刪<strong>第 1 列</strong>（少 8 格）：剩 13 格缺漏。第 6 行有 3 格（第 2、3、5 列），再刪掉它，剩 $13-3=10$ 格。</li><li>刪第 2 列（少 8 格）：剩 13 格，但每一行最多只有 2 格，剩 11 格。</li><li>刪其他列最多少 2 格，一定更差。</li></ul>
+<p>所以最小是 $\dfrac{10}{45}=\mathbf{\dfrac29}$。陷阱在於第 1、2 列缺的一樣多，但要搭配行一起看。</p></div></div>
+<p class="q-id">Dataset#missingValueRatio01.inc</p>
+</article>
+<article class="question-card" id="q13">
+<div class="q-header"><span class="q-number">Question 13（第 13 題）</span><span> <span class="q-tag">Z 正規化</span></span></div>
+<div class="q-text"><p class="q-title">Z normalization</p><p class="zh">Z 正規化</p>Given a vector $\mathbf{x}$ = [2 3 4 5 6 7 8], what is its value after z-normalization? (Hint: $\sigma^2=\frac{\sum_{i=1}^n(x_i-\hat{\mu})^2}{n}$)<span class="zh">已知向量 $\mathbf{x}$ = [2 3 4 5 6 7 8]，經過 z 正規化（z-normalization）後的值是多少？（提示：$\sigma^2=\frac{\sum_{i=1}^n(x_i-\hat{\mu})^2}{n}$）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$[-1.5\ \ -1\ \ -0.5\ \ 0\ \ 0.5\ \ 1\ \ 1.5]$</div>
+<div class="explanation"><p><strong>步驟 1：</strong> $\mu=\dfrac{2+3+4+5+6+7+8}{7}=5$</p>
+<p><strong>步驟 2：</strong> $\sigma^2=\dfrac{9+4+1+0+1+4+9}{7}=\dfrac{28}{7}=4$，$\sigma=2$</p>
+<p><strong>步驟 3：</strong> 每個數減 5 再除以 2，得 $[-1.5\ \ -1\ \ -0.5\ \ 0\ \ 0.5\ \ 1\ \ 1.5]$。</p></div></div>
+<p class="q-id">Dataset#zNormalization.inc</p>
+</article>
+<h2 class="topic" id="t5">Document classification <small>文件分類與斷詞</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\text{TF}(t,d)=\dfrac{t\text{ 在文件 }d\text{ 出現的次數}}{d\text{ 的總詞數}},\qquad \text{IDF}(t)=\log\dfrac{\text{文件總數}}{\text{含有 }t\text{ 的文件數}}$</div><p class="formula-notes">TF<span class="g">（詞頻）</span>和 IDF<span class="g">（逆向文件頻率）</span>相乘就是 TF-IDF<span class="g">（詞頻－逆向文件頻率）</span>。這個主題今年的影片沒有講，公式採用最常見的定義。</p></section>
+<article class="question-card" id="q14">
+<div class="q-header"><span class="q-number">Question 14（第 14 題）</span><span> <span class="q-tag">完整表格</span></span></div>
+<div class="q-text"><p class="q-title">TF-IDF</p><p class="zh">TF-IDF（詞頻－逆向文件頻率）</p>Given a collection of 5 documents with 4 tokens (or words), as shown next:
+
+	<span class="zh">已知有 5 份文件，共用到 4 種詞元（token，也就是詞），如下所示：</span><ul>
+<li>Doc 1: CDBDA
+
+	<span class="zh in">文件 1</span></li><li>Doc 2: CA
+
+	<span class="zh in">文件 2</span></li><li>Doc 3: ACADA
+
+	<span class="zh in">文件 3</span></li><li>Doc 4: CDB
+
+	<span class="zh in">文件 4</span></li><li>Doc 5: ACCA
+
+	<span class="zh in">文件 5</span></li></ul>
+
+	Answer the following questions.
+
+	<span class="zh">請回答下列問題。</span><ol type="a">
+<li> What is their TF-IDF?
+
+	<span class="zh in">它們的 TF-IDF 是多少？</span></li><li> Which token(s) is/are useless for classification? Why?
+
+	<span class="zh">哪些詞元對分類沒有用？為什麼？</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：見下表；沒有用的是 <strong>C</strong></div>
+<div class="explanation"><p><strong>步驟 1 — IDF<span class="g">（逆向文件頻率）</span>（log<span class="g">（對數）</span>以 10 為底，$N=5$）：</strong></p>
+<div class="tbl"><table><tr><th>詞</th><th>出現在幾份文件</th><th>IDF</th></tr><tr><td>A</td><td>4（Doc<span class="g">（文件）</span> 1、2、3、5）</td><td>$\log\frac54=0.0969$</td></tr><tr><td>B</td><td>2（Doc 1、4）</td><td>$\log\frac52=0.3979$</td></tr><tr><td>C</td><td>5（全部）</td><td>$\log\frac55=0$</td></tr><tr><td>D</td><td>3（Doc 1、3、4）</td><td>$\log\frac53=0.2218$</td></tr></table></div>
+<p><strong>步驟 2 — TF-IDF<span class="g">（詞頻－逆向文件頻率）</span> = TF<span class="g">（詞頻）</span> × IDF：</strong></p>
+<div class="tbl"><table><tr><th>詞</th><th>Doc 1</th><th>Doc 2</th><th>Doc 3</th><th>Doc 4</th><th>Doc 5</th></tr><tr><td>A</td><td>$\frac15$ → 0.0194</td><td>$\frac12$ → 0.0485</td><td>$\frac35$ → 0.0581</td><td>0</td><td>$\frac24$ → 0.0485</td></tr><tr><td>B</td><td>$\frac15$ → 0.0796</td><td>0</td><td>0</td><td>$\frac13$ → 0.1326</td><td>0</td></tr><tr><td>C</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>D</td><td>$\frac25$ → 0.0887</td><td>0</td><td>$\frac15$ → 0.0444</td><td>$\frac13$ → 0.0739</td><td>0</td></tr></table></div>
+<p><strong>(b)</strong> <strong>C</strong> 沒有用：每份文件都有 C，IDF = 0，TF-IDF 全部是 0，無法區分文件。</p>
+<p class="caution">⚠ 題目沒有指定 log 的底，這裡用 10。換成其他的底，所有數字只會同乘一個常數。</p></div></div>
+<p class="q-id">Document classification#TFIDF.inc</p>
+</article>
+<article class="question-card" id="q15">
+<div class="q-header"><span class="q-number">Question 15（第 15 題）</span><span> <span class="q-tag">指定格式</span></span></div>
+<div class="q-text"><p class="q-title">TF-IDF</p><p class="zh">TF-IDF（詞頻－逆向文件頻率）</p>Given a collection of 5 documents with 4 tokens (or words), as shown next:
+
+	<span class="zh">已知有 5 份文件，共用到 4 種詞元（token，也就是詞），如下所示：</span><ul>
+<li>Doc 1: CDBDA
+
+	<span class="zh in">文件 1</span></li><li>Doc 2: CA
+
+	<span class="zh in">文件 2</span></li><li>Doc 3: ACADA
+
+	<span class="zh in">文件 3</span></li><li>Doc 4: CDB
+
+	<span class="zh in">文件 4</span></li><li>Doc 5: ACCA
+
+	<span class="zh in">文件 5</span></li></ul>
+
+	Answer the following questions (assuming the "log" in the formula of TF-IDF is based on 10).
+
+	<span class="zh">請回答下列問題（假設 TF-IDF 公式中的「log」以 10 為底）。</span><ol type="a">
+<li> What is the TF-IDF vector of token B?
+
+	<span class="zh in">詞元 B 的 TF-IDF 向量是多少？</span></li><li> What is the TF-IDF vector of token C?
+
+	<span class="zh in">詞元 C 的 TF-IDF 向量是多少？</span></li></ol>
+
+	Format of your answers:
+
+	<span class="zh">答案的格式：</span><ul>
+<li> Round each element of your answer to four decimal places, unless the element is 0.
+
+	<span class="zh">答案的每個元素四捨五入至小數點後四位，元素是 0 的除外。</span></li><li> Please add square brackets before and after your answer, and separate each number with a half-space, such as "[0 0.3821 0 0 0.2187]".
+
+	<span class="zh">請在答案前後加上中括弧，每個數字用半形空白分開，例如「[0 0.3821 0 0 0.2187]」。</span></li></ul></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) [0.0796 0 0 0.1326 0]；(b) [0 0 0 0 0]</div>
+<div class="explanation"><p><strong>(a) 詞 B：</strong> 出現在 Doc<span class="g">（文件）</span> 1、4，$\text{IDF}=\log_{10}\frac52=0.39794$</p>
+<ul><li>Doc 1（CDBDA，5 個詞有 1 個 B）：$\frac15\times0.39794=0.0796$</li><li>Doc 4（CDB，3 個詞有 1 個 B）：$\frac13\times0.39794=0.1326$</li></ul>
+<p><strong>(b) 詞 C：</strong> 5 份文件都有，$\text{IDF}=\log_{10}1=0$，所以全部是 0。</p></div></div>
+<p class="q-id">Document classification#TFIDF02.inc</p>
+</article>
+<article class="question-card" id="q16">
+<div class="q-header"><span class="q-number">Question 16（第 16 題）</span><span> <span class="q-tag">造句題（斷詞歧義）</span></span></div>
+<div class="q-text"><p class="q-title">白癡造句法</p>請用下列詞來進行白癡造句。
+
+	<ol type="a">
+<li>台大
+
+	</li><li>文筆
+
+	</li><li>表現
+
+	</li><li>天花
+
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：沒有標準答案，讓這兩個字剛好跨在兩個詞的中間</div>
+<div class="explanation"><p>這題的趣味在於：字連在一起，但斷詞後<strong>不是</strong>原本那個詞，正好說明中文斷詞的困難。例如：</p>
+<ul><li><strong>台大：</strong> 這個舞<strong>台 大</strong>得嚇人。（舞台／大得）</li><li><strong>文筆：</strong> 他寫的作<strong>文 筆</strong>誤很多。（作文／筆誤）</li><li><strong>表現：</strong> 你的手<strong>表 現</strong>在幾點？（手表／現在）</li><li><strong>天花：</strong> 我今<strong>天 花</strong>了很多錢。（今天／花了）</li></ul></div></div>
+<p class="q-id">Document classification#idiotSentence.inc</p>
+</article>
+<article class="question-card" id="q17">
+<div class="q-header"><span class="q-number">Question 17（第 17 題）</span><span> <span class="q-tag">簡答</span></span></div>
+<div class="q-text"><p class="q-title">使用詞庫進行斷詞的優點和缺點</p>我們可以利用詞庫來進行斷詞，請舉出此方法的一個優點和一個缺點。</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：優點：簡單快速；缺點：處理不了詞庫沒有的新詞</div>
+<div class="explanation"><p><strong>優點（擇一）：</strong></p>
+<ul><li>做法簡單、速度快，不需要標註好的訓練資料。</li><li>要加入專有名詞時，直接加進詞庫就好。</li></ul>
+<p><strong>缺點（擇一）：</strong></p>
+<ul><li>詞庫沒有的詞（新詞、人名、地名、網路用語）切不出來，也就是 OOV（out-of-vocabulary，詞庫外的詞）問題。</li><li>沒有考慮上下文，遇到歧義容易切錯，例如「不可以營利為目的」。</li></ul></div></div>
+<p class="q-id">Document classification#wordSegmentByDicAdvantage.inc</p>
+</article>
+<article class="question-card" id="q18">
+<div class="q-header"><span class="q-number">Question 18（第 18 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">簡答</span></span></div>
+<div class="q-text"><p class="q-title">Chinese word segmentation by dictionary</p><p class="zh">用詞庫做中文斷詞</p>利用詞庫來進行斷詞，最常用到的兩種方法是？</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：正向最大比對法、反向最大比對法</div>
+<div class="explanation"><ul><li><strong>正向最大比對（forward maximum matching）：</strong> 從句首開始，每次取詞庫中能比對到的<strong>最長</strong>詞。</li><li><strong>反向最大比對（backward maximum matching）：</strong> 從句尾開始，往前取最長的詞。</li></ul>
+<p class="caution">⚠ 沒有官方答案。這裡依下一題「以正向及反向的最大比對法來斷詞」判斷。另一種可能的分法是「最大比對法（長詞優先）」和「機率最大法（用詞頻加上 DP<span class="g">（動態規劃）</span>找機率最大的切法）」，建議兩種都記。</p></div></div>
+<p class="q-id">Document classification#wordSegmentByDicMethod.inc</p>
+</article>
+<article class="question-card" id="q19">
+<div class="q-header"><span class="q-number">Question 19（第 19 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">手動斷詞</span></span></div>
+<div class="q-text"><p class="q-title">Chinese word segmentation</p><p class="zh">中文斷詞</p>請以正向及反向的「最大比對法」來進行下列文句的斷詞。（假設詞庫的最長詞為四個字。）
+
+	<ol type="a">
+<li>話不投機會很無聊
+
+	</li><li>不可以營利為目的
+
+
+</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：見下表（結果和詞庫內容有關）</div>
+<div class="explanation"><p><strong>做法：</strong> 每次先看 4 個字，不在詞庫就縮成 3 個、2 個，最後 1 個字。</p>
+<div class="tbl"><table><tr><th>句子</th><th>正向</th><th>反向</th></tr><tr><td>(a)</td><td>話不投機｜會｜很｜無聊</td><td>話｜不｜投｜機會｜很｜無聊</td></tr><tr><td>(b)</td><td>不可以｜營利｜為｜目的</td><td>不可以｜營利｜為｜目的</td></tr></table></div>
+<p><strong>(a)</strong> 正向先抓到四字詞「話不投機」，結果正確。反向從句尾來，「機會」先被抓走，前面就散掉了，結果<strong>錯誤</strong>。</p>
+<p><strong>(b)</strong> 正確的意思是「不可｜以｜營利｜為｜目的」。但「不可以」是常見的詞，長詞優先，兩個方向都會切成「不可以」，結果<strong>都錯</strong>。</p>
+<p class="caution">⚠ 題目沒有給詞庫，這裡假設「話不投機、機會、無聊、不可以、營利、目的」都在詞庫裡。若詞庫只有「不可」和「可以」、沒有「不可以」，(b) 的正向會是「不可｜以｜營利｜為｜目的」（正確），反向會是「不｜可以｜營利｜為｜目的」（錯誤）。作答時把假設寫出來。</p></div></div>
+<p class="q-id">Document classification#wordSegmentCompute.inc</p>
+</article>
+<h2 class="topic" id="t6">Feature selection <small>特徵選取</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\text{One-pass}=2d-1,\qquad \text{SFS}=\dfrac{d(d+1)}{2},\qquad \text{ES}=2^d-1$</div><p class="formula-notes">$d$ 個特徵時要做的 CV<span class="g">（交叉驗證）</span>次數。One-pass（單次排序法）、SFS（循序向前選取法）、ES（exhaustive search，窮舉搜尋法）。</p></section>
+<article class="question-card" id="q20">
+<div class="q-header"><span class="q-number">Question 20（第 20 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">Benefit of feature selection</p><p class="zh">特徵選取的好處</p>What are the benefits of feature selection for classification?
+
+	<span class="zh">特徵選取對分類有哪些好處？</span><ol type="a">
+<li>Reduce computation load
+
+	<span class="zh in">減少計算量</span></li><li>Increase accuracy
+
+	<span class="zh in">提高準確率</span></li><li>Explore correlation among features
+
+	<span class="zh in">探索特徵之間的相關性</span></li><li>Explain relationships between features and outputs
+
+	<span class="zh">解釋特徵和輸出之間的關係</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)(d)</div>
+<div class="explanation"><p>投影片列的三個好處：</p>
+<ul><li><strong>(a) 對：</strong> Less computation<span class="g">（計算量較少）</span>，特徵少，計算就快。</li><li><strong>(b) 對：</strong> Better accuracy<span class="g">（準確率較高）</span>，去掉沒用或有雜訊的特徵。</li><li><strong>(d) 對：</strong> Explainability<span class="g">（可解釋性）</span>，知道哪些特徵影響輸出。</li><li><strong>(c) 錯：</strong> 特徵選取看的是特徵對<strong>輸出</strong>的幫助，不是用來研究特徵<strong>彼此之間</strong>的相關性。</li></ul></div></div>
+<p class="q-id">Feature selection#benefit.inc</p>
+</article>
+<article class="question-card" id="q21">
+<div class="q-header"><span class="q-number">Question 21（第 21 題）</span><span> <span class="q-tag">代公式</span></span></div>
+<div class="q-text"><p class="q-title">CV counts for feature selection methods</p><p class="zh">各種特徵選取方法的交叉驗證（CV）次數</p>Given a dataset for classification with $12$ features, how many times do we need to perform CV (cross-validation) for the following methods of feature selection?
+
+	(For a given subset of features, you need to perform one CV in order to obtain the corresponding performance index.)
+
+	<span class="zh">已知一個有 $12$ 個特徵的分類資料集，用下列特徵選取方法時，各需要做幾次 CV（交叉驗證）？（對每一個特徵子集合，都要做一次 CV 才能得到對應的效能指標。）</span><ol type="a">
+<li>One-pass ranking
+
+	<span class="zh in">單次排序法</span></li><li>Sequential forward selection
+
+	<span class="zh in">循序向前選取法</span></li><li>Exhaustive search 
+
+	<span class="zh in">窮舉搜尋法</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 23；(b) 78；(c) 4095</div>
+<div class="explanation"><ul><li><strong>(a) One-pass ranking<span class="g">（單次排序法）</span>：</strong> $2(12)-1=\mathbf{23}$</li><li><strong>(b) SFS<span class="g">（循序向前選取法）</span>：</strong> $\dfrac{12\times13}{2}=\mathbf{78}$</li><li><strong>(c) Exhaustive search<span class="g">（窮舉搜尋法）</span>：</strong> $2^{12}-1=\mathbf{4095}$</li></ul></div></div>
+<p class="q-id">Feature selection#cvCount01.inc</p>
+</article>
+<article class="question-card" id="q22">
+<div class="q-header"><span class="q-number">Question 22（第 22 題）</span><span> <span class="q-tag">推導公式</span></span></div>
+<div class="q-text"><p class="q-title">CV counts for feature selection methods</p><p class="zh">各種特徵選取方法的交叉驗證（CV）次數</p>Given a dataset for classification with $d$ features, how many times do we need to perform CV (cross-validation) for the following methods of feature selection?
+
+	(For a given subset of features, you need to perform one CV in order to obtain the corresponding performance index.)
+
+	<span class="zh">已知一個有 $d$ 個特徵的分類資料集，用下列特徵選取方法時，各需要做幾次 CV（交叉驗證）？（對每一個特徵子集合，都要做一次 CV 才能得到對應的效能指標。）</span><ol type="a">
+<li>One-pass ranking
+
+	<span class="zh in">單次排序法</span></li><li>Sequential forward selection
+
+	<span class="zh in">循序向前選取法</span></li><li>Exhaustive search 
+
+	<span class="zh in">窮舉搜尋法</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $2d-1$；(b) $\dfrac{d(d+1)}{2}$；(c) $2^d-1$</div>
+<div class="explanation"><ul><li><strong>(a) One-pass ranking<span class="g">（單次排序法）</span>：</strong> 先各測一次單一特徵（$d$ 次）並排序，再測前 2 名、前 3 名……前 $d$ 名（$d-1$ 次）。前 1 名已經測過，不用重算，共 $d+(d-1)=2d-1$。</li><li><strong>(b) SFS<span class="g">（循序向前選取法）</span>：</strong> 第 1 輪測 $d$ 個、第 2 輪 $d-1$ 個……第 $d$ 輪 1 個，共 $\dfrac{d(d+1)}{2}$。</li><li><strong>(c) Exhaustive search<span class="g">（窮舉搜尋法）</span>：</strong> 每個特徵選或不選有 $2^d$ 種，扣掉「全部不選」，共 $2^d-1$。</li></ul></div></div>
+<p class="q-id">Feature selection#cvCount02.inc</p>
+</article>
+<article class="question-card" id="q23">
+<div class="q-header"><span class="q-number">Question 23（第 23 題）</span><span> <span class="q-tag">時間 = 特徵數</span></span></div>
+<div class="q-text"><p class="q-title">Time for feature selection methods</p><p class="zh">各種特徵選取方法所需的時間</p>Given a dataset for classification with $6$ features, how many seconds do we need to perform CV (cross-validation) for the following methods of feature selection?
+
+	(Here we assume that for each CV, the computing time is equal to the number of features involved. For instance, the time for CV on a 3-feature subset will take 3 seconds.)
+
+	
+<span class="zh">已知一個有 $6$ 個特徵的分類資料集，用下列特徵選取方法時，做 CV（交叉驗證）各需要多少秒？（假設每次 CV 的計算時間等於用到的特徵數。例如對 3 個特徵的子集合做 CV 需要 3 秒。）</span><ol type="a">
+<li>One-pass ranking
+
+	<span class="zh in">單次排序法</span></li><li>Sequential forward selection
+
+	<span class="zh in">循序向前選取法</span></li><li>Exhaustive search 
+
+	<span class="zh in">窮舉搜尋法</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 26 秒；(b) 56 秒；(c) 192 秒</div>
+<div class="explanation"><p><strong>(a) One-pass ranking<span class="g">（單次排序法）</span>：</strong> 單一特徵 $6\times1=6$ 秒；前 2 名到前 6 名 $2+3+4+5+6=20$ 秒，共 $\mathbf{26}$ 秒。</p>
+<p><strong>(b) SFS<span class="g">（循序向前選取法）</span>：</strong> 第 $k$ 輪測 $7-k$ 個組合，每個要 $k$ 秒：</p>
+<p>$$6\cdot1+5\cdot2+4\cdot3+3\cdot4+2\cdot5+1\cdot6=6+10+12+12+10+6=\mathbf{56}$$</p>
+<p><strong>(c) Exhaustive search<span class="g">（窮舉搜尋法）</span>：</strong> 選 $k$ 個的組合有 $C^6_k$ 種，每個要 $k$ 秒：</p>
+<p>$$1(6)+2(15)+3(20)+4(15)+5(6)+6(1)=\mathbf{192}$$</p>
+<p>也可以用公式 $d\,2^{d-1}=6\times32=192$。</p></div></div>
+<p class="q-id">Feature selection#cvTime01.inc</p>
+</article>
+<article class="question-card" id="q24">
+<div class="q-header"><span class="q-number">Question 24（第 24 題）</span><span> <span class="q-tag">推導公式</span></span></div>
+<div class="q-text"><p class="q-title">Time for feature selection methods</p><p class="zh">各種特徵選取方法所需的時間</p>Given a dataset for classification with $d$ features, how many seconds do we need to perform CV (cross-validation) for the following methods of feature selection?
+
+	(Here we assume that for each CV, the computing time is equal to the number of features involved. For instance, the time for CV on a 3-feature subset will take 3 seconds.)
+
+	
+<span class="zh">已知一個有 $d$ 個特徵的分類資料集，用下列特徵選取方法時，做 CV（交叉驗證）各需要多少秒？（假設每次 CV 的計算時間等於用到的特徵數。例如對 3 個特徵的子集合做 CV 需要 3 秒。）</span><ol type="a">
+<li>One-pass ranking
+
+	<span class="zh in">單次排序法</span></li><li>Sequential forward selection
+
+	<span class="zh in">循序向前選取法</span></li><li>Exhaustive search 
+
+	<span class="zh in">窮舉搜尋法</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\dfrac{d^2+3d-2}{2}$；(b) $\dfrac{d(d+1)(d+2)}{6}$；(c) $d\,2^{d-1}$</div>
+<div class="explanation"><p><strong>(a) One-pass ranking<span class="g">（單次排序法）</span>：</strong> $d$ 個單一特徵共 $d$ 秒，加上前 2 名到前 $d$ 名：</p>
+<p>$$d+(2+3+\cdots+d)=d+\frac{d(d+1)}{2}-1=\frac{d^2+3d-2}{2}$$</p>
+<p><strong>(b) SFS<span class="g">（循序向前選取法）</span>：</strong> 第 $k$ 輪有 $d-k+1$ 個組合，各 $k$ 秒：</p>
+<p>$$\sum_{k=1}^{d}k(d-k+1)=(d+1)\frac{d(d+1)}{2}-\frac{d(d+1)(2d+1)}{6}=\frac{d(d+1)(d+2)}{6}$$</p>
+<p><strong>(c) Exhaustive search<span class="g">（窮舉搜尋法）</span>：</strong> 每個特徵會出現在 $2^{d-1}$ 個子集合裡，每次貢獻 1 秒：</p>
+<p>$$\sum_{k=1}^{d}k\,C^d_k=d\,2^{d-1}$$</p>
+<p><strong>驗算：</strong> $d=6$ 時是 26、56、192，和上一題一致 ✓</p></div></div>
+<p class="q-id">Feature selection#cvTime02.inc</p>
+</article>
+<h2 class="topic" id="t7">Gradient descent <small>梯度下降</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\mathbf x_{\text{next}}=\mathbf x-\eta\nabla f(\mathbf x),\qquad \nabla_{\vec u}f=\nabla f\cdot\dfrac{\vec u}{\lVert\vec u\rVert}$</div><p class="formula-notes">方向導數一定要先把方向向量<strong>正規化</strong>成長度 1。</p></section>
+<article class="question-card" id="q25">
+<div class="q-header"><span class="q-number">Question 25（第 25 題）</span><span> <span class="q-tag">梯度與更新</span></span></div>
+<div class="q-text"><p class="q-title">GD vector</p><p class="zh">梯度下降（GD）的向量</p>Given a $3$-input function $f(x_1, x_2, x_3)=x_1^2+(x_1-x_2)^2+x_2x_3$, answer the following questions:
+
+	<span class="zh">已知有 $3$ 個輸入的函數 $f(x_1, x_2, x_3)=x_1^2+(x_1-x_2)^2+x_2x_3$，請回答下列問題：</span><ol type="a">
+<li>What is the gradient of $f(x_1, x_2, x_3)$ at [1 2 1]?
+
+	<span class="zh">$f(x_1, x_2, x_3)$ 在 [1 2 1] 的梯度是多少？</span></li><li>If the step size is 1, what is the next point to explore in vanilla gradient descent?
+
+	<span class="zh">如果步長是 1，用最基本的（vanilla）梯度下降，下一個要探索的點是哪裡？</span></li></ol>
+
+	(If you answer is [a b c], please enter your answer with the brackets.)<span class="zh">（如果答案是 [a b c]，輸入時請包含中括弧。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) [0 3 2]；(b) [1 −1 −1]</div>
+<div class="explanation"><p><strong>步驟 1 — 偏微分：</strong></p>
+<p>$$\nabla f=\begin{bmatrix}2x_1+2(x_1-x_2)\\ -2(x_1-x_2)+x_3\\ x_2\end{bmatrix}$$</p>
+<p><strong>步驟 2 — 代入 $[1\ 2\ 1]$：</strong> $[2-2,\ \ 2+1,\ \ 2]=\mathbf{[0\ \ 3\ \ 2]}$</p>
+<p><strong>步驟 3 — 走一步，$\eta=1$：</strong> $[1\ 2\ 1]-1\cdot[0\ 3\ 2]=\mathbf{[1\ \ -1\ \ -1]}$</p></div></div>
+<p class="q-id">Gradient descent#Compute.inc</p>
+</article>
+<article class="question-card" id="q26">
+<div class="q-header"><span class="q-number">Question 26（第 26 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About GD</p><p class="zh">關於梯度下降（GD）</p>Which of the following statements about gradient descent (GD) is/are correct?
+
+	<span class="zh">下列關於梯度下降（GD）的敘述，哪些是正確的？</span><ol type="a">
+<li>GD's performance is heavily dependent on the starting point and the step size. 
+
+	<span class="zh">GD 的表現和起始點、步長有很大的關係。</span></li><li>GD is not likely to be trapped in local optimum.
+
+	<span class="zh in">GD 不太可能陷入局部最佳解。</span></li><li>GD can be used for differentiable objective functions, with some finite number of non-differentiable points.
+
+	<span class="zh">GD 可以用在可微分的目標函數，允許有有限個不可微分的點。</span></li><li>GD can use the momentum term to reduce zig-zag paths.
+
+	<span class="zh">GD 可以用動量項（momentum term）減少之字形的路徑。</span></li><li>GD can be used to minimize $y(x)=|x|$.
+
+	<span class="zh in">GD 可以用來最小化 $y(x)=|x|$。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(c)(d)(e)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 起始點決定掉進哪個山谷；步長太大會發散，太小會太慢。</li><li><strong>(b) 錯：</strong> GD<span class="g">（梯度下降）</span>只看局部的梯度，很容易卡在 local optimum<span class="g">（局部最佳解）</span>。</li><li><strong>(c) 對：</strong> 可以有有限個不可微分的點。</li><li><strong>(d) 對：</strong> momentum<span class="g">（動量項）</span>會加上前一步的方向，減少之字形路徑。</li><li><strong>(e) 對：</strong> $|x|$ 只有 $x=0$ 不可微分，左右兩邊都會往 0 走。實務上要搭配越來越小的步長，才不會在 0 附近震盪。</li></ul></div></div>
+<p class="q-id">Gradient descent#Property.inc</p>
+</article>
+<article class="question-card" id="q27">
+<div class="q-header"><span class="q-number">Question 27（第 27 題）</span><span> <span class="q-tag">用 y 表示 y′</span></span></div>
+<div class="q-text"><p class="q-title">About derivatives</p><p class="zh">關於導數</p>Express $y'$ in terms of $y$ for the following functions:
+
+	<span class="zh">請把下列函數的 $y'$ 用 $y$ 表示：</span><ol type="a">
+<li>$y=\frac{1}{1+e^{-x}}$
+
+	</li><li>$y=\frac{1-e^{-x}}{1+e^{-x}}$
+
+	</li><li>$y=\ln(1+e^x)$
+
+	</li><li>$y=\frac{x}{1+|x|}$
+
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $y(1-y)$；(b) $\frac12(1-y^2)$；(c) $1-e^{-y}$；(d) $(1-|y|)^2$</div>
+<div class="explanation"><p><strong>(a)</strong> $y'=\dfrac{e^{-x}}{(1+e^{-x})^2}$。由 $1+e^{-x}=\dfrac1y$ 得 $e^{-x}=\dfrac{1-y}{y}$，代入得 $y'=\mathbf{y(1-y)}$</p>
+<p><strong>(b)</strong> $y'=\dfrac{2e^{-x}}{(1+e^{-x})^2}$。由 $e^{-x}=\dfrac{1-y}{1+y}$、$1+e^{-x}=\dfrac{2}{1+y}$，得 $y'=\dfrac{2(1-y)(1+y)}{4}=\mathbf{\dfrac12(1-y^2)}$</p>
+<p><strong>(c)</strong> $y'=\dfrac{e^x}{1+e^x}=1-\dfrac{1}{1+e^x}$。因為 $e^y=1+e^x$，所以 $y'=\mathbf{1-e^{-y}}$</p>
+<p><strong>(d)</strong> $x\ge0$ 時 $y=\dfrac{x}{1+x}$，$y'=\dfrac{1}{(1+x)^2}=(1-y)^2$；$x\lt0$ 時同理得 $(1+y)^2$。合併成 $y'=\mathbf{(1-|y|)^2}$</p>
+<p><strong>陷阱：</strong> (b) 是 $\tanh(x/2)$，前面有 $\frac12$；$\tanh(x)$ 才是 $1-y^2$。</p></div></div>
+<p class="q-id">Gradient descent#derivativeInY.inc</p>
+</article>
+<article class="question-card" id="q28">
+<div class="q-header"><span class="q-number">Question 28（第 28 題）</span><span> <span class="q-tag">承上題 (c)</span></span></div>
+<div class="q-text"><p class="q-title">About derivatives (1/2)</p><p class="zh">關於導數（1/2）</p>Given $y=\ln(1+e^x)$, we can express $y'$ in terms of $y$, that is, $y'=1+g(y)$. Then what is g(0)?<span class="zh">已知 $y=\ln(1+e^x)$，可以把 $y'$ 用 $y$ 表示，也就是 $y'=1+g(y)$。那麼 g(0) 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：−1</div>
+<div class="explanation"><p>$y=\ln(1+e^x)\Rightarrow e^y=1+e^x$，所以</p>
+<p>$$y'=\frac{e^x}{1+e^x}=1-\frac{1}{1+e^x}=1-e^{-y}$$</p>
+<p>對照 $y'=1+g(y)$，得 $g(y)=-e^{-y}$，$g(0)=-e^0=\mathbf{-1}$</p></div></div>
+<p class="q-id">Gradient descent#derivativeInY01.inc</p>
+</article>
+<article class="question-card" id="q29">
+<div class="q-header"><span class="q-number">Question 29（第 29 題）</span><span> <span class="q-tag">承上題 (d)</span></span></div>
+<div class="q-text"><p class="q-title">About derivatives (2/2)</p><p class="zh">關於導數（2/2）</p>Given $y=\frac{x}{1+|x|}$, we can express $y'$ in terms of $y$, that is, $y'=(1-h(y))^2$. Then what is h(-2)?<span class="zh">已知 $y=\frac{x}{1+|x|}$，可以把 $y'$ 用 $y$ 表示，也就是 $y'=(1-h(y))^2$。那麼 h(-2) 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：2</div>
+<div class="explanation"><p>$y'=\dfrac{1}{(1+|x|)^2}$，而 $|y|=\dfrac{|x|}{1+|x|}=1-\dfrac{1}{1+|x|}$，所以 $\dfrac{1}{1+|x|}=1-|y|$。</p>
+<p>$$y'=(1-|y|)^2\ \Rightarrow\ h(y)=|y|,\qquad h(-2)=\mathbf{2}$$</p>
+<p>（實際上 $y$ 只會在 $-1$ 到 $1$ 之間，$h(-2)$ 是純粹代入函數。）</p></div></div>
+<p class="q-id">Gradient descent#derivativeInY02.inc</p>
+</article>
+<article class="question-card" id="q30">
+<div class="q-header"><span class="q-number">Question 30（第 30 題）</span><span> <span class="q-tag">方向導數</span></span></div>
+<div class="q-text"><p class="q-title">Directional derivatives</p><p class="zh">方向導數</p>Compute the directional derivative of $f(x, y)=x \sin(y)$ at the point $(1, \pi)$ in the direction of $(3, -4)$.<span class="zh">請計算 $f(x, y)=x \sin(y)$ 在點 $(1, \pi)$、沿著 $(3, -4)$ 方向的方向導數。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\dfrac45$</div>
+<div class="explanation"><p><strong>步驟 1 — 梯度：</strong> $\nabla f=[\sin y,\ x\cos y]$，在 $(1,\pi)$ 是 $[0,\,-1]$</p>
+<p><strong>步驟 2 — 方向正規化：</strong> $|(3,-4)|=5$，$\vec u=\left(\frac35,\,-\frac45\right)$</p>
+<p><strong>步驟 3 — 內積：</strong> $0\cdot\frac35+(-1)\left(-\frac45\right)=\mathbf{\frac45}$</p></div></div>
+<p class="q-id">Gradient descent#directionalDerivativeCompute02.inc</p>
+</article>
+<article class="question-card" id="q31">
+<div class="q-header"><span class="q-number">Question 31（第 31 題）</span><span> <span class="q-tag">三變數方向導數</span></span></div>
+<div class="q-text"><p class="q-title">Directional derivatives</p><p class="zh">方向導數</p>Compute the directional derivative of $f(x, y, z)=x \sin(y) e^z$ at the point $(1, \pi, 0)$ in the direction of $(3, -4, 12)$.
+
+	(Please put your answer into the simplest fraction.)<span class="zh">請計算 $f(x, y, z)=x \sin(y) e^z$ 在點 $(1, \pi, 0)$、沿著 $(3, -4, 12)$ 方向的方向導數。（答案請寫成最簡分數。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\dfrac{4}{13}$</div>
+<div class="explanation"><p><strong>步驟 1 — 梯度：</strong> $\nabla f=[\sin y\,e^z,\ x\cos y\,e^z,\ x\sin y\,e^z]$，在 $(1,\pi,0)$ 是 $[0,\,-1,\,0]$</p>
+<p><strong>步驟 2 — 方向正規化：</strong> $|(3,-4,12)|=\sqrt{9+16+144}=13$</p>
+<p><strong>步驟 3 — 內積：</strong> $\dfrac{(0)(3)+(-1)(-4)+(0)(12)}{13}=\mathbf{\dfrac{4}{13}}$</p></div></div>
+<p class="q-id">Gradient descent#directionalDerivativeCompute03.inc</p>
+</article>
+<article class="question-card" id="q32">
+<div class="q-header"><span class="q-number">Question 32（第 32 題）</span><span> <span class="q-tag">二變數梯度</span></span></div>
+<div class="q-text"><p class="q-title">Gradient of a two-input function</p><p class="zh">兩個輸入的函數的梯度</p>What is the gradient of $f(x,y)=sin(x)e^y$ at $(\pi, 0)$?<span class="zh">$f(x,y)=sin(x)e^y$ 在 $(\pi, 0)$ 的梯度是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$[-1,\ 0]^T$</div>
+<div class="explanation"><p>$$\nabla f=\begin{bmatrix}\cos(x)e^y\\ \sin(x)e^y\end{bmatrix},\qquad \text{在 }(\pi,0)：\begin{bmatrix}\cos\pi\cdot1\\ \sin\pi\cdot1\end{bmatrix}=\begin{bmatrix}-1\\ 0\end{bmatrix}$$</p></div></div>
+<p class="q-id">Gradient descent#gradientCompute02.inc</p>
+</article>
+<article class="question-card" id="q33">
+<div class="q-header"><span class="q-number">Question 33（第 33 題）</span><span> <span class="q-tag">承上題</span></span></div>
+<div class="q-text"><p class="q-title">Gradient of a two-input function</p><p class="zh">兩個輸入的函數的梯度</p>If the gradient of $f(x,y)=sin(x)e^y$ at $(\pi, 0)$ is $[a, b]^T$, what is $a+b$?<span class="zh">如果 $f(x,y)=sin(x)e^y$ 在 $(\pi, 0)$ 的梯度是 $[a, b]^T$，那麼 $a+b$ 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：−1</div>
+<div class="explanation"><p>上一題算出 $[a,b]^T=[-1,0]^T$，所以 $a+b=\mathbf{-1}$。</p></div></div>
+<p class="q-id">Gradient descent#gradientCompute021.inc</p>
+</article>
+<article class="question-card" id="q34">
+<div class="q-header"><span class="q-number">Question 34（第 34 題）</span><span> <span class="q-tag">三變數梯度</span></span></div>
+<div class="q-text"><p class="q-title">Gradient of a three-input function</p><p class="zh">三個輸入的函數的梯度</p>What is the gradient of $f(x, y, z) = \frac{x}{y} + y\ln(z)+ze^y$?<span class="zh">$f(x, y, z) = \frac{x}{y} + y\ln(z)+ze^y$ 的梯度是什麼？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\left[\dfrac1y,\ \ -\dfrac{x}{y^2}+\ln z+ze^y,\ \ \dfrac yz+e^y\right]^T$</div>
+<div class="explanation"><p>分別把其他變數當常數：</p>
+<ul><li>$\dfrac{\partial f}{\partial x}=\dfrac1y$</li><li>$\dfrac{\partial f}{\partial y}=-\dfrac{x}{y^2}+\ln z+ze^y$</li><li>$\dfrac{\partial f}{\partial z}=\dfrac yz+e^y$</li></ul></div></div>
+<p class="q-id">Gradient descent#gradientCompute03.inc</p>
+</article>
+<article class="question-card" id="q35">
+<div class="q-header"><span class="q-number">Question 35（第 35 題）</span><span> <span class="q-tag">承上題</span></span></div>
+<div class="q-text"><p class="q-title">Gradient of a three-input function</p><p class="zh">三個輸入的函數的梯度</p>If the gradient of $f(x, y, z) = \frac{x}{y} + y\ln(z)+ze^y$ at $(0, 1, 1)$ is $[a,b,c]^T$, then what is $a-b+c$?<span class="zh">如果 $f(x, y, z) = \frac{x}{y} + y\ln(z)+ze^y$ 在 $(0, 1, 1)$ 的梯度是 $[a,b,c]^T$，那麼 $a-b+c$ 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：2</div>
+<div class="explanation"><p>代入 $(0,1,1)$：</p>
+<ul><li>$a=\frac11=1$</li><li>$b=-0+\ln1+1\cdot e=e$</li><li>$c=\frac11+e=1+e$</li></ul>
+<p>$$a-b+c=1-e+1+e=\mathbf{2}$$</p></div></div>
+<p class="q-id">Gradient descent#gradientCompute031.inc</p>
+</article>
+<article class="question-card" id="q36">
+<div class="q-header"><span class="q-number">Question 36（第 36 題）</span><span> <span class="q-tag">矩陣微分公式</span></span></div>
+<div class="q-text"><p class="q-title">Gradient in matrix formulas</p><p class="zh">矩陣公式的梯度</p>Give the simplest matrix format of the following expressions
+
+	<span class="zh">請寫出下列式子最簡單的矩陣形式：</span><ol type="a">
+<li>$\nabla \mathbf{c}^T\mathbf{x}$
+
+	</li><li>$\nabla \mathbf{x}^T\mathbf{x}$
+
+	</li><li>$\nabla \mathbf{c}^TA\mathbf{x}$
+
+	</li><li>$\nabla \mathbf{x}^TA\mathbf{c}$
+
+	</li><li>$\nabla \mathbf{x}^TA\mathbf{x}$ (where $A$ is symmetric)
+
+	<span class="zh">其中 $A$ 是對稱矩陣</span></li><li>$\nabla \mathbf{x}^TA\mathbf{x}$ (where $A$ is asymmetric)
+
+	<span class="zh">其中 $A$ 不是對稱矩陣</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\mathbf c$；(b) $2\mathbf x$；(c) $A^T\mathbf c$；(d) $A\mathbf c$；(e) $2A\mathbf x$；(f) $(A+A^T)\mathbf x$</div>
+<div class="explanation"><ul><li><strong>(a)</strong> $\mathbf c^T\mathbf x=\sum c_ix_i$，對 $x_i$ 偏微分是 $c_i$，所以是 $\mathbf c$。</li><li><strong>(b)</strong> $\mathbf x^T\mathbf x=\sum x_i^2$，所以是 $2\mathbf x$。</li><li><strong>(c)</strong> $\mathbf c^TA\mathbf x=(A^T\mathbf c)^T\mathbf x$，套 (a) 得 $A^T\mathbf c$。</li><li><strong>(d)</strong> $\mathbf x^T(A\mathbf c)$，套 (a) 得 $A\mathbf c$。</li><li><strong>(f)</strong> $\mathbf x$ 出現兩次，前後各微分一次：$A\mathbf x+A^T\mathbf x=(A+A^T)\mathbf x$。</li><li><strong>(e)</strong> $A$ 對稱時 $A^T=A$，(f) 就變成 $2A\mathbf x$。</li></ul>
+<p><strong>檢查方法：</strong> 梯度一定是行向量，看維度就能發現少了轉置。</p></div></div>
+<p class="q-id">Gradient descent#gradientInMatrixFormula.inc</p>
+</article>
+<article class="question-card" id="q37">
+<div class="q-header"><span class="q-number">Question 37（第 37 題）</span><span> <span class="q-tag">A 對稱</span></span></div>
+<div class="q-text"><p class="q-title">Gradient in matrix formulas</p><p class="zh">矩陣公式的梯度</p>Assuming matrix A is symmetric, please give the simplest expressions to the following questions.
+
+	<span class="zh">假設矩陣 A 是對稱矩陣，請寫出下列各題最簡單的式子。</span><ol type="a">
+<li>$\nabla \mathbf{c}^T\mathbf{x}$
+
+	</li><li>$\nabla \mathbf{x}^T\mathbf{x}$
+
+	</li><li>$\nabla \mathbf{c}^TA\mathbf{x}$
+
+	</li><li>$\nabla \mathbf{x}^TA\mathbf{c}$
+
+	</li><li>$\nabla \mathbf{x}^TA\mathbf{x}$
+
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\mathbf c$；(b) $2\mathbf x$；(c) $A\mathbf c$；(d) $A\mathbf c$；(e) $2A\mathbf x$</div>
+<div class="explanation"><p>和上一題相同，但 $A^T=A$，要寫成<strong>最簡單</strong>的形式：</p>
+<ul><li><strong>(c)</strong> $A^T\mathbf c$ 化簡成 $A\mathbf c$，所以和 (d) 相同。</li><li><strong>(e)</strong> $(A+A^T)\mathbf x$ 化簡成 $2A\mathbf x$。</li></ul></div></div>
+<p class="q-id">Gradient descent#gradientInMatrixFormula02.inc</p>
+</article>
+<h2 class="topic" id="t8">MLE <small>最大概似估計</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">寫出概似函數 $L=\prod f(x_i;\theta)$ → 取 $\ln$ → 微分等於 0</div><p class="formula-notes">高斯分布的 MLE<span class="g">（最大概似估計）</span>：$\hat\mu=\frac1n\sum x_i$，$\hat\sigma^2=\frac1n\sum(x_i-\hat\mu)^2$，分母是 $n$ 不是 $n-1$。</p></section>
+<article class="question-card" id="q38">
+<div class="q-header"><span class="q-number">Question 38（第 38 題）</span><span> <span class="q-tag">三面骰子</span></span></div>
+<div class="q-text"><p class="q-title">MLE for tossing a die</p><p class="zh">擲骰子的最大概似估計（MLE）</p>Suppose you toss an imaginary 3-side die for many times and obtain $n_1$ of side 1, $n_2$ of side 2, and $n_3$ of side 3.
+
+	<span class="zh">假設你把一顆想像中的三面骰子擲很多次，第 1 面出現 $n_1$ 次，第 2 面出現 $n_2$ 次，第 3 面出現 $n_3$ 次。</span><ol type="a">
+<li> What is the most likely probabilities for sides 1, 2, and 3, respectively?
+
+	<span class="zh">第 1、2、3 面最可能的機率分別是多少？</span></li><li> If you view this problem from MLE, what is your objective function (with constraint(s)) to be maximized?
+
+	<span class="zh">如果從 MLE 的角度看這個問題，要最大化的目標函數（含限制條件）是什麼？</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$p_i=\dfrac{n_i}{n_1+n_2+n_3}$</div>
+<div class="explanation"><p><strong>(a)</strong> 最可能的機率就是各面出現的比例：</p>
+<p>$$p_1=\frac{n_1}{n_1+n_2+n_3},\quad p_2=\frac{n_2}{n_1+n_2+n_3},\quad p_3=\frac{n_3}{n_1+n_2+n_3}$$</p>
+<p><strong>(b)</strong> 目標函數與限制：</p>
+<p>$$\max_{p_1,p_2,p_3}\ J=p_1^{n_1}p_2^{n_2}p_3^{n_3}\qquad\text{s.t.（限制條件） }\ p_1+p_2+p_3=1,\ \ p_i\ge0$$</p>
+<p>也可以寫成最大化 $n_1\ln p_1+n_2\ln p_2+n_3\ln p_3$。</p>
+<p><strong>推導（Lagrange<span class="g">（拉格朗日乘數法）</span>）：</strong> $\dfrac{\partial}{\partial p_i}\left[\sum n_i\ln p_i-\lambda(\sum p_i-1)\right]=\dfrac{n_i}{p_i}-\lambda=0$，所以 $p_i=\dfrac{n_i}{\lambda}$。三式相加得 $\lambda=n_1+n_2+n_3$。</p></div></div>
+<p class="q-id">MLE#dieToss.inc</p>
+</article>
+<article class="question-card" id="q39">
+<div class="q-header"><span class="q-number">Question 39（第 39 題）</span><span> <span class="q-tag">代公式</span></span></div>
+<div class="q-text"><p class="q-title">MLE for 1D Gaussian PDF</p><p class="zh">一維高斯機率密度函數的最大概似估計（MLE）</p>Given a set of observation $\{3, 5, 7, 2, 8\}$, what are the MLE (maximum likelihood estimate) of $\mu$ and $\sigma^2$ for the 1D Gaussian PDF?<span class="zh">已知一組觀測值 $\{3, 5, 7, 2, 8\}$，對一維高斯機率密度函數（PDF），$\mu$ 和 $\sigma^2$ 的 MLE（最大概似估計）是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\hat\mu=5$，$\hat\sigma^2=5.2$</div>
+<div class="explanation"><p>$$\hat\mu=\frac{3+5+7+2+8}{5}=\frac{25}{5}=\mathbf{5}$$</p>
+<p>$$\hat\sigma^2=\frac{(-2)^2+0^2+2^2+(-3)^2+3^2}{5}=\frac{26}{5}=\mathbf{5.2}$$</p>
+<p><strong>陷阱：</strong> MLE<span class="g">（最大概似估計）</span>的分母是 $n=5$。用 $n-1$ 會得到 6.5，那是不偏估計，不是 MLE。</p></div></div>
+<p class="q-id">MLE#gaussian1D.inc</p>
+</article>
+<article class="question-card" id="q40">
+<div class="q-header"><span class="q-number">Question 40（第 40 題）</span><span> <span class="q-tag">公式默寫</span></span></div>
+<div class="q-text"><p class="q-title">Formula for 1D Gaussian PDF</p><p class="zh">一維高斯機率密度函數的公式</p>What is the formula for a 1-dim Gaussian PDF $g(x; \mu, \sigma^2)$?<span class="zh">一維高斯機率密度函數（PDF）$g(x; \mu, \sigma^2)$ 的公式是什麼？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$g(x;\mu,\sigma^2)=\dfrac{1}{\sqrt{2\pi}\,\sigma}\exp\left[-\dfrac12\left(\dfrac{x-\mu}{\sigma}\right)^2\right]$</div>
+<div class="explanation"><ul><li>$\mu$ 是平均，決定位置；$\sigma^2$ 是變異數，決定寬度。</li><li>前面的 $\dfrac{1}{\sqrt{2\pi}\sigma}$ 是為了讓總面積等於 1。</li></ul></div></div>
+<p class="q-id">MLE#gaussian1dFormula.inc</p>
+</article>
+<article class="question-card" id="q41">
+<div class="q-header"><span class="q-number">Question 41（第 41 題）</span><span> <span class="q-tag">用 PDF 積分為 1</span></span></div>
+<div class="q-text"><p class="q-title">Integration of 1D Gaussian PDF</p><p class="zh">一維高斯機率密度函數的積分</p>What is the value of  $\int_{-\infty}^{\infty} exp \left[ -\frac{1}{2} \left( \frac{x-\mu}{\sigma}\right)^2 \right] dx$?<span class="zh">$\int_{-\infty}^{\infty} exp \left[ -\frac{1}{2} \left( \frac{x-\mu}{\sigma}\right)^2 \right] dx$ 的值是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\sqrt{2\pi}\,\sigma$</div>
+<div class="explanation"><p>高斯 PDF<span class="g">（機率密度函數）</span>的總面積是 1：</p>
+<p>$$\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}\,\sigma}\exp\left[-\frac12\left(\frac{x-\mu}{\sigma}\right)^2\right]dx=1$$</p>
+<p>把常數移到右邊，積分值就是 $\mathbf{\sqrt{2\pi}\,\sigma}$（$\sigma\gt0$）。</p></div></div>
+<p class="q-id">MLE#gaussian1dIntegrate.inc</p>
+</article>
+<article class="question-card" id="q42">
+<div class="q-header"><span class="q-number">Question 42（第 42 題）</span><span> <span class="q-tag">承上題</span></span></div>
+<div class="q-text"><p class="q-title">Integration of 1D Gaussian PDF</p><p class="zh">一維高斯機率密度函數的積分</p>What is the value of  $\int_{-\infty}^{\infty} exp \left[ -\frac{1}{2} \left( \frac{x-4}{2}\right)^2 \right] dx$?
+
+	(For easy of computation, you can assume $\pi=3.125$. Please round your answer to 1 decimal place.)<span class="zh">$\int_{-\infty}^{\infty} exp \left[ -\frac{1}{2} \left( \frac{x-4}{2}\right)^2 \right] dx$ 的值是多少？（為了方便計算，可以假設 $\pi=3.125$。答案請四捨五入至小數點後一位。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：5.0</div>
+<div class="explanation"><p>對照得 $\mu=4,\ \sigma=2$（$\mu$ 不影響結果）：</p>
+<p>$$\sqrt{2\pi}\,\sigma=\sqrt{2\times3.125}\times2=\sqrt{6.25}\times2=2.5\times2=\mathbf{5.0}$$</p></div></div>
+<p class="q-id">MLE#gaussian1dIntegrate02.inc</p>
+</article>
+<article class="question-card" id="q43">
+<div class="q-header"><span class="q-number">Question 43（第 43 題）</span><span> <span class="q-tag">代公式（與前面重複）</span></span></div>
+<div class="q-text"><p class="q-title">MLE for 1D Gaussian PDF</p><p class="zh">一維高斯機率密度函數的最大概似估計（MLE）</p>Given a set of observation $\{3, 5, 7, 2, 8\}$, what are the MLE (maximum likelihood estimate) of $\mu$ and $\sigma^2$ for the 1D Gaussian PDF?<span class="zh">已知一組觀測值 $\{3, 5, 7, 2, 8\}$，對一維高斯機率密度函數（PDF），$\mu$ 和 $\sigma^2$ 的 MLE（最大概似估計）是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\hat\mu=5$，$\hat\sigma^2=5.2$</div>
+<div class="explanation"><p>題目和前面的 1D Gaussian<span class="g">（高斯分布）</span>那題完全相同：</p>
+<p>$$\hat\mu=\frac{25}{5}=5,\qquad \hat\sigma^2=\frac{4+0+4+9+9}{5}=5.2$$</p>
+<p class="caution">⚠ 檔名是 gaussianND，原本可能想出多維的版本。多維的 MLE<span class="g">（最大概似估計）</span>是 $\hat{\boldsymbol\mu}=\frac1n\sum\mathbf x_i$、$\hat\Sigma=\frac1n\sum(\mathbf x_i-\hat{\boldsymbol\mu})(\mathbf x_i-\hat{\boldsymbol\mu})^T$，建議一起記。</p></div></div>
+<p class="q-id">MLE#gaussianND.inc</p>
+</article>
+<article class="question-card" id="q44">
+<div class="q-header"><span class="q-number">Question 44（第 44 題）</span><span> <span class="q-tag">公式默寫</span></span></div>
+<div class="q-text"><p class="q-title">Formula for ND Gaussian PDF</p><p class="zh">n 維高斯機率密度函數的公式</p>What is the formula for a n-dim Gaussian PDF $g(\boldsymbol{x}; \boldsymbol{\mu}, \Sigma)$?<span class="zh">n 維高斯機率密度函數（PDF）$g(\boldsymbol{x}; \boldsymbol{\mu}, \Sigma)$ 的公式是什麼？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\dfrac{1}{\sqrt{(2\pi)^n|\Sigma|}}\exp\left[-\dfrac12(\boldsymbol x-\boldsymbol\mu)^T\Sigma^{-1}(\boldsymbol x-\boldsymbol\mu)\right]$</div>
+<div class="explanation"><ul><li>$\boldsymbol x,\boldsymbol\mu$ 是 $n\times1$ 向量，$\Sigma$ 是 $n\times n$ 共變異矩陣，$|\Sigma|$ 是行列式。</li><li><strong>檢查：</strong> $n=1$ 時 $\Sigma=\sigma^2$，就變回一維的公式。</li></ul></div></div>
+<p class="q-id">MLE#gaussianNdFormula.inc</p>
+</article>
+<article class="question-card" id="q45">
+<div class="q-header"><span class="q-number">Question 45（第 45 題）</span><span> <span class="q-tag">最大概似推導</span></span></div>
+<div class="q-text"><p class="q-title">MLE for the Poisson distribution</p><p class="zh">卜瓦松分布的最大概似估計（MLE）</p>A Poisson distribution can be discribed by the following probability function:
+
+	<span class="zh">卜瓦松分布（Poisson distribution）可以用下列機率函數描述：</span>$$
+
+	P(x; \lambda)=\frac{e^{-\lambda}\lambda^x}{x!}
+
+	$$
+
+	Given a set of scalar positive integer samples $\mathbf{X}=\{x_1, x_2, \cdots, x_n \}$, with each sample generated by a Poisson distribution, what are the MLE for $\lambda$ given $\mathbf{X}$?<span class="zh">已知一組正整數純量樣本 $\mathbf{X}=\{x_1, x_2, \cdots, x_n \}$，每個樣本都由卜瓦松分布產生。給定 $\mathbf{X}$，$\lambda$ 的 MLE 是什麼？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\hat\lambda=\dfrac1n\displaystyle\sum_{i=1}^{n}x_i$（樣本平均）</div>
+<div class="explanation"><p><strong>步驟 1 — 對數概似函數：</strong></p>
+<p>$$\ln L=\sum_{i=1}^{n}\left(-\lambda+x_i\ln\lambda-\ln x_i!\right)=-n\lambda+\ln\lambda\sum x_i-\sum\ln x_i!$$</p>
+<p><strong>步驟 2 — 微分等於 0：</strong></p>
+<p>$$\frac{d\ln L}{d\lambda}=-n+\frac{\sum x_i}{\lambda}=0\ \Rightarrow\ \hat\lambda=\frac{\sum x_i}{n}$$</p>
+<p><strong>步驟 3 — 確認是最大值：</strong> 二次微分 $-\dfrac{\sum x_i}{\lambda^2}\lt0$ ✓</p></div></div>
+<p class="q-id">MLE#poisson.inc</p>
+</article>
+<article class="question-card" id="q46">
+<div class="q-header"><span class="q-number">Question 46（第 46 題）</span><span> <span class="q-tag">代入數字</span></span></div>
+<div class="q-text"><p class="q-title">MLE for the Poisson distribution</p><p class="zh">卜瓦松分布的最大概似估計（MLE）</p>A Poisson distribution can be discribed by the following probability function:
+
+	<span class="zh">卜瓦松分布（Poisson distribution）可以用下列機率函數描述：</span>$$
+
+	P(x; \lambda)=\frac{e^{-\lambda}\lambda^x}{x!}
+
+	$$
+
+	Suppose that the number of basketball goals you make before a shooting machine (投籃機) in one minute follows the Poission distribution. For the past five times you played a shooting machine for one minute, the goals are $\mathbf{X}=\{5, 10, 35, 20, 25\}$, respectively. What are the MLE for $\lambda$ given $\mathbf{X}$?<span class="zh">假設你在投籃機前一分鐘內投進的球數服從卜瓦松分布。過去五次各玩一分鐘投籃機，進球數分別是 $\mathbf{X}=\{5, 10, 35, 20, 25\}$。給定 $\mathbf{X}$，$\lambda$ 的 MLE 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：19</div>
+<div class="explanation"><p>Poisson<span class="g">（卜瓦松分布）</span>的 MLE<span class="g">（最大概似估計）</span>就是樣本平均：</p>
+<p>$$\hat\lambda=\frac{5+10+35+20+25}{5}=\frac{95}{5}=\mathbf{19}$$</p></div></div>
+<p class="q-id">MLE#poisson02.inc</p>
+</article>
+<article class="question-card" id="q47">
+<div class="q-header"><span class="q-number">Question 47（第 47 題）</span><span> <span class="q-tag">不能用微分</span></span></div>
+<div class="q-text"><p class="q-title">MLE for the uniform distribution</p><p class="zh">均勻分布的最大概似估計（MLE）</p>A uniform distribution can be discribed by the following PDF:
+
+	<span class="zh">均勻分布可以用下列機率密度函數（PDF）描述（if 是「如果」，otherwise 是「其他情況」）：</span>$$
+
+	u(x; a, b)=
+
+	\left\{
+
+	\begin{matrix}
+
+	\frac{1}{b-a}, \mbox{ if } a \leq x \leq b.\\
+
+	0, otherwise.\\
+
+	\end{matrix}
+
+	\right.
+
+	$$
+
+	Give a set of scalar samples $\mathbf{X}=\{x_1, x_2, \cdots, x_n \}$, with each sample generated by a uniform distribution, what are the MLE for $a$ and $b$ given $\mathbf{X}$?<span class="zh">已知一組純量樣本 $\mathbf{X}=\{x_1, x_2, \cdots, x_n \}$，每個樣本都由均勻分布產生。給定 $\mathbf{X}$，$a$ 和 $b$ 的 MLE 是什麼？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\hat a=\min(x_1,\dots,x_n)$，$\hat b=\max(x_1,\dots,x_n)$</div>
+<div class="explanation"><p><strong>步驟 1 — 概似函數：</strong> 只要有一個點落在 $[a,b]$ 外面，$L=0$。所有點都在裡面時</p>
+<p>$$L=\frac{1}{(b-a)^n}$$</p>
+<p><strong>步驟 2 — 最大化：</strong> $L$ 隨 $b-a$ 變大而變小，所以區間要<strong>越短越好</strong>，但必須包住所有資料。最短的就是從最小值到最大值。</p></div></div>
+<p class="q-id">MLE#uniform.inc</p>
+</article>
+<article class="question-card" id="q48">
+<div class="q-header"><span class="q-number">Question 48（第 48 題）</span><span> <span class="q-tag">代入數字</span></span></div>
+<div class="q-text"><p class="q-title">MLE for the uniform distribution</p><p class="zh">均勻分布的最大概似估計（MLE）</p>A uniform distribution can be discribed by the following PDF:
+
+	<span class="zh">均勻分布可以用下列機率密度函數（PDF）描述（if 是「如果」，otherwise 是「其他情況」）：</span>$$
+
+	u(x; a, b)=
+
+	\left\{
+
+	\begin{matrix}
+
+	\frac{1}{b-a}, \mbox{ if } a \leq x \leq b.\\
+
+	0, \text{otherwise.}\\
+
+	\end{matrix}
+
+	\right.
+
+	$$
+
+	Give a set of scalar samples $\mathbf{X}=\{3, 9, 5, 4, 1, 6, 8, 4, 6 \}$, with each sample generated by a uniform distribution, what are the MLE for $a$ and $b$ given $\mathbf{X}$?
+
+	(Please put your answer within a pair of square brackets, such as "[3 5]", with a single space in-between and no quotation marks.)<span class="zh">已知一組純量樣本 $\mathbf{X}=\{3, 9, 5, 4, 1, 6, 8, 4, 6 \}$，每個樣本都由均勻分布產生。給定 $\mathbf{X}$，$a$ 和 $b$ 的 MLE 是多少？（答案請放在一對中括弧裡，例如「[3 5]」，中間空一格，不加引號。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：[1 9]</div>
+<div class="explanation"><p>$\hat a=\min\mathbf X=1$，$\hat b=\max\mathbf X=9$，依格式寫成 $\mathbf{[1\ 9]}$。</p></div></div>
+<p class="q-id">MLE#uniform02.inc</p>
+</article>
+<h2 class="topic" id="t9">MLP <small>多層感知器</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">單層：半平面　兩層：convex<span class="g">（凸）</span>邊界　三層：任意形狀</div><p class="formula-notes">第一個 hidden layer<span class="g">（隱藏層）</span>的每個節點就是切一條直線。</p></section>
+<article class="question-card" id="q49">
+<div class="q-header"><span class="q-number">Question 49（第 49 題）</span><span> <span class="q-tag">數邊界的直線</span></span></div>
+<div class="q-text"><p class="q-title">MLP to achieve a given decision boundary</p><p class="zh">用 MLP（多層感知器）做出指定的決策邊界</p>Given the following decision boundary within the unit cube $[0, 1] \times [0, 1]$:
+
+	<span class="zh">已知單位正方形 $[0, 1] \times [0, 1]$ 內的決策邊界如下（原文寫 cube，立方體）：</span><p><img alt="題目附圖" src="assets/mlpDecBoundary.png"/>
+</p><p>What is the minimum configuration of an MLP to achieve the above decision boundary?
+
+	(Please express your answer in the format of $m \times n \times p$, such as $3 \times 5 \times 2$.)
+
+	
+<span class="zh">要做出上面的決策邊界，MLP 最小的架構是什麼？（答案請寫成 $m \times n \times p$ 的格式，例如 $3 \times 5 \times 2$。）</span></p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$2\times4\times1$</div>
+<div class="explanation"><p><strong>步驟 1 — 輸入：</strong> 平面上的點有 $(x_1,x_2)$ 兩個輸入，$m=2$。</p>
+<p><strong>步驟 2 — hidden<span class="g">（隱藏層）</span>節點：</strong> 每條直線邊界需要一個節點。圖中有 <strong>4 條</strong>：左上斜邊、左側斜邊、左下斜邊、下方水平邊。右邊和上邊貼著單位正方形的邊框，輸入本來就不會超出，不必另外切，$n=4$。</p>
+<p><strong>步驟 3 — 輸出：</strong> 區域是凸的，用一個節點把 4 個半平面做 AND<span class="g">（且）</span>就好，$p=1$。</p></div></div>
+<p class="q-id">MLP#config4decBoundary01.inc</p>
+</article>
+<article class="question-card" id="q50">
+<div class="q-header"><span class="q-number">Question 50（第 50 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About MLPs</p><p class="zh">關於 MLP（多層感知器）</p>Which of the following statements about MLPs (multilayer perceptrons) is/are correct?
+
+	<span class="zh">下列關於 MLP（multilayer perceptrons，多層感知器）的敘述，哪些是正確的？</span><ol type="a">
+<li> A three-layer MLP can approximate any complex decision boundaries.
+
+	<span class="zh">三層的 MLP 可以逼近任何複雜的決策邊界。</span></li><li> Gradient vanishing could happen in either deep or wide MLPs.
+
+	<span class="zh">很深或很寬的 MLP 都可能發生梯度消失。</span></li><li> Gradient descent is the mostly used method for training MLPs.
+
+	<span class="zh">梯度下降是訓練 MLP 最常用的方法。</span></li><li> The use of the momentum term can help gradient descent avoid local minima.
+
+	<span class="zh">使用動量項（momentum term）可以幫助梯度下降避開局部最小值。</span></li><li> The activation functions used in MLPs have to be continuous with finite non-differential points.
+
+	<span class="zh">MLP 使用的活化函數必須是連續的，而且只有有限個不可微分的點。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：(a)(c)(e)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 三層的 MLP<span class="g">（多層感知器）</span>可以做出任意形狀的邊界。</li><li><strong>(b) 錯：</strong> gradient vanishing<span class="g">（梯度消失）</span>來自很多層的微分連乘，發生在<strong>深</strong>的網路；加寬不會造成這個問題。</li><li><strong>(c) 對：</strong> 目前訓練 MLP 幾乎都用 gradient descent<span class="g">（梯度下降）</span>和它的變形。</li><li><strong>(d) 錯：</strong> momentum<span class="g">（動量項）</span>的作用是減少之字形、讓路徑平滑。</li><li><strong>(e) 對：</strong> 要算 gradient，所以 activation function<span class="g">（活化函數）</span>必須連續，而且只能有有限個不可微分的點，例如 ReLU<span class="g">（整流線性單元）</span>。</li></ul>
+<p class="caution">⚠ (d) 有爭議。很多教科書說 momentum「可以幫助」跳出 local minima<span class="g">（局部最小值）</span>，照那個說法 (d) 要選。但老師在 11/4 的影片明確表示不認同：「你能夠跳出來，你也很容易跳進去」，所以這裡不選。</p></div></div>
+<p class="q-id">MLP#property01.inc</p>
+</article>
+<article class="question-card" id="q51">
+<div class="q-header"><span class="q-number">Question 51（第 51 題）</span><span> <span class="q-tag">由邊界反推權重</span></span></div>
+<div class="q-text"><p class="q-title">Weights in MLP for XOR problem</p><p class="zh">解 XOR（互斥或）問題的 MLP 權重</p>An 2-2-1 MLP has the following configuration:
+
+	<span class="zh">一個 2-2-1 的 MLP（多層感知器）架構如下：</span><p><img alt="題目附圖" src="assets/mlp4xor.png"/>
+</p><p>Note that the number on top of each neuron is the threshold to be subtracted from the net input.
+
+	For instance, $x_5 = signum(x_3 w_{35}+x_4 w_{45}-1)$.
+
+	Suppose that the above MLP has the following decision boundary for the XOR problem (where the inputs/outputs are confined to 0 or 1):
+
+	<span class="zh">請注意，每個神經元上方的數字是門檻值，要從淨輸入（加權和）中減掉。例如 $x_5 = signum(x_3 w_{35}+x_4 w_{45}-1)$，其中 signum 是符號函數。假設上面的 MLP 在 XOR（互斥或）問題的決策邊界如下（輸入和輸出都只能是 0 或 1）：</span></p><p><img alt="題目附圖" src="assets/xorDec.gif"/>
+</p><p>What are the values for (a) $w_{13}$, (b) $w_{23}$, and (c)$w_{14}$?
+
+	
+<span class="zh">(a) $w_{13}$、(b) $w_{23}$、(c) $w_{14}$ 的值各是多少？</span></p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $w_{13}=-2$；(b) $w_{23}=2$；(c) $w_{14}=4$</div>
+<div class="explanation"><p>每個 hidden<span class="g">（隱藏層）</span>節點的邊界是「加權和 = 門檻值 1」：</p>
+<p>$$x_3:\ w_{13}x_1+w_{23}x_2=1,\qquad x_4:\ w_{14}x_1+w_{24}x_2=1$$</p>
+<p><strong>步驟 1 — 先配對：</strong> 已知 $w_{24}=-4$。右下的直線通過 $(0.25,0)$ 和 $(1,0.75)$，代入 $(0.25,0)$ 得 $w_{14}=\mathbf4$。用另一點驗算：$4(1)-4(0.75)=1$ ✓ 所以 $x_4$ 是右下的區域。</p>
+<p><strong>步驟 2 — 左上的直線</strong>通過 $(0,0.5)$ 和 $(0.5,1)$：</p>
+<ul><li>代入 $(0,0.5)$：$0.5w_{23}=1\Rightarrow w_{23}=\mathbf2$</li><li>代入 $(0.5,1)$：$0.5w_{13}+2=1\Rightarrow w_{13}=\mathbf{-2}$</li></ul>
+<p><strong>步驟 3 — 驗算 XOR<span class="g">（互斥或）</span>：</strong> $(0,1)$ 時 $x_3=1$；$(1,0)$ 時 $x_4=1$；$(0,0)$、$(1,1)$ 時兩者都是 0。輸出節點 $2x_3+2x_4-1$ 等於做 OR<span class="g">（或）</span>，結果正確 ✓</p></div></div>
+<p class="q-id">MLP#weight4xor01.inc</p>
+</article>
+<h2 class="topic" id="t10">Math basics <small>數學基礎</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">點到直線距離 $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$；絕對誤差最小 → 中位數；平方誤差最小 → 平均數</div></section>
+<article class="question-card" id="q52">
+<div class="q-header"><span class="q-number">Question 52（第 52 題）</span><span> <span class="q-tag">代公式</span></span></div>
+<div class="q-text"><p class="q-title">Distance of a point to a line</p><p class="zh">點到直線的距離</p>Given a point $[5, 5]$ and a line $3x+4y=50$, what is the distance between the point and the line?
+
+	(Please round your answer to the first decimal place if it is not an integer.)<span class="zh">已知點 $[5, 5]$ 和直線 $3x+4y=50$，點到直線的距離是多少？（答案若不是整數，請四捨五入至小數點後第一位。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：3</div>
+<div class="explanation"><p>把直線寫成 $3x+4y-50=0$：</p>
+<p>$$\frac{|3(5)+4(5)-50|}{\sqrt{3^2+4^2}}=\frac{|-15|}{5}=\mathbf{3}$$</p></div></div>
+<p class="q-id">Math basics#distOfPointToLine.inc</p>
+</article>
+<article class="question-card" id="q53">
+<div class="q-header"><span class="q-number">Question 53（第 53 題）</span><span> <span class="q-tag">L1 → 中位數</span></span></div>
+<div class="q-text"><p class="q-title">Minimum absolute error</p><p class="zh">最小絕對誤差</p>Given a vector $\mathbf{x}=[x_1, x_2, \dots, x_n]=[1, 2, 3, 4, 6, 8, 18]$, compute $\arg \min_s \sum_{i=1}^n |s-x_i|$.<span class="zh">已知向量 $\mathbf{x}=[x_1, x_2, \dots, x_n]=[1, 2, 3, 4, 6, 8, 18]$，請計算 $\arg \min_s \sum_{i=1}^n |s-x_i|$，也就是讓這個總和最小的 $s$。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：4</div>
+<div class="explanation"><p>讓<strong>絕對誤差</strong>總和最小的是<strong>中位數</strong>。7 個數排序後的第 4 個是 $\mathbf4$。</p>
+<p><strong>為什麼：</strong> $s$ 往右移一點，左邊每個點的誤差都增加、右邊每個點都減少。左右點數一樣多時才平衡，那就是中位數。</p></div></div>
+<p class="q-id">Math basics#minAbsError.inc</p>
+</article>
+<article class="question-card" id="q54">
+<div class="q-header"><span class="q-number">Question 54（第 54 題）</span><span> <span class="q-tag">L2 → 平均數</span></span></div>
+<div class="q-text"><p class="q-title">Minimum square error</p><p class="zh">最小平方誤差</p>Given a vector $\mathbf{x}=[x_1, x_2, \dots, x_n]=[1, 2, 3, 4, 6, 8, 18]$, compute $\arg \min_s \sum_{i=1}^n (s-x_i)^2$.<span class="zh">已知向量 $\mathbf{x}=[x_1, x_2, \dots, x_n]=[1, 2, 3, 4, 6, 8, 18]$，請計算 $\arg \min_s \sum_{i=1}^n (s-x_i)^2$，也就是讓這個總和最小的 $s$。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：6</div>
+<div class="explanation"><p>讓<strong>平方誤差</strong>總和最小的是<strong>平均數</strong>。微分等於 0：</p>
+<p>$$2\sum(s-x_i)=0\ \Rightarrow\ s=\frac{1+2+3+4+6+8+18}{7}=\frac{42}{7}=\mathbf{6}$$</p>
+<p>和上一題比較：離群值 18 把平均數拉高到 6，中位數還是 4，所以 L1<span class="g">（絕對誤差）</span>比較不受離群值影響。</p></div></div>
+<p class="q-id">Math basics#minSquareError.inc</p>
+</article>
+<article class="question-card" id="q55">
+<div class="q-header"><span class="q-number">Question 55（第 55 題）</span><span> <span class="q-tag">寫出對稱矩陣</span></span></div>
+<div class="q-text"><p class="q-title">Quadratic form</p><p class="zh">二次型</p>Express the following equation in quadratic form $\mathbf{x}^TA\mathbf{x}$, where $\mathbf{x}=[x, y, z]^T$ and $A$ is symmetric:
+
+	<span class="zh">請把下列式子寫成二次型 $\mathbf{x}^TA\mathbf{x}$，其中 $\mathbf{x}=[x, y, z]^T$，而且 $A$ 是對稱矩陣：</span>$$x^2+2y^2+3z^2+6xy+8yz+10xz$$.</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$A=\begin{bmatrix}1&3&5\\3&2&4\\5&4&3\end{bmatrix}$</div>
+<div class="explanation"><ul><li><strong>對角線</strong>放平方項係數：$x^2,2y^2,3z^2\to1,2,3$</li><li><strong>非對角線</strong>放交叉項係數的<strong>一半</strong>，因為 $a_{ij}$ 和 $a_{ji}$ 會加在一起：$6xy\to3$，$10xz\to5$，$8yz\to4$</li></ul></div></div>
+<p class="q-id">Math basics#quadraticForm03.inc</p>
+</article>
+<article class="question-card" id="q56">
+<div class="q-header"><span class="q-number">Question 56（第 56 題）</span><span> <span class="q-tag">代 x = y = z = 1</span></span></div>
+<div class="q-text"><p class="q-title">Quadratic form</p><p class="zh">二次型</p>Express the following equation in quadratic form $\mathbf{x}^TA\mathbf{x}$, where $\mathbf{x}=[x, y, z]^T$.
+
+	<span class="zh">請把下列式子寫成二次型 $\mathbf{x}^TA\mathbf{x}$，其中 $\mathbf{x}=[x, y, z]^T$。</span>$$x^2+2y^2+3z^2+6xy+8yz+10xz$$.
+
+	Then what is the sum of all elements in $A$?<span class="zh">那麼 $A$ 的所有元素總和是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：30</div>
+<div class="explanation"><p>所有元素的和就是 $\mathbf 1^TA\mathbf 1$，等於把 $x=y=z=1$ 代進原式：</p>
+<p>$$1+2+3+6+8+10=\mathbf{30}$$</p>
+<p>這個方法不需要 $A$ 對稱，所以題目沒有要求對稱，答案仍然唯一。</p></div></div>
+<p class="q-id">Math basics#quadraticForm031.inc</p>
+</article>
+<article class="question-card" id="q57">
+<div class="q-header"><span class="q-number">Question 57（第 57 題）</span><span> <span class="q-tag">每行取最大值</span></span></div>
+<div class="q-text"><p class="q-title">Quadratic form</p><p class="zh">二次型</p>Express the following equation in quadratic form $\mathbf{x}^TA\mathbf{x}$, where $\mathbf{x}=[x, y, z]^T$ and $A$ is symmetric.
+
+	<span class="zh">請把下列式子寫成二次型 $\mathbf{x}^TA\mathbf{x}$，其中 $\mathbf{x}=[x, y, z]^T$，而且 $A$ 是對稱矩陣。</span>$$x^2+2y^2+3z^2+6xy+8yz+10xz$$.
+
+	Then what is the sum of the maximum values of each column in matrix $A$?<span class="zh">那麼矩陣 $A$ 每一行（column，直行）的最大值加起來是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：14</div>
+<div class="explanation"><p>$A=\begin{bmatrix}1&3&5\\3&2&4\\5&4&3\end{bmatrix}$，每一行（column）的最大值是 $5,\ 4,\ 5$，總和 $\mathbf{14}$。</p></div></div>
+<p class="q-id">Math basics#quadraticForm032.inc</p>
+</article>
+<h2 class="topic" id="t11">Optimization <small>最佳化</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">Lagrange<span class="g">（拉格朗日乘數法）</span>：最佳化 $f$、限制 $g=0$ → 解 $\nabla f=\lambda\nabla g$ 和 $g=0$</div><p class="formula-notes">DSS<span class="g">（下坡式單形搜尋法）</span>、GA<span class="g">（基因演算法）</span>、SA<span class="g">（模擬退火法）</span>都是 derivative-free<span class="g">（不需要導數）</span>：不用算梯度、慢、不保證全域最佳。</p></section>
+<article class="question-card" id="q58">
+<div class="q-header"><span class="q-number">Question 58（第 58 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About DSS</p><p class="zh">關於下坡式單形搜尋法（DSS）</p>Which of the following statements about down-hill Simplex search (DSS) is/are correct?
+
+	<span class="zh">下列關於下坡式單形搜尋法（down-hill Simplex search, DSS）的敘述，哪些是正確的？</span><ol type="a">
+<li>No need to compute gradient.
+
+	<span class="zh in">不需要計算梯度。</span></li><li>Can only be used for continuous objective functions.
+
+	<span class="zh">只能用在連續的目標函數。</span></li><li>Can be trapped in local optimum.
+
+	<span class="zh in">可能陷入局部最佳解。</span></li><li>Many variants exist.
+
+	<span class="zh in">有很多種變形。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(c)(d)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> DSS<span class="g">（下坡式單形搜尋法）</span>只比較函數值的大小，不用算梯度。</li><li><strong>(b) 錯：</strong> 錯在「只能」。DSS 不需要微分，不連續的函數也可以執行（只是效果不保證）。</li><li><strong>(c) 對：</strong> 滾進一個山谷就出不來，會卡在 local optimum<span class="g">（局部最佳解）</span>。</li><li><strong>(d) 對：</strong> 有很多變形，例如調整反射、擴張、收縮的倍數。</li></ul></div></div>
+<p class="q-id">Optimization#dssProperty.inc</p>
+</article>
+<article class="question-card" id="q59">
+<div class="q-header"><span class="q-number">Question 59（第 59 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About GAs</p><p class="zh">關於基因演算法（GA）</p>Which of the following statements about genetic algorithms (GAs) is/are correct?
+
+	<span class="zh">下列關於基因演算法（GA）的敘述，哪些是正確的？</span><ol type="a">
+<li>GAs are slow when compared with derivative-based methods.
+
+	<span class="zh">和以導數為基礎的方法相比，GA 比較慢。</span></li><li>GAs can be parallelized easily.
+
+	<span class="zh in">GA 可以很容易地平行化。</span></li><li>The success of GAs highly depends on their encoding scheme.
+
+	<span class="zh">GA 能不能成功，和編碼方式有很大的關係。</span></li><li>GAs can find the global optimum.
+
+	<span class="zh in">GA 可以找到全域最佳解。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：(a)(b)(c)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 不用梯度就要多次計算目標函數，所以比較慢。</li><li><strong>(b) 對：</strong> 每個個體的 fitness<span class="g">（適應度）</span>可以各自計算，天生適合平行運算。</li><li><strong>(c) 對：</strong> 好的編碼才能讓好的父母交配後仍然好。</li><li><strong>(d) 錯：</strong> 不保證找到全域最佳解。老師說任何方法都沒辦法保證。</li></ul>
+<p class="caution">⚠ (d) 的 can<span class="g">（可以）</span>若解讀成「有機會找到」就會變成對。這裡依投影片「不保證 global optimum<span class="g">（全域最佳解）</span>」判斷為錯。</p></div></div>
+<p class="q-id">Optimization#gaProperty.inc</p>
+</article>
+<article class="question-card" id="q60">
+<div class="q-header"><span class="q-number">Question 60（第 60 題）</span><span> <span class="q-tag">限制下的最大值</span></span></div>
+<div class="q-text"><p class="q-title">Lagrange multipliers</p><p class="zh">拉格朗日乘數法</p>Find the maximum value of $f(x,y)=\sqrt{6-x^2-y^2}$ subject to the constraint $x+y=2$.
+
+	(You can use any methods to solve this problem.)<span class="zh">在限制條件 $x+y=2$ 下，求 $f(x,y)=\sqrt{6-x^2-y^2}$ 的最大值。（可以用任何方法解題。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：2</div>
+<div class="explanation"><p>根號內越大越好，等於在 $x+y=2$ 上讓 $x^2+y^2$ 最小。</p>
+<p><strong>Lagrange<span class="g">（拉格朗日乘數法）</span>：</strong> $2x=\lambda,\ 2y=\lambda\Rightarrow x=y=1$</p>
+<p>$$f(1,1)=\sqrt{6-1-1}=\mathbf{2}$$</p></div></div>
+<p class="q-id">Optimization#lagrangeMultiplier01.inc</p>
+</article>
+<article class="question-card" id="q61">
+<div class="q-header"><span class="q-number">Question 61（第 61 題）</span><span> <span class="q-tag">限制下的最大值</span></span></div>
+<div class="q-text"><p class="q-title">Lagrange multipliers</p><p class="zh">拉格朗日乘數法</p>Find the maximum value of $f(x,y)=6-x^2-2y^2$ subject to the constraint $x+2y=3$. (You can use any methods to solve this problem.)<span class="zh">在限制條件 $x+2y=3$ 下，求 $f(x,y)=6-x^2-2y^2$ 的最大值。（可以用任何方法解題。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：3</div>
+<div class="explanation"><p><strong>步驟 1：</strong> $\nabla f=[-2x,\,-4y]$，$\nabla g=[1,\,2]$，令 $-2x=\lambda,\ -4y=2\lambda$，得 $x=y$。</p>
+<p><strong>步驟 2：</strong> 代入 $x+2y=3$，得 $x=y=1$。</p>
+<p><strong>步驟 3：</strong> $f(1,1)=6-1-2=\mathbf{3}$。因為 $f$ 是開口向下的二次函數，這是最大值。</p></div></div>
+<p class="q-id">Optimization#lagrangeMultiplier02.inc</p>
+</article>
+<article class="question-card" id="q62">
+<div class="q-header"><span class="q-number">Question 62（第 62 題）</span><span> <span class="q-tag">熵的極值</span></span></div>
+<div class="q-text"><p class="q-title">Lagrange multipliers for entropy function</p><p class="zh">用拉格朗日乘數法處理熵函數</p>Find the minimum and maximum values of $f(p_1, ..., p_n)=-\sum_{i=1}^n p_i \ln p_i$, where $\sum_{i=1}^n p_i=1$ and $0 \leq p_i \leq 1, \forall i=1$ to $n$.<span class="zh">求 $f(p_1, ..., p_n)=-\sum_{i=1}^n p_i \ln p_i$ 的最小值和最大值，其中 $\sum_{i=1}^n p_i=1$，而且對所有 $i=1$ 到 $n$，$0 \leq p_i \leq 1$。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：最小值 0，最大值 $\ln n$</div>
+<div class="explanation"><p><strong>最大值（Lagrange<span class="g">（拉格朗日乘數法）</span>）：</strong> 限制 $\sum p_i=1$</p>
+<p>$$\frac{\partial}{\partial p_i}\left[-\sum p_i\ln p_i-\lambda\left(\sum p_i-1\right)\right]=-\ln p_i-1-\lambda=0$$</p>
+<p>每個 $p_i$ 都是同一個值，所以 $p_i=\dfrac1n$：</p>
+<p>$$f=-n\cdot\frac1n\ln\frac1n=\mathbf{\ln n}$$</p>
+<p><strong>最小值：</strong> $0\le p_i\le1$ 時 $-p_i\ln p_i\ge0$，所以 $f\ge0$。某一個 $p_i=1$、其他都是 0 時剛好等於 $\mathbf0$（定義 $0\ln0=0$）。</p>
+<p><strong>直覺：</strong> 完全確定時熵最小，完全平均、最難預測時熵最大。</p></div></div>
+<p class="q-id">Optimization#lagrangeMultiplier05.inc</p>
+</article>
+<article class="question-card" id="q63">
+<div class="q-header"><span class="q-number">Question 63（第 63 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About SA</p><p class="zh">關於模擬退火法（SA）</p>Which of the following statements about genetic algorithms (GAs) is/are correct?
+
+	<span class="zh">下列關於基因演算法（GA）的敘述，哪些是正確的？（原文寫 GA，依標題和選項應該是模擬退火法 SA。）</span><ol type="a">
+<li>SAs are slow when compared with derivative-based methods.
+
+	<span class="zh">和以導數為基礎的方法相比，SA 比較慢。</span></li><li>SAs can be parallelized easily.
+
+	<span class="zh in">SA 可以很容易地平行化。</span></li><li>SAs do not need to compute gradient.
+
+	<span class="zh in">SA 不需要計算梯度。</span></li><li>SAs can find the global optimum.
+
+	<span class="zh in">SA 可以找到全域最佳解。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：(a)(b)(c)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 不用梯度，要多次計算目標函數，所以慢。</li><li><strong>(b) 對：</strong> 投影片列的優點之一，可以同時從不同的起點跑。</li><li><strong>(c) 對：</strong> SA<span class="g">（模擬退火法）</span>是 derivative-free<span class="g">（不需要導數）</span>的方法。</li><li><strong>(d) 錯：</strong> 高溫時會接受變差的點，比較有機會離開 local optimum<span class="g">（局部最佳解）</span>，但不保證找到全域最佳解。</li></ul>
+<p class="caution">⚠ 題幹寫「genetic algorithms (GAs)<span class="g">（基因演算法）</span>」是筆誤，標題和選項都是 SA（simulated annealing）。(d) 的 can<span class="g">（可以）</span>若解讀成「有機會」則為對，這裡依「不保證」判斷。</p></div></div>
+<p class="q-id">Optimization#saProperty.inc</p>
+</article>
+<h2 class="topic" id="t12">Performance evaluation <small>效能評估（交叉驗證）</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$T_{k\text{-fold}}=n(k-1)\alpha+n\beta$</div><p class="formula-notes">$k$-fold 是把資料分成 $k$ 折的交叉驗證。每輪用 $n-\frac nk$ 筆建模、$\frac nk$ 筆評估，共 $k$ 輪。</p></section>
+<article class="question-card" id="q64">
+<div class="q-header"><span class="q-number">Question 64（第 64 題）</span><span> <span class="q-tag">推導公式</span></span></div>
+<div class="q-text"><p class="q-title">Computing time for cross validation</p><p class="zh">交叉驗證的計算時間</p>For a dataset of $n$ input-output pairs, building a model using the set requires $n\alpha$ seconds. And evaluating the model requires $m\beta$ seconds for $m$ input-output pairs. Now we want to perform $k$-fold cross validation on the set, in which $k$ is a factor of $n$. Please answer the following questions.
+
+	<span class="zh">對一個有 $n$ 筆輸入輸出資料的資料集，用它建立模型需要 $n\alpha$ 秒；用 $m$ 筆輸入輸出資料評估模型需要 $m\beta$ 秒。現在要對這個資料集做 $k$-fold（$k$ 折）交叉驗證，其中 $k$ 是 $n$ 的因數。請回答下列問題。</span><ol type="a">
+<li>What is the overall time required for performing $k$-fold cross validation?
+
+	<span class="zh">做 $k$ 折交叉驗證總共需要多少時間？</span></li><li>What is the overall time required for performing leave-one-out cross validation?
+
+	<span class="zh">做留一交叉驗證（leave-one-out）總共需要多少時間？</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $n(k-1)\alpha+n\beta$；(b) $n(n-1)\alpha+n\beta$</div>
+<div class="explanation"><p><strong>(a)</strong> 每一折有 $\frac nk$ 筆。每輪建模用 $n-\frac nk$ 筆，評估 $\frac nk$ 筆：</p>
+<p>$$k\left[\left(n-\frac nk\right)\alpha+\frac nk\beta\right]=\mathbf{n(k-1)\alpha+n\beta}\ \text{秒}$$</p>
+<p><strong>(b)</strong> LOOCV<span class="g">（留一交叉驗證）</span>就是 $k=n$：$\mathbf{n(n-1)\alpha+n\beta}$ 秒</p>
+<p>評估的總時間永遠是 $n\beta$，因為每筆資料剛好被評估一次。</p></div></div>
+<p class="q-id">Performance evaluation#cvTime.inc</p>
+</article>
+<article class="question-card" id="q65">
+<div class="q-header"><span class="q-number">Question 65（第 65 題）</span><span> <span class="q-tag">代入數字</span></span></div>
+<div class="q-text"><p class="q-title">Computing time for cross validation</p><p class="zh">交叉驗證的計算時間</p>For a dataset of $n$ input-output pairs, building a model using the set requires $2n$ seconds. And evaluating the model requires $m$ seconds for $m$ input-output pairs. Now we have a dataset of $1000$ input-output pairs, and we want to perform $10$-fold cross validation on the set. Please answer the following questions.
+
+	<span class="zh">對一個有 $n$ 筆輸入輸出資料的資料集，用它建立模型需要 $2n$ 秒；用 $m$ 筆輸入輸出資料評估模型需要 $m$ 秒。現在有一個 $1000$ 筆輸入輸出資料的資料集，要對它做 $10$-fold（$10$ 折）交叉驗證。請回答下列問題。</span><ol type="a">
+<li>What is the overall time required for performing $10$-fold cross validation?
+
+	<span class="zh">做 $10$ 折交叉驗證總共需要多少時間？</span></li><li>What is the overall time required for performing leave-one-out cross validation?
+
+	<span class="zh">做留一交叉驗證（leave-one-out）總共需要多少時間？</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 19,000 秒；(b) 1,999,000 秒</div>
+<div class="explanation"><p><strong>(a)</strong> 每輪 900 筆建模、100 筆評估：$10\times(2\times900+100)=10\times1900=\mathbf{19{,}000}$ 秒</p>
+<p><strong>(b)</strong> 每輪 999 筆建模、1 筆評估：$1000\times(2\times999+1)=1000\times1999=\mathbf{1{,}999{,}000}$ 秒（約 23 天）</p></div></div>
+<p class="q-id">Performance evaluation#cvTime02.inc</p>
+</article>
+<article class="question-card" id="q66">
+<div class="q-header"><span class="q-number">Question 66（第 66 題）</span><span> <span class="q-tag">估計總時間</span></span></div>
+<div class="q-text"><p class="q-title">Computing time for cross validation</p><p class="zh">交叉驗證的計算時間</p>Cross-validation is a key step in machine learning for hyper parameter tuning. Let’s say you are tuning a hyper-parameter “order” for polynomial fitting by selecting it from 10 different depth values (starting from 2) for polynomial model using 5-fold cross validation. Time taken for training (on a polynomial with order 2) 4-fold is 10 seconds and for the prediction on remaining 1-fold is 2 seconds.Which of the following option is true for overall execution time for 5-fold cross validation with 10 different values of “order”?
+
+	<span class="zh">交叉驗證是機器學習中調整超參數的關鍵步驟。假設你要用 5 折交叉驗證調整多項式擬合的超參數「order」（次數），從 10 個不同的值（從 2 開始）中選一個。以 4 折資料訓練（次數為 2 的多項式）需要 10 秒，對剩下的 1 折做預測需要 2 秒。對 10 個不同的「order」值做 5 折交叉驗證，總執行時間是下列哪一個選項？</span><ol type="a">
+<li> Less than 100 seconds
+
+	<span class="zh in">少於 100 秒</span></li><li> 100 – 300 seconds
+
+	<span class="zh in">100 到 300 秒</span></li><li> 300 – 600 seconds
+
+	<span class="zh in">300 到 600 秒</span></li><li> More than 600 seconds
+
+	<span class="zh in">超過 600 秒</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(d) More than 600 seconds<span class="g">（超過 600 秒）</span></div>
+<div class="explanation"><p><strong>步驟 1：</strong> order<span class="g">（多項式的次數）</span> = 2 時，5-fold<span class="g">（5 折）</span> CV<span class="g">（交叉驗證）</span>要 $5\times(10+2)=60$ 秒。</p>
+<p><strong>步驟 2：</strong> 如果 10 個 order 花的時間都一樣，總共是 $60\times10=600$ 秒。</p>
+<p><strong>步驟 3：</strong> order 越高，參數越多，訓練越慢，所以其他 9 個 order 都超過 60 秒，總時間<strong>大於 600 秒</strong>。</p></div></div>
+<p class="q-id">Performance evaluation#cvTime03.inc</p>
+</article>
+<article class="question-card" id="q67">
+<div class="q-header"><span class="q-number">Question 67（第 67 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">About LOOCV</p><p class="zh">關於 LOOCV（留一交叉驗證）</p>Which of the following statements about LOOCV (leave-one-out cross validation) is/are correct?
+
+	<span class="zh">下列關於 LOOCV（leave-one-out cross validation，留一交叉驗證）的敘述，哪些是正確的？</span><ol type="a">
+<li>LOOCV is time consuming and not suitable for classifiers that require lengthy training, such as neural networks.
+
+	<span class="zh">LOOCV 很花時間，不適合需要長時間訓練的分類器，例如神經網路。</span></li><li>LOOCV uses the dataset to the fullest to derive an objective estimate of the accuracy.
+
+	<span class="zh">LOOCV 最充分地利用資料集，得到客觀的準確率估計。</span></li><li>Stratified CV is automatically enforced in LOOCV. 
+
+	<span class="zh">LOOCV 會自動做到分層交叉驗證（stratified CV）。</span></li><li>LOOCV can be used to determine model complexity objectively.
+
+	<span class="zh">LOOCV 可以用來客觀地決定模型的複雜度。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)(d)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 要建 $n$ 個模型，訓練很久的模型（例如神經網路）不適合。</li><li><strong>(b) 對：</strong> 每次都用 $n-1$ 筆訓練，資料用到最充分，而且和怎麼切分無關。</li><li><strong>(c) 錯：</strong> 每一折只有 1 筆資料，只會屬於一個類別，不可能維持原本的類別比例，所以不是 stratified<span class="g">（分層）</span>。</li><li><strong>(d) 對：</strong> 可以比較不同複雜度的模型，選出誤差最小的，例如多項式的次數。</li></ul></div></div>
+<p class="q-id">Performance evaluation#loocvProperty.inc</p>
+</article>
+<article class="question-card" id="q68">
+<div class="q-header"><span class="q-number">Question 68（第 68 題）</span><span> <span class="q-tag">名詞解釋</span></span></div>
+<div class="q-text"><p class="q-title">Stratified cross validation</p><p class="zh">分層交叉驗證</p>Explain the meaning of "stratified m-fold cross validation".<span class="zh">請說明「stratified m-fold cross validation」（分層 m 折交叉驗證）的意思。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：每一折的類別比例都盡量和整個資料集相同</div>
+<div class="explanation"><p><strong>作答範本：</strong> 把資料集分成 $m$ 折做 cross validation<span class="g">（交叉驗證）</span>時，讓<strong>每一折裡各類別的比例，都盡可能和原始資料集相同</strong>。</p>
+<p><strong>例子：</strong> 100 筆資料有 80 筆 A、20 筆 B，做 10-fold<span class="g">（10 折）</span>時，每折放 8 筆 A 和 2 筆 B。</p>
+<p><strong>為什麼需要：</strong> 避免某一折剛好沒有少數類別，讓評估結果不穩定。資料不平衡時特別重要。</p></div></div>
+<p class="q-id">Performance evaluation#stratifiedCv.inc</p>
+</article>
+<h2 class="topic" id="t13">Performance index <small>效能指標</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\text{TPR}=\text{Recall}=\dfrac{TP}{P},\quad \text{FPR}=\dfrac{FP}{N},\quad \text{FNR}=\dfrac{FN}{P},\quad \text{Precision}=\dfrac{TP}{TP+FP}$</div><p class="formula-notes">$F\text{-measure}=\dfrac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}=\dfrac{2TP}{2TP+FP+FN}$</p><p class="formula-notes">TPR<span class="g">（真陽性率）</span>就是 recall<span class="g">（召回率）</span>。FPR<span class="g">（偽陽性率）</span>和 FNR<span class="g">（偽陰性率）</span>都是越小越好。F-measure<span class="g">（F 度量）</span>是 precision<span class="g">（精確率）</span>和 recall 的調和平均。TP<span class="g">（真陽性）</span>、FP<span class="g">（偽陽性）</span>、FN<span class="g">（偽陰性）</span>、TN<span class="g">（真陰性）</span>是混淆矩陣四格的筆數。</p><p class="formula-notes">$P=TP+FN$ 是實際正類數，$N=FP+TN$ 是實際負類數。likelihood<span class="g">（可能性分數）</span>大於門檻 $\theta$ 就預測為正。</p></section>
+<article class="question-card" id="q69">
+<div class="q-header"><span class="q-number">Question 69（第 69 題）</span><span> <span class="q-tag">語音辨識錯誤率</span></span></div>
+<div class="q-text"><p class="q-title">Performance indices of ASR</p><p class="zh">語音辨識（ASR）的效能指標</p>Given the groundtruth and the prediction of an utterance returned by an ASR system shown next (with words being separated by a space):
+
+	<span class="zh">已知一句話的標準答案，以及語音辨識（ASR）系統傳回的預測結果如下（詞和詞之間用空格分開）：</span><ul>
+<li>Groundtruth: 豆腐 是 我 最 喜歡 的 食物
+
+	<span class="zh in">標準答案（Tofu 就是「豆腐」）</span></li><li>Prediction: Tofu 是 我 最 喜歡 的 師父
+
+	<span class="zh in">預測結果</span></li></ul>
+
+	Compute the following performance indices, and put your answers into the simplest form of fractions:
+
+	<span class="zh">請計算下列效能指標，答案寫成最簡分數：</span><ol type="a">
+<li>WER
+
+	<span class="zh in">詞錯誤率</span></li><li>CER
+
+	<span class="zh in">字元錯誤率</span></li><li>MER
+
+	<span class="zh in">混合錯誤率</span></li></ol>
+
+	(Please use the simplest format of fractions, such as 19/6, to express the answers.)<span class="zh">（請用最簡分數表示答案，例如 19/6。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\frac27$；(b) $\frac35$；(c) $\frac25$</div>
+<div class="explanation"><p>錯誤率 = 最小編輯距離 ÷ <strong>標準答案</strong>的單位數。三者只差在切分單位：</p>
+<div class="tbl"><table><tr><th>指標</th><th>切分單位</th><th>標準答案長度</th><th>錯誤</th><th>結果</th></tr><tr><td>WER<span class="g">（詞錯誤率）</span></td><td>都用詞</td><td>7</td><td>豆腐→Tofu（1）、食物→師父（1）</td><td>$\mathbf{\frac27}$</td></tr><tr><td>CER<span class="g">（字元錯誤率）</span></td><td>都用字元</td><td>10</td><td>豆腐→T,o,f,u（2 置換 + 2 插入 = 4）、食物→師父（2）</td><td>$\frac{6}{10}=\mathbf{\frac35}$</td></tr><tr><td>MER<span class="g">（混合錯誤率）</span></td><td>中文用字、英文用詞</td><td>10</td><td>豆,腐→Tofu（1 置換 + 1 刪除 = 2）、食物→師父（2）</td><td>$\frac{4}{10}=\mathbf{\frac25}$</td></tr></table></div></div></div>
+<p class="q-id">Performance index#asr01.inc</p>
+</article>
+<article class="question-card" id="q70">
+<div class="q-header"><span class="q-number">Question 70（第 70 題）</span><span> <span class="q-tag">語音辨識錯誤率</span></span></div>
+<div class="q-text"><p class="q-title">Performance indices of ASR</p><p class="zh">語音辨識（ASR）的效能指標</p>Given the groundtruth and the prediction of an utterance returned by an ASR system shown next (with adjacent words being separated by a space):
+
+	<span class="zh">已知一句話的標準答案，以及語音辨識（ASR）系統傳回的預測結果如下（相鄰的詞用空格分開）：</span><ul>
+<li>Groundtruth: Typhoon 不 要 來 台灣
+
+	<span class="zh in">標準答案（Typhoon 就是「颱風」）</span></li><li>Prediction: 颱風 不 要 來 臺灣
+
+	<span class="zh in">預測結果</span></li></ul>
+
+	Compute the following performance indices, and put your answers into the simplest form of fractions:
+
+	<span class="zh">請計算下列效能指標，答案寫成最簡分數：</span><ol type="a">
+<li>WER
+
+	<span class="zh in">詞錯誤率</span></li><li>CER
+
+	<span class="zh in">字元錯誤率</span></li><li>MER
+
+	<span class="zh in">混合錯誤率</span></li></ol>
+
+	(Please use the simplest format of fractions, such as 19/6, to express the answers.)<span class="zh">（請用最簡分數表示答案，例如 19/6。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\frac25$；(b) $\frac23$；(c) $\frac12$</div>
+<div class="explanation"><div class="tbl"><table><tr><th>指標</th><th>標準答案長度</th><th>錯誤</th><th>結果</th></tr><tr><td>WER<span class="g">（詞錯誤率）</span></td><td>5</td><td>Typhoon→颱風（1）、台灣→臺灣（1）</td><td>$\mathbf{\frac25}$</td></tr><tr><td>CER<span class="g">（字元錯誤率）</span></td><td>7 + 5 = 12</td><td>Typhoon→颱,風（2 置換 + 5 刪除 = 7）、台→臺（1）</td><td>$\frac{8}{12}=\mathbf{\frac23}$</td></tr><tr><td>MER<span class="g">（混合錯誤率）</span></td><td>6</td><td>Typhoon→颱,風（1 置換 + 1 插入 = 2）、台→臺（1）</td><td>$\frac36=\mathbf{\frac12}$</td></tr></table></div>
+<p><strong>陷阱：</strong> 「台」和「臺」是不同的字，要算一個錯。這三個答案和老師投影片給的答案一致。</p></div></div>
+<p class="q-id">Performance index#asr02.inc</p>
+</article>
+<article class="question-card" id="q71">
+<div class="q-header"><span class="q-number">Question 71（第 71 題）</span><span> <span class="q-tag">算出每個門檻的成本</span></span></div>
+<div class="q-text"><p class="q-title">Cost-sensitive classification</p><p class="zh">成本敏感的分類</p>Given the following dataset of 7 samples for binary classification and its result:
+
+	<span class="zh">已知下列二元分類資料集（7 筆樣本）和分類結果：</span><div class="tbl"><table>
+<tbody><tr><td>Groundtruth<span class="g"> 標準答案</span></td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1
+
+	</td></tr><tr><td>Likelihood<span class="g"> 可能性分數</span></td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9
+
+	</td></tr></tbody></table></div>
+
+	In the above table, "Groundtruth" indicates the label of each sample, where "0" is negative and "1" is positive. "Likelihood" indicates how a sample is close to "positive" (the bigger, the closer).
+
+	<span class="zh">上表中，「Groundtruth」（標準答案）是每筆樣本的標籤，「0」是負類，「1」是正類。「Likelihood」（可能性分數）表示樣本有多接近「正類」，數值越大越接近。</span><ol type="a">
+<li>Assume we have a cost function of f($\alpha$)=FPC+$\alpha$*FNC, where FPC and FNC are false positive count (number of false positve cases) and false negative count (number of false negative cases), respectively. plot the cost function with respective to $\theta$ (likelihood) when $\alpha$ is 1 and 3, respectively.
+
+	<span class="zh">假設成本函數為 f($\alpha$)=FPC+$\alpha$*FNC，其中 FPC 是偽陽性的筆數，FNC 是偽陰性的筆數。請分別畫出 $\alpha$ 為 1 和 3 時，成本函數對 $\theta$（likelihood 的門檻）的圖。</span></li><li>What is the best value of $\theta$ and the corresponding cost function when $\alpha=1$?
+
+	<span class="zh">當 $\alpha=1$ 時，最好的 $\theta$ 和對應的成本是多少？</span></li><li>What is the best value of $\theta$ and the corresponding cost function when $\alpha=3$?
+
+	<span class="zh">當 $\alpha=3$ 時，最好的 $\theta$ 和對應的成本是多少？</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(b) $8\lt\theta\lt9$（例如 8.5），成本 2；(c) $3\lt\theta\lt4$（例如 3.5），成本 3</div>
+<div class="explanation"><p>likelihood<span class="g">（可能性分數）</span>大於 $\theta$ 就預測為正。$\theta$ 只有跨過資料點時結果才會變，所以取相鄰兩點的中間來算：</p>
+<div class="tbl"><table><tr><th>$\theta$</th><th>FPC<span class="g">（偽陽性筆數）</span></th><th>FNC<span class="g">（偽陰性筆數）</span></th><th>$\alpha=1$ 的成本</th><th>$\alpha=3$ 的成本</th></tr><tr><td>2.5</td><td>4</td><td>0</td><td>4</td><td>4</td></tr><tr><td><strong>3.5</strong></td><td>3</td><td>0</td><td>3</td><td><strong>3（最小）</strong></td></tr><tr><td>4.5</td><td>3</td><td>1</td><td>4</td><td>6</td></tr><tr><td>5.5</td><td>2</td><td>1</td><td>3</td><td>5</td></tr><tr><td>6.5</td><td>2</td><td>2</td><td>4</td><td>8</td></tr><tr><td>7.5</td><td>1</td><td>2</td><td>3</td><td>7</td></tr><tr><td><strong>8.5</strong></td><td>0</td><td>2</td><td><strong>2（最小）</strong></td><td>6</td></tr><tr><td>9.5</td><td>0</td><td>3</td><td>3</td><td>9</td></tr></table></div>
+<img class=w src="assets/sol_cost.png" alt="解答圖">
+<p><strong>直覺：</strong> $\alpha$ 變大，漏抓正樣本的代價變高，所以最佳門檻往左移，寧可多抓也不要漏。</p></div></div>
+<p class="q-id">Performance index#costSensitive.inc</p>
+</article>
+<article class="question-card" id="q72">
+<div class="q-header"><span class="q-number">Question 72（第 72 題）</span><span> <span class="q-tag">端點座標</span></span></div>
+<div class="q-text"><p class="q-title">End points of ROC, DET, PRC</p><p class="zh">ROC、DET、PRC 曲線的端點</p>For a binary classification task with a dataset of $N$ negative samples and $P$ positive samples, what are the coordinates of the two end points (ordered by the X coordinates) of the following curves?
+
+	<span class="zh">在一個二元分類問題中，資料集有 $N$ 筆負樣本和 $P$ 筆正樣本。下列曲線的兩個端點座標各是多少（依 X 座標排序）？</span><ul>
+<li>ROC (y=TPR vs. x=FPR)
+
+	<span class="zh">ROC 曲線（y 是 TPR 真陽性率，x 是 FPR 偽陽性率）</span></li><li>DET (y=FNR vs. x=FPR)
+
+	<span class="zh">DET 曲線（y 是 FNR 偽陰性率，x 是 FPR 偽陽性率）</span></li><li>PRC (y=precision vs. x=recall), where the sample with the biggest likelihood is positive.
+
+	<span class="zh">PRC 曲線（y 是 precision 精確率，x 是 recall 召回率），其中 likelihood 最大的樣本是正樣本。</span></li><li>PRC (y=precision vs. x=recall), where the sample with the biggest likelihood is negative (which is rare but it could happen).
+
+	<span class="zh">PRC 曲線（y 是 precision 精確率，x 是 recall 召回率），其中 likelihood 最大的樣本是負樣本（很少見，但有可能發生）。</span></li></ul>
+
+	(Note that if an end point has 0/0 (or NaN, not a number) as its component, then it is not a legal end point since we cannot plot it. In this case, you need to adopt the next/previous non-NaN end point.)<span class="zh">（注意：如果端點的座標含有 0/0（也就是 NaN，不是數字），就不是合法的端點，因為畫不出來。這時要改用下一個或前一個不是 NaN 的點。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：見下表</div>
+<div class="explanation"><div class="tbl"><table><tr><th>曲線</th><th>左端點</th><th>右端點</th></tr><tr><td>(a) ROC<span class="g">（接收者操作特徵曲線）</span></td><td>$(0,0)$</td><td>$(1,1)$</td></tr><tr><td>(b) DET<span class="g">（偵測錯誤權衡曲線）</span></td><td>$(0,1)$</td><td>$(1,0)$</td></tr><tr><td>(c) PRC<span class="g">（精確率－召回率曲線）</span>，最高分是正樣本</td><td>$\left(\frac1P,\,1\right)$</td><td>$\left(1,\,\frac{P}{P+N}\right)$</td></tr><tr><td>(d) PRC，最高分是負樣本</td><td>$(0,0)$</td><td>$\left(1,\,\frac{P}{P+N}\right)$</td></tr></table></div>
+<ul><li><strong>ROC、DET：</strong> 門檻無限大時全部判為負，FPR<span class="g">（偽陽性率）</span> = 0、TPR<span class="g">（真陽性率）</span> = 0、FNR<span class="g">（偽陰性率）</span> = 1；門檻無限小時全部判為正，FPR = 1、TPR = 1、FNR = 0。</li><li><strong>PRC 右端點：</strong> 全部判為正，recall<span class="g">（召回率）</span> = 1，precision<span class="g">（精確率）</span> = $\frac{P}{P+N}$。</li><li><strong>PRC 左端點：</strong> 全部判為負時 precision = 0/0，不合法，所以改用「只有最高分那一筆判為正」。那一筆是正樣本時，precision = 1、recall = $\frac1P$；是負樣本時，兩者都是 0。</li></ul></div></div>
+<p class="q-id">Performance index#detEndpoint.inc</p>
+</article>
+<article class="question-card" id="q73">
+<div class="q-header"><span class="q-number">Question 73（第 73 題）</span><span> <span class="q-tag">判斷遞增遞減</span></span></div>
+<div class="q-text"><p class="q-title">Properties of ROC, DET, PRC</p><p class="zh">ROC、DET、PRC 曲線的性質</p>A single-input function $f()$ can be divided into the following 5 types:
+
+	<span class="zh">單一輸入的函數 $f()$ 可以分成下列 5 種：</span><ul>
+<li> Increasing: $x \lt y$ implies $f(x) \leq f(y)$.
+
+	<span class="zh">遞增：$x \lt y$ 時，$f(x) \leq f(y)$。</span></li><li> Decreasing: $x \lt y$ implies $f(x) \geq f(y)$.
+
+	<span class="zh">遞減：$x \lt y$ 時，$f(x) \geq f(y)$。</span></li><li> Monotonically increasing: $x \lt y$ implies $f(x) \lt f(y)$.
+
+	<span class="zh">嚴格遞增：$x \lt y$ 時，$f(x) \lt f(y)$。</span></li><li> Monotonically decreasing: $x \lt y$ implies $f(x) \gt f(y)$.
+
+	<span class="zh">嚴格遞減：$x \lt y$ 時，$f(x) \gt f(y)$。</span></li><li> None: None of the above.
+
+	<span class="zh in">都不是：不屬於以上任何一種。</span></li></ul>
+
+	Give the type of each function:
+
+	<span class="zh">請寫出下列每個函數屬於哪一種：</span><ol type="a">
+<li>FPR (false positive rate) vs. $\theta$
+
+	<span class="zh in">偽陽性率對 $\theta$</span></li><li>FNR (false negative rate) vs. $\theta$
+
+	<span class="zh in">偽陰性率對 $\theta$</span></li><li>Precision vs. $\theta$
+
+	<span class="zh in">精確率對 $\theta$</span></li><li>Recall vs. $\theta$
+
+	<span class="zh in">召回率對 $\theta$</span></li><li>DET (FNR vs. FPR)
+
+	<span class="zh in">DET 曲線（偽陰性率對偽陽性率）</span></li><li>ROC (TPR vs. FPR)
+
+	<span class="zh in">ROC 曲線（真陽性率對偽陽性率）</span></li><li>PRC (precision vs. recall)
+
+	<span class="zh in">PRC 曲線（精確率對召回率）</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) Decreasing<span class="g">（遞減）</span>；(b) Increasing<span class="g">（遞增）</span>；(c) None<span class="g">（都不是）</span>；(d) Decreasing；(e) Decreasing；(f) Increasing；(g) None</div>
+<div class="explanation"><p>注意題目的定義：Increasing 允許相等，Monotonically increasing<span class="g">（嚴格遞增）</span>是<strong>嚴格</strong>遞增。這些曲線都是階梯狀，有平的地方，所以都不是 monotonically<span class="g">（嚴格單調）</span>。</p>
+<div class="tbl"><table><tr><th>函數</th><th>答案</th><th>原因</th></tr><tr><td>(a) FPR<span class="g">（偽陽性率）</span> vs. θ</td><td><strong>Decreasing</strong>（遞減）</td><td>門檻提高，被判為正的負樣本變少</td></tr><tr><td>(b) FNR<span class="g">（偽陰性率）</span> vs. θ</td><td><strong>Increasing</strong>（遞增）</td><td>門檻提高，漏掉的正樣本變多</td></tr><tr><td>(c) Precision<span class="g">（精確率）</span> vs. θ</td><td><strong>None</strong>（都不是）</td><td>去掉的是負樣本就上升，去掉的是正樣本就下降</td></tr><tr><td>(d) Recall<span class="g">（召回率）</span> vs. θ</td><td><strong>Decreasing</strong>（遞減）</td><td>Recall = 1 − FNR</td></tr><tr><td>(e) DET<span class="g">（偵測錯誤權衡曲線）</span></td><td><strong>Decreasing</strong>（遞減）</td><td>FPR 變大（門檻降低），FNR 變小</td></tr><tr><td>(f) ROC<span class="g">（接收者操作特徵曲線）</span></td><td><strong>Increasing</strong>（遞增）</td><td>FPR 變大（門檻降低），TPR<span class="g">（真陽性率）</span>變大</td></tr><tr><td>(g) PRC<span class="g">（精確率－召回率曲線）</span></td><td><strong>None</strong>（都不是）</td><td>呈鋸齒狀，有上有下</td></tr></table></div></div></div>
+<p class="q-id">Performance index#detProperty.inc</p>
+</article>
+<article class="question-card" id="q74">
+<div class="q-header"><span class="q-number">Question 74（第 74 題）</span><span> <span class="q-tag">解讀 ROC 斜線</span></span></div>
+<div class="q-text"><p class="q-title">Properties of ROC, DET, PRC</p><p class="zh">ROC、DET、PRC 曲線的性質</p>In a ROC plot, usually the waveform is stairwise.
+
+	If you see a ROC curve with a slope (as shown next), what can you conclude?
+
+	<span class="zh">ROC 曲線通常是階梯狀的。如果你看到一條有斜線的 ROC 曲線（如下圖），可以得到什麼結論？</span><p align="center"><a href="assets/detRocPlotWithSlope01.png" target="_blank"><img alt="題目附圖" src="assets/detRocPlotWithSlope01.png"/></a></p><p class="zh">圖中文字：橫軸是偽陽性率（%），縱軸是真陽性率（%）。</p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：有正、負樣本的 likelihood<span class="g">（可能性分數）</span>完全相同（同分）</div>
+<div class="explanation"><p><strong>一般情況：</strong> 門檻每次只跨過一筆資料。跨過正樣本就往上走，跨過負樣本就往右走，所以是階梯狀。</p>
+<p><strong>斜線：</strong> 表示一次同時往上又往右，也就是<strong>同一個 likelihood 上同時有正樣本和負樣本</strong>，門檻沒辦法把它們分開。</p>
+<p><strong>讀圖：</strong> 斜線從 (20%, 33.3%) 到 (40%, 66.7%)，FPR<span class="g">（偽陽性率）</span>增加 20%、TPR<span class="g">（真陽性率）</span>增加 33.3%。從圖上的刻度推測有 5 個負樣本、3 個正樣本，所以是 1 個負樣本和 1 個正樣本同分。</p></div></div>
+<p class="q-id">Performance index#detProperty02.inc</p>
+</article>
+<article class="question-card" id="q75">
+<div class="q-header"><span class="q-number">Question 75（第 75 題）</span><span> <span class="q-tag">七項指標</span></span></div>
+<div class="q-text"><p class="q-title">PIs from confusion matrices</p><p class="zh">由混淆矩陣計算效能指標（PI）</p>Compute the following performance indices from the given confusion matrix shown next. (Your answer should be in the format of simplest fraction, such as 3/5 or 75/89.)
+
+	<span class="zh">請用下面的混淆矩陣計算下列效能指標。（答案請寫成最簡分數，例如 3/5 或 75/89。）</span><p align="center"><a href="assets/confusionMatrix.png" target="_blank"><img alt="題目附圖" src="assets/confusionMatrix.png"/></a></p>
+<ol type="a">
+<li>Accuracy (recognition rate)
+
+	<span class="zh in">準確率（辨識率）</span></li><li>True positive rate (sensitivity, hit rate, recall)
+
+	<span class="zh">真陽性率（敏感度、命中率、召回率）</span></li><li>True negative rate (specificity, selectivity)
+
+	<span class="zh in">真陰性率（特異度、選擇性）</span></li><li>False positive rate (miss rate)
+
+	<span class="zh">偽陽性率（miss rate 是漏失率，原文放在這裡應是誤植）</span></li><li>False negative rate
+
+	<span class="zh in">偽陰性率</span></li><li>Precision
+
+	<span class="zh in">精確率</span></li><li>F-measure
+
+	<span class="zh in">F 度量（精確率和召回率的調和平均）</span></li></ol><p class="zh">圖中文字：Prediction 是預測，Groundtruth 是標準答案，Positive 是正類，Negative 是負類。TP 真陽性，FN 偽陰性，FP 偽陽性，TN 真陰性。</p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：見下表</div>
+<div class="explanation"><p>$TP=30,\ FN=10,\ FP=20,\ TN=940$，所以 $P=40,\ N=960$，總數 1000。</p>
+<div class="tbl"><table><tr><th>指標</th><th>計算</th><th>答案</th></tr><tr><td>(a) Accuracy<span class="g">（準確率）</span></td><td>$\frac{30+940}{1000}$</td><td>$\mathbf{\frac{97}{100}}$</td></tr><tr><td>(b) TPR<span class="g">（真陽性率）</span> / Recall<span class="g">（召回率）</span></td><td>$\frac{30}{40}$</td><td>$\mathbf{\frac34}$</td></tr><tr><td>(c) TNR<span class="g">（真陰性率）</span></td><td>$\frac{940}{960}$</td><td>$\mathbf{\frac{47}{48}}$</td></tr><tr><td>(d) FPR<span class="g">（偽陽性率）</span></td><td>$\frac{20}{960}$</td><td>$\mathbf{\frac{1}{48}}$</td></tr><tr><td>(e) FNR<span class="g">（偽陰性率）</span></td><td>$\frac{10}{40}$</td><td>$\mathbf{\frac14}$</td></tr><tr><td>(f) Precision<span class="g">（精確率）</span></td><td>$\frac{30}{30+20}$</td><td>$\mathbf{\frac35}$</td></tr><tr><td>(g) F-measure<span class="g">（F 度量）</span></td><td>$\frac{2(30)}{2(30)+20+10}=\frac{60}{90}$</td><td>$\mathbf{\frac23}$</td></tr></table></div>
+<p class="caution">⚠ 題目把 miss rate<span class="g">（漏失率）</span>寫在 (d) 的 FPR 旁邊，這是誤植。標準定義中 miss rate 是 (e) 的 FNR。作答時以主要名稱為準。</p></div></div>
+<p class="q-id">Performance index#fromConfusionMatrix.inc</p>
+</article>
+<article class="question-card" id="q76">
+<div class="q-header"><span class="q-number">Question 76（第 76 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">Performance indices for imbalanced datasets</p><p class="zh">不平衡資料集的效能指標</p>Which of the following performance indices are more suitable for evaluating a classifier for imbalanced datasets?
+
+	<span class="zh">用不平衡資料集評估分類器時，下列哪些效能指標比較適合？</span><ol type="a">
+<li>RMSE
+
+	<span class="zh in">均方根誤差</span></li><li>auROC
+
+	<span class="zh in">ROC 曲線下面積</span></li><li>auPRC
+
+	<span class="zh in">PRC 曲線下面積</span></li><li>Accuracy
+
+	<span class="zh in">準確率</span></li><li>F-measure
+
+	<span class="zh in">F 度量</span></li><li>Coefficient of $R^2$
+
+	<span class="zh in">決定係數 $R^2$</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(b)(c)(e)</div>
+<div class="explanation"><ul><li><strong>(b) auROC<span class="g">（ROC 曲線下面積）</span>、(c) auPRC<span class="g">（PRC 曲線下面積）</span>：</strong> 看的是排序能力，全部猜多數類也拿不到高分。</li><li><strong>(e) F-measure<span class="g">（F 度量）</span>：</strong> 同時看 precision<span class="g">（精確率）</span>和 recall<span class="g">（召回率）</span>，專注在正類（少數類）。</li><li><strong>(d) Accuracy<span class="g">（準確率）</span>不適合：</strong> 正負比 1:99 時，全猜負就有 99%。</li><li><strong>(a) RMSE<span class="g">（均方根誤差）</span>、(f) $R^2$：</strong> 是迴歸用的指標，不是分類用的。</li></ul></div></div>
+<p class="q-id">Performance index#imbalancedDataset.inc</p>
+</article>
+<article class="question-card" id="q77">
+<div class="q-header"><span class="q-number">Question 77（第 77 題）</span><span> <span class="q-tag">由精確率換算召回率</span></span></div>
+<div class="q-text"><p class="q-title">Lift chart: Compute cumulated recall from binwise precision</p><p class="zh">Lift chart（增益圖）：由各組精確率計算累積召回率</p>Given the following partial lift chart with binwise precision only, compute the heights of the first 2 bin of its cumulated recall curve.
+
+	(You should put your answer in a vector format [a b] where a and b are rounded to two decimal places, such as [0.30 0.52].)
+
+	<span class="zh">下面是一張不完整的 lift chart（增益圖），只有各組的精確率。請計算累積召回率曲線前 2 組（bin）的高度。（答案請寫成向量格式 [a b]，a 和 b 四捨五入至小數點後兩位，例如 [0.30 0.52]。）</span><p align="center"><a href="assets/liftChart03question.png" target="_blank"><img alt="題目附圖" src="assets/liftChart03question.png"/></a></p><p class="zh">圖中文字：Binwise precision 是各組的精確率，Percentage 是百分比，Bin indices 是組別編號。</p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：[0.40 0.65]</div>
+<div class="explanation"><p><strong>關鍵：</strong> 每個 bin<span class="g">（組）</span>的筆數相同（設為 $m$），所以各 bin 的正樣本數和 bin precision<span class="g">（各組精確率）</span>成正比。</p>
+<p><strong>步驟 1 — 全部正樣本：</strong> $(0.80+0.50+0.30+0.25+0.15)m=2.0m$</p>
+<p><strong>步驟 2 — 累積 recall<span class="g">（召回率）</span>：</strong></p>
+<ul><li>第 1 個 bin：$\dfrac{0.80}{2.0}=\mathbf{0.40}$</li><li>前 2 個 bin：$\dfrac{0.80+0.50}{2.0}=\mathbf{0.65}$</li></ul></div></div>
+<p class="q-id">Performance index#liftChartCumulatedRecall.inc</p>
+</article>
+<article class="question-card" id="q78">
+<div class="q-header"><span class="q-number">Question 78（第 78 題）</span><span> <span class="q-tag">畫圖</span></span></div>
+<div class="q-text"><p class="q-title">Lift chart of a perfect binary classifier</p><p class="zh">完美二元分類器的 lift chart（增益圖）</p>Plot the lift chart of a perfect binary classifier when P=335 (no. of positive samples) and N=665 (no. of negative samples), with no. of bins equal to 10.
+
+	(Be sure to label the heights of each bar in bin precision and each point in the cumulated recall.)<span class="zh">當 P=335（正樣本數）、N=665（負樣本數）、分成 10 組（bin）時，請畫出完美二元分類器的 lift chart（增益圖）。（請標出每一組精確率長條的高度，以及累積召回率每一點的高度。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：bin precision<span class="g">（各組精確率）</span> = 100, 100, 100, 35, 0, …, 0（%）</div>
+<div class="explanation"><p>總共 1000 筆，每個 bin<span class="g">（組）</span> 100 筆。完美的分類器會把 335 筆正樣本全部排在最前面。</p>
+<div class="tbl"><table><tr><th>Bin</th><th>正樣本數</th><th>Bin precision</th><th>累積 recall<span class="g">（召回率）</span></th></tr><tr><td>1</td><td>100</td><td>100%</td><td>100/335 = 29.9%</td></tr><tr><td>2</td><td>100</td><td>100%</td><td>200/335 = 59.7%</td></tr><tr><td>3</td><td>100</td><td>100%</td><td>300/335 = 89.6%</td></tr><tr><td>4</td><td>35</td><td>35%</td><td>335/335 = 100%</td></tr><tr><td>5–10</td><td>0</td><td>0%</td><td>100%</td></tr></table></div>
+<img class=w src="assets/sol_lift_perfect.png" alt="解答圖"></div></div>
+<p class="q-id">Performance index#liftChartPerfect.inc</p>
+</article>
+<article class="question-card" id="q79">
+<div class="q-header"><span class="q-number">Question 79（第 79 題）</span><span> <span class="q-tag">畫圖</span></span></div>
+<div class="q-text"><p class="q-title">Lift chart of a random-guess binary classifier</p><p class="zh">隨機猜測二元分類器的 lift chart（增益圖）</p>Plot the ideal lift chart of a random-guess binary classifier, with no. of bins equal to 10, and 3N=7P where P and N are the numbers of positve and negative cases.
+
+	(Be sure to label the heights of each bar in bin precision and each point in the cumulated recall.)<span class="zh">請畫出隨機猜測的二元分類器的理想 lift chart（增益圖），分成 10 組（bin），而且 3N=7P，其中 P 和 N 是正樣本和負樣本的數量。（請標出每一組精確率長條的高度，以及累積召回率每一點的高度。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：bin precision<span class="g">（各組精確率）</span>都是 30%；累積 recall<span class="g">（召回率）</span> = 10%, 20%, …, 100%</div>
+<div class="explanation"><p><strong>步驟 1 — 正樣本比例：</strong> $3N=7P\Rightarrow N:P=7:3$，正樣本占 $\dfrac{3}{10}=30\%$。</p>
+<p><strong>步驟 2 — Bin precision：</strong> 隨機猜沒有排序能力，每個 bin<span class="g">（組）</span>的正樣本比例都和整體一樣，都是 <strong>30%</strong>。</p>
+<p><strong>步驟 3 — 累積 recall：</strong> 每個 bin 各抓到 10% 的正樣本，所以是一條直線 10%, 20%, …, 100%。</p>
+<img class=w src="assets/sol_lift_random.png" alt="解答圖"></div></div>
+<p class="q-id">Performance index#liftChartRandom.inc</p>
+</article>
+<article class="question-card" id="q80">
+<div class="q-header"><span class="q-number">Question 80（第 80 題）</span><span> <span class="q-tag">前 3 名 mAP</span></span></div>
+<div class="q-text"><p class="q-title">Mean average precision</p><p class="zh">平均精確率的平均（mAP）</p>Two query results are shown next, where "y" indicates a hit, and "n" indicates a miss.
+
+	If we express the mAP@3 of the query results as the simplest fraction p/q, then what is p+q? 
+
+	<span class="zh">下面是兩次查詢的結果，「y」表示命中，「n」表示沒有命中。如果把查詢結果的 mAP@3（只看前 3 名的 mAP）寫成最簡分數 p/q，那麼 p+q 是多少？</span><ul>
+<li>Result 1: y n y
+
+	<span class="zh in">結果 1</span></li><li>Result 2: n n y
+
+	<span class="zh in">結果 2</span></li></ul></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：19</div>
+<div class="explanation"><p>AP<span class="g">（平均精確率）</span>只在<strong>命中</strong>的位置算 precision<span class="g">（精確率）</span>，再除以命中的次數。</p>
+<p><strong>步驟 1 — Result<span class="g">（結果）</span> 1（y n y）：</strong> 第 1 位 $\frac11$、第 3 位 $\frac23$，$AP=\dfrac{1+\frac23}{2}=\dfrac56$</p>
+<p><strong>步驟 2 — Result 2（n n y）：</strong> 第 3 位 $\frac13$，$AP=\dfrac13$</p>
+<p><strong>步驟 3 — 平均：</strong> $mAP=\dfrac12\left(\dfrac56+\dfrac13\right)=\dfrac{7}{12}$，所以 $p+q=7+12=\mathbf{19}$</p></div></div>
+<p class="q-id">Performance index#mAP01.inc</p>
+</article>
+<article class="question-card" id="q81">
+<div class="q-header"><span class="q-number">Question 81（第 81 題）</span><span> <span class="q-tag">前 3 名 mAP</span></span></div>
+<div class="q-text"><p class="q-title">Mean average precision</p><p class="zh">平均精確率的平均（mAP）</p>Two query results are shown next, where "y" indicates a hit, and "n" indicates a miss.
+
+	If we express the mAP@3 of the query results as the simplest fraction p/q, then what is p+q? 
+
+	<span class="zh">下面是兩次查詢的結果，「y」表示命中，「n」表示沒有命中。如果把查詢結果的 mAP@3（只看前 3 名的 mAP）寫成最簡分數 p/q，那麼 p+q 是多少？</span><ul>
+<li>Result 1: y y n
+
+	<span class="zh in">結果 1</span></li><li>Result 2: n n y
+
+	<span class="zh in">結果 2</span></li></ul></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：5</div>
+<div class="explanation"><p><strong>步驟 1 — Result<span class="g">（結果）</span> 1（y y n）：</strong> $AP=\dfrac{\frac11+\frac22}{2}=1$</p>
+<p><strong>步驟 2 — Result 2（n n y）：</strong> $AP=\dfrac13$</p>
+<p><strong>步驟 3 — 平均：</strong> $mAP=\dfrac12\left(1+\dfrac13\right)=\dfrac23$，所以 $p+q=2+3=\mathbf{5}$</p></div></div>
+<p class="q-id">Performance index#mAP02.inc</p>
+</article>
+<article class="question-card" id="q82">
+<div class="q-header"><span class="q-number">Question 82（第 82 題）</span><span> <span class="q-tag">畫圖</span></span></div>
+<div class="q-text"><p class="q-title">PRC plots</p><p class="zh">畫 PRC（精確率－召回率曲線）</p>Given the following dataset of 7 samples for binary classification and its result:
+
+	<span class="zh">已知下列二元分類資料集（7 筆樣本）和分類結果：</span><div class="tbl"><table>
+<tbody><tr><td>Groundtruth<span class="g"> 標準答案</span></td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1
+
+	</td></tr><tr><td>Likelihood<span class="g"> 可能性分數</span></td><td>35</td><td>45</td><td>55</td><td>65</td><td>75</td><td>85</td><td>95
+
+	</td></tr></tbody></table></div>
+
+	In the above table, "Groundtruth" indicates the label of each sample, where "0" is negative and "1" is positive. "Likelihood" indicates how a sample is close to "positive" (the bigger, the closer).
+
+	<span class="zh">上表中，「Groundtruth」（標準答案）是每筆樣本的標籤，「0」是負類，「1」是正類。「Likelihood」（可能性分數）表示樣本有多接近「正類」，數值越大越接近。</span><ol type="a">
+<li>Plot two curves: precision vs. likelihood and recall vs. likelihood.
+
+	<span class="zh">畫出兩條曲線：精確率對 likelihood，以及召回率對 likelihood。</span></li><li>Plot PRC.
+
+	<span class="zh in">畫出 PRC（精確率－召回率曲線）。</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：見下表與圖</div>
+<div class="explanation"><p>正樣本 $P=3$、負樣本 $N=4$。likelihood<span class="g">（可能性分數）</span>大於 $\theta$ 就預測為正，門檻取相鄰資料的中間：</p>
+<div class="tbl"><table><tr><th>$\theta$</th><th>TP<span class="g">（真陽性）</span></th><th>FP<span class="g">（偽陽性）</span></th><th>Precision<span class="g">（精確率）</span></th><th>Recall<span class="g">（召回率）</span></th></tr><tr><td>30</td><td>3</td><td>4</td><td>3/7</td><td>1</td></tr><tr><td>40</td><td>3</td><td>3</td><td>1/2</td><td>1</td></tr><tr><td>50</td><td>3</td><td>2</td><td>3/5</td><td>1</td></tr><tr><td>60</td><td>2</td><td>2</td><td>1/2</td><td>2/3</td></tr><tr><td>70</td><td>2</td><td>1</td><td>2/3</td><td>2/3</td></tr><tr><td>80</td><td>1</td><td>1</td><td>1/2</td><td>1/3</td></tr><tr><td>90</td><td>1</td><td>0</td><td>1</td><td>1/3</td></tr><tr><td>100</td><td>0</td><td>0</td><td>0/0（不畫）</td><td>0</td></tr></table></div>
+<img src="assets/sol_prc.png" alt="解答圖">
+<p><strong>端點檢查：</strong> 最高分 95 是正樣本，所以 PRC<span class="g">（精確率－召回率曲線）</span>左端點是 $(\frac13,1)$；右端點是 $(1,\frac37)$ ✓</p></div></div>
+<p class="q-id">Performance index#prcPlot.inc</p>
+</article>
+<article class="question-card" id="q83">
+<div class="q-header"><span class="q-number">Question 83（第 83 題）</span><span> <span class="q-tag">畫圖與 auROC</span></span></div>
+<div class="q-text"><p class="q-title">DET/ROC plots</p><p class="zh">畫 DET 和 ROC 曲線</p>Given the following dataset of 7 samples for binary classification and its result:
+
+	<span class="zh">已知下列二元分類資料集（7 筆樣本）和分類結果：</span><div class="tbl"><table>
+<tbody><tr><td>Groundtruth<span class="g"> 標準答案</span></td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1
+
+	</td></tr><tr><td>Likelihood<span class="g"> 可能性分數</span></td><td>35</td><td>45</td><td>55</td><td>65</td><td>75</td><td>85</td><td>95
+
+	</td></tr></tbody></table></div>
+
+	In the above table, "Groundtruth" indicates the label of each sample, where "0" is negative and "1" is positive. "Likelihood" indicates how a sample is close to "positive" (the bigger, the closer).
+
+	<span class="zh">上表中，「Groundtruth」（標準答案）是每筆樣本的標籤，「0」是負類，「1」是正類。「Likelihood」（可能性分數）表示樣本有多接近「正類」，數值越大越接近。</span><ol type="a">
+<li>Plot two curves: FNR (false negative rate) vs. likelihood and FPR (false positive rate) vs. likelihood.
+
+	<span class="zh">畫出兩條曲線：FNR（偽陰性率）對 likelihood，以及 FPR（偽陽性率）對 likelihood。</span></li><li>Plot DET.
+
+	<span class="zh in">畫出 DET 曲線（偵測錯誤權衡曲線）。</span></li><li>Plot ROC.
+
+	<span class="zh in">畫出 ROC 曲線（接收者操作特徵曲線）。</span></li><li>What is the value of auROC (area under ROC)?
+
+	<span class="zh in">auROC（ROC 曲線下面積）的值是多少？</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(d) auROC<span class="g">（ROC 曲線下面積）</span> = $\dfrac34$ = 0.75</div>
+<div class="explanation"><div class="tbl"><table><tr><th>$\theta$</th><th>FN<span class="g">（偽陰性）</span></th><th>FP<span class="g">（偽陽性）</span></th><th>FNR<span class="g">（偽陰性率）</span></th><th>FPR<span class="g">（偽陽性率）</span></th><th>TPR<span class="g">（真陽性率）</span></th></tr><tr><td>30</td><td>0</td><td>4</td><td>0</td><td>1</td><td>1</td></tr><tr><td>40</td><td>0</td><td>3</td><td>0</td><td>3/4</td><td>1</td></tr><tr><td>50</td><td>0</td><td>2</td><td>0</td><td>1/2</td><td>1</td></tr><tr><td>60</td><td>1</td><td>2</td><td>1/3</td><td>1/2</td><td>2/3</td></tr><tr><td>70</td><td>1</td><td>1</td><td>1/3</td><td>1/4</td><td>2/3</td></tr><tr><td>80</td><td>2</td><td>1</td><td>2/3</td><td>1/4</td><td>1/3</td></tr><tr><td>90</td><td>2</td><td>0</td><td>2/3</td><td>0</td><td>1/3</td></tr><tr><td>100</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td></tr></table></div>
+<img src="assets/sol_roc.png" alt="解答圖">
+<p><strong>(d) auROC，算面積：</strong> 每一段寬 $\frac14$，由左到右的高度是 $\frac13,\frac23,1,1$：</p>
+<p>$$\frac14\left(\frac13+\frac23+1+1\right)=\frac14\times3=\mathbf{\frac34}$$</p>
+<p><strong>另一種算法：</strong> auROC 是隨機取一正一負，正樣本分數較高的機率。55 贏 2 個負樣本、75 贏 3 個、95 贏 4 個，$\dfrac{2+3+4}{3\times4}=\dfrac{9}{12}=\dfrac34$ ✓</p></div></div>
+<p class="q-id">Performance index#rocPlot.inc</p>
+</article>
+<h2 class="topic" id="t14">Random variables <small>隨機變數</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$E(aX+bY)=aE(X)+bE(Y),\qquad V(aX+bY)=a^2V(X)+b^2V(Y)+2ab\,\sigma_{XY}$</div><p class="formula-notes">$X$、$Y$ 獨立時 $\sigma_{XY}=0$。$V(X)=E(X^2)-[E(X)]^2$。</p></section>
+<article class="question-card" id="q84">
+<div class="q-header"><span class="q-number">Question 84（第 84 題）</span><span> <span class="q-tag">一顆骰子</span></span></div>
+<div class="q-text"><p class="q-title">Mean/variance of tossing a dice</p><p class="zh">擲一顆骰子的平均和變異數</p>Given a fair dice with its face value when the dice is tossed as a discrete random variable X.
+
+	<span class="zh">已知一顆公平的骰子，擲出的點數是離散隨機變數 X。</span><ol type="a">
+<li>$E(X)=\mu_X$=?
+
+	</li><li>$V(X)=\sigma_X^2$=?
+
+	</li></ol>
+
+	(Please use the simplest format of fractions, such as 19/6, to express the answers.)<span class="zh">（請用最簡分數表示答案，例如 19/6。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) $\dfrac72$；(b) $\dfrac{35}{12}$</div>
+<div class="explanation"><p><strong>(a)</strong> $E(X)=\dfrac{1+2+3+4+5+6}{6}=\dfrac{21}{6}=\mathbf{\dfrac72}$</p>
+<p><strong>(b)</strong> $E(X^2)=\dfrac{1+4+9+16+25+36}{6}=\dfrac{91}{6}$</p>
+<p>$$V(X)=\frac{91}{6}-\left(\frac72\right)^2=\frac{182-147}{12}=\mathbf{\frac{35}{12}}$$</p></div></div>
+<p class="q-id">Random variables#compute01.inc</p>
+</article>
+<article class="question-card" id="q85">
+<div class="q-header"><span class="q-number">Question 85（第 85 題）</span><span> <span class="q-tag">線性組合</span></span></div>
+<div class="q-text"><p class="q-title">Mean/variance of a linear combination of discrete variables</p><p class="zh">離散變數線性組合的平均和變異數</p>Given two fair dices with their face values when the dices are tossed as two discrete random variables $X$ and $Y$, what are $E(Z)$ and $V(Z)$ if $Z=X+2Y$?
+
+	(Please use the simplest format of fractions, such as 19/6, to express the answers.)<span class="zh">已知兩顆公平的骰子，擲出的點數是兩個離散隨機變數 $X$ 和 $Y$。如果 $Z=X+2Y$，$E(Z)$ 和 $V(Z)$ 是多少？（請用最簡分數表示答案，例如 19/6。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$E(Z)=\dfrac{21}{2}$，$V(Z)=\dfrac{175}{12}$</div>
+<div class="explanation"><p>兩顆骰子獨立，共變異數是 0：</p>
+<p>$$E(Z)=E(X)+2E(Y)=\frac72+7=\mathbf{\frac{21}{2}}$$</p>
+<p>$$V(Z)=V(X)+2^2V(Y)=5\times\frac{35}{12}=\mathbf{\frac{175}{12}}$$</p>
+<p><strong>陷阱：</strong> 變異數的係數要<strong>平方</strong>，是 4 不是 2。</p></div></div>
+<p class="q-id">Random variables#compute02.inc</p>
+</article>
+<article class="question-card" id="q86">
+<div class="q-header"><span class="q-number">Question 86（第 86 題）</span><span> <span class="q-tag">分母 n − 1</span></span></div>
+<div class="q-text"><p class="q-title">Covariance matrix of two random variables</p><p class="zh">兩個隨機變數的共變異數矩陣</p>Given two random variables $X$ and $Y$, with their sample values of $[1, 3, 2, 1, 3]$ and $[2, 4, 5, 4, 5]$, respectively, compute the covariance matrix of these two random variables. (Note that here we shall adopt the "divided by $n-1$" formula for computing covariance. And please round your answer to the second decimal place.)
+
+)<span class="zh">已知兩個隨機變數 $X$ 和 $Y$，樣本值分別是 $[1, 3, 2, 1, 3]$ 和 $[2, 4, 5, 4, 5]$。請計算這兩個隨機變數的共變異數矩陣。（注意：這裡計算共變異數要用「除以 $n-1$」的公式。答案請四捨五入至小數點後第二位。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\begin{bmatrix}1.00&0.75\\0.75&1.50\end{bmatrix}$</div>
+<div class="explanation"><p><strong>步驟 1 — 平均：</strong> $\bar X=\frac{10}{5}=2$，$\bar Y=\frac{20}{5}=4$</p>
+<p><strong>步驟 2 — 減掉平均：</strong> $X$：$[-1,1,0,-1,1]$；$Y$：$[-2,0,1,0,1]$</p>
+<p><strong>步驟 3 — 除以 $n-1=4$：</strong></p>
+<ul><li>$\sigma_X^2=\dfrac{1+1+0+1+1}{4}=1$</li><li>$\sigma_Y^2=\dfrac{4+0+1+0+1}{4}=1.5$</li><li>$\sigma_{XY}=\dfrac{2+0+0+0+1}{4}=0.75$</li></ul></div></div>
+<p class="q-id">Random variables#covMat01.inc</p>
+</article>
+<article class="question-card" id="q87">
+<div class="q-header"><span class="q-number">Question 87（第 87 題）</span><span> <span class="q-tag">三角形分布</span></span></div>
+<div class="q-text"><p class="q-title">Mean, median, and mode of a PDF</p><p class="zh">機率密度函數（PDF）的平均數、中位數和眾數</p>Given the following PDF-like histogram plot, compute its mode, median, and mean.
+
+	<span class="zh">已知下面這張類似 PDF（機率密度函數）的直方圖，請計算它的眾數、中位數和平均數。</span><p align="center"><a href="assets/meanMedianMode4pdf01.png" target="_blank"><img alt="題目附圖" src="assets/meanMedianMode4pdf01.png"/></a></p>
+
+	(You can assume $\sqrt{3}=1.732$. Please round your answer to the third decimal place if it is not an integer.)<span class="zh">（可以假設 $\sqrt{3}=1.732$。答案若不是整數，請四捨五入至小數點後第三位。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：mode<span class="g">（眾數）</span> = 2，median<span class="g">（中位數）</span> ≈ 2.536，mean<span class="g">（平均數）</span> ≈ 2.667</div>
+<div class="explanation"><p>三角形頂點是 $(0,0),(2,3),(6,0)$，總面積 $\frac12\times6\times3=9$。</p>
+<p><strong>Mode：</strong> 最高點在 $x=\mathbf2$。</p>
+<p><strong>Median：</strong> 左右面積各 4.5。左邊小三角形（0 到 2）的面積只有 3，所以中位數在右邊的斜坡上。右側斜線是 $y=\frac34(6-x)$，從 $m$ 到 6 的面積：</p>
+<p>$$\frac12(6-m)\cdot\frac34(6-m)=4.5\ \Rightarrow\ (6-m)^2=12\ \Rightarrow\ m=6-2\sqrt3=6-3.464=\mathbf{2.536}$$</p>
+<p><strong>Mean：</strong> 三角形的重心是三個頂點的平均：$\dfrac{0+2+6}{3}=\dfrac83\approx\mathbf{2.667}$</p>
+<p><strong>檢查：</strong> 右邊尾巴長（右偏），mode &lt; median &lt; mean ✓</p></div></div>
+<p class="q-id">Random variables#meanMedianMode4pdf01.inc</p>
+</article>
+<article class="question-card" id="q88">
+<div class="q-header"><span class="q-number">Question 88（第 88 題）</span><span> <span class="q-tag">梯形分布</span></span></div>
+<div class="q-text"><p class="q-title">Mean, median, and mode of a PDF</p><p class="zh">機率密度函數（PDF）的平均數、中位數和眾數</p>Given the following PDF-like histogram plot, compute its mode, median, and mean.
+
+	<span class="zh">已知下面這張類似 PDF（機率密度函數）的直方圖，請計算它的眾數、中位數和平均數。</span><p align="center"><a href="assets/meanMedianMode4pdf02.png" target="_blank"><img alt="題目附圖" src="assets/meanMedianMode4pdf02.png"/></a></p>
+
+	(Please round your answer to the fourth decimal place if it is not an integer.)<span class="zh">（答案若不是整數，請四捨五入至小數點後第四位。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：mode<span class="g">（眾數）</span>是 [4, 7] 整段，median<span class="g">（中位數）</span> = 4.5，mean<span class="g">（平均數）</span> ≈ 4.3667</div>
+<div class="explanation"><p>圖形是左邊的三角形（面積 $\frac12\times4\times3=6$）加右邊的長方形（面積 $3\times3=9$），總面積 15。</p>
+<p><strong>Mode：</strong> 高度最大的是平的那一段，$4\le x\le7$ 都是 mode，<strong>不是單一數值</strong>。</p>
+<p><strong>Median：</strong> 左右各 7.5。三角形只有 6，還差 1.5，長方形高度是 3，所以再往右 0.5：$4+0.5=\mathbf{4.5}$</p>
+<p><strong>Mean：</strong> 用兩塊的重心加權。三角形的重心在 $\frac23\times4=\frac83$，長方形在 5.5：</p>
+<p>$$\frac{6\times\frac83+9\times5.5}{15}=\frac{16+49.5}{15}=\frac{131}{30}\approx\mathbf{4.3667}$$</p></div></div>
+<p class="q-id">Random variables#meanMedianMode4pdf02.inc</p>
+</article>
+<article class="question-card" id="q89">
+<div class="q-header"><span class="q-number">Question 89（第 89 題）</span><span> <span class="q-tag">證明題</span></span></div>
+<div class="q-text"><p class="q-title">About Poisson distribution</p><p class="zh">關於卜瓦松分布</p>The Poisson distribution is described by $p(x; \lambda)=\frac{e^{-\lambda}\lambda^x}{x!}$. Prove that $\sum_{x=0}^\infty p(x; \lambda)=1$<span class="zh">卜瓦松分布可以用 $p(x; \lambda)=\frac{e^{-\lambda}\lambda^x}{x!}$ 描述。請證明 $\sum_{x=0}^\infty p(x; \lambda)=1$。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：利用 $e^\lambda=\displaystyle\sum_{x=0}^{\infty}\dfrac{\lambda^x}{x!}$</div>
+<div class="explanation"><p>$e^{-\lambda}$ 和 $x$ 無關，可以提到外面：</p>
+<p>$$\sum_{x=0}^{\infty}p(x;\lambda)=\sum_{x=0}^{\infty}\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\sum_{x=0}^{\infty}\frac{\lambda^x}{x!}$$</p>
+<p>後面的級數就是 $e^\lambda$ 的泰勒展開式，所以</p>
+<p>$$=e^{-\lambda}\cdot e^{\lambda}=1\qquad\blacksquare$$</p></div></div>
+<p class="q-id">Random variables#poisson.inc</p>
+</article>
+</main>
+<footer>題目來源：張智星老師題庫（02_數學基礎與機器學習題庫.html）</footer>
+</div>
+<script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "顯示答案與詳解" : "隱藏答案與詳解";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "隱藏答案與詳解" : "顯示答案與詳解";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "隱藏全部答案（自我測驗模式）"
+        : "顯示全部答案與詳解";
+    }
+  </script>
+</body>
+</html>

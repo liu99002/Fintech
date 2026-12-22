@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fintech（金融科技）題庫：題目與詳解</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}};</script>
+<script src="assets/mathjax.js"></script>
+<style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  
+    body { font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    .topic { font-size: 1.25rem; color: var(--primary); margin: 2.25rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary); scroll-margin-top: 1rem; }
+    .topic small { color: var(--muted); font-weight: 400; font-size: 0.95rem; }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+    .toc a { font-size: 0.86rem; color: var(--primary-light); background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.75rem; text-decoration: none; }
+    .toc a:hover { border-color: var(--primary); }
+    .toc a.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .question-card { scroll-margin-top: 1rem; }
+    .q-text > * + *, .explanation > * + * { margin-top: 0.45rem; }
+    .q-text ol, .q-text ul, .explanation ul { padding-left: 1.8rem; }
+    .q-text img, .explanation img { max-width: 100%; height: auto; }
+    .q-text img { border: 1px solid var(--border); }
+    .explanation img { display: block; margin: 0.75rem auto; border-radius: 6px; }
+    .explanation img.w { max-width: min(100%, 620px); }
+    .explanation li { margin: 0.3rem 0; }
+    .explanation mjx-container:not([display]) > svg { margin-top: 6px; }
+    .zh { display: block; color: #64748b; font-size: 0.93rem; line-height: 1.65; margin: 0.1rem 0 0.35rem; }
+    .zh.in { display: inline; margin: 0 0 0 0.45rem; }
+    .q-title + .zh { font-weight: 600; margin-top: 0; }
+    .g { color: #64748b; font-size: 0.92em; font-weight: 400; }
+    .q-title { font-weight: 700; }
+    .q-id { font-size: 0.75rem; color: var(--muted); }
+    .q-tag.warn { background: #fef3c7; color: #92400e; }
+    .caution { background: #fffbeb; border-left: 3px solid #f59e0b; padding: 0.45rem 0.8rem; border-radius: 4px; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; background: #fff; font-size: 0.92rem; }
+    td, th { border: 1px solid var(--border); padding: 0.3rem 0.6rem; }
+    th { background: #f1f5f9; text-align: left; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+    @media print { .toc, .toc-card { display: none; } table, img { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header><h1>Fintech（金融科技）題庫：題目與詳解</h1><p>44 題完整詳解 &bull; 含重點公式、逐步計算、常見陷阱</p></header>
+<section class="formula-card toc-card"><h2>使用說明</h2>
+<p class="formula-notes">題目是老師的原文，灰色字是中文譯文，<strong>譯文、答案和詳解都是 Claude 做的，不是老師的標準答案</strong>。計算題都用 Python 驗算過。</p>
+<h2 style='margin-top:1rem'>主題</h2><div class='toc'><a href="#t1">動態規劃交易（2）</a><a href="#t2">金融常識（6）</a><a href="#t3">內部報酬率（5）</a><a href="#t4">房貸（本利等額攤還）（2）</a><a href="#t5">移動平均線（4）</a><a href="#t6">投資組合最佳化（13）</a><a href="#t7">夏普率（1）</a><a href="#t8">股票（6）</a><a href="#t9">技術分析（3）</a><a href="#t10">其他（2）</a></div>
+<h2 style="margin-top:1rem">答案需留意的題目</h2><p class="formula-notes">題目有歧義、可能有不同答案，或答案會隨時間改變。</p><div class="toc"><a class="warn" href="#q3">第 3 題</a><a class="warn" href="#q7">第 7 題</a><a class="warn" href="#q22">第 22 題</a><a class="warn" href="#q23">第 23 題</a><a class="warn" href="#q32">第 32 題</a><a class="warn" href="#q44">第 44 題</a></div>
+</section>
+<div class="controls"><button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">隱藏全部答案（自我測驗模式）</button><button class="btn" onclick="window.print()">列印／存成 PDF</button></div>
+<main id="quizContainer">
+<h2 class="topic" id="t1">DP <small>動態規劃交易</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$s_1=\dfrac{c_1}{p_1},\quad s_{i+1}=\max\left(s_i,\dfrac{c_i(1-\rho)}{p_{i+1}}\right),\quad c_{i+1}=\max\left(c_i,\ s_i\,p_{i+1}(1-\rho)\right)$</div><p class="formula-notes">沒有手續費時 $\rho=0$。答案取最後一天的現金 $c_n$。</p></section>
+<article class="question-card" id="q1">
+<div class="q-header"><span class="q-number">Question 1（第 1 題）</span><span> <span class="q-tag">逐格填表</span></span></div>
+<div class="q-text"><p class="q-title">Example of DP for trading</p><p class="zh">用動態規劃做交易的例子</p>Given a price vector of [2 1 3 4 5 2], we want to use DP to find the max return, as described in the class, with the assumption that there is no transaction fee, and the initial cash is 10.
+	<span class="zh">已知股價向量為 [2 1 3 4 5 2]，請用課堂上介紹的動態規劃（DP）求最大報酬。假設沒有交易手續費，期初現金為 10。</span><ol type="a">
+<li>What is [$c_1$ $c_2$ $c_3$ $c_4$ $c_5$ $c_6$], the max. cash at each stage?
+	<span class="zh">[$c_1$ $c_2$ $c_3$ $c_4$ $c_5$ $c_6$] 是多少？也就是每一階段的最大現金。</span></li><li>What is [$s_1$ $s_2$ $s_3$ $s_4$ $s_5$ $s_6$], the max. stockholdings at each stage?
+	<span class="zh">[$s_1$ $s_2$ $s_3$ $s_4$ $s_5$ $s_6$] 是多少？也就是每一階段的最大持股數。</span></li></ol>
+	(Please give your answer in the above vector format, with a single space between elements.)<span class="zh">（答案請用上面的向量格式，元素之間空一格。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$c$ = [10 10 30 40 50 50]，$s$ = [5 10 10 10 10 25]</div>
+<div class="explanation"><p><strong>步驟 1 — 初始條件：</strong> $c_1=10$，第一天就買進可得 $s_1=10/2=5$ 股。</p>
+<p><strong>步驟 2 — 逐日遞迴：</strong> 每一格只比較「不動」和「交易」兩條路，而且用的都是<strong>前一天</strong>的值。</p>
+<div class="tbl"><table><tr><th>天</th><th>股價</th><th>$s_i=\max(s_{i-1},\ c_{i-1}/p_i)$</th><th>$c_i=\max(c_{i-1},\ s_{i-1}p_i)$</th></tr><tr><td>1</td><td>2</td><td><strong>5</strong></td><td><strong>10</strong></td></tr><tr><td>2</td><td>1</td><td>$\max(5,\ 10/1)$ = <strong>10</strong></td><td>$\max(10,\ 5\times1)$ = <strong>10</strong></td></tr><tr><td>3</td><td>3</td><td>$\max(10,\ 10/3)$ = <strong>10</strong></td><td>$\max(10,\ 10\times3)$ = <strong>30</strong></td></tr><tr><td>4</td><td>4</td><td>$\max(10,\ 30/4)$ = <strong>10</strong></td><td>$\max(30,\ 10\times4)$ = <strong>40</strong></td></tr><tr><td>5</td><td>5</td><td>$\max(10,\ 40/5)$ = <strong>10</strong></td><td>$\max(40,\ 10\times5)$ = <strong>50</strong></td></tr><tr><td>6</td><td>2</td><td>$\max(10,\ 50/2)$ = <strong>25</strong></td><td>$\max(50,\ 10\times2)$ = <strong>50</strong></td></tr></table></div>
+<p><strong>檢查：</strong> 最佳策略是第 2 天用 1 元買 10 股，第 5 天用 5 元賣掉，10 元變 50 元。</p></div></div>
+<p class="q-id">DP#dp4trading01.inc</p>
+</article>
+<article class="question-card" id="q2">
+<div class="q-header"><span class="q-number">Question 2（第 2 題）</span><span> <span class="q-tag">動態規劃三步驟</span></span></div>
+<div class="q-text"><p class="q-title">Formula of DP for trading</p><p class="zh">動態規劃交易的公式</p>As described in the class, we can use DP to solve the trading problem when all the price information is known in advance. With the same assumptions as described in the class, please use DP formulation to maximize $n$ days' return, with the rate of transaction fee equal to $\rho$ and the initial cash equal to $c_1=100$.
+	<span class="zh">如課堂所述，當所有股價都事先知道時，可以用動態規劃（DP）解決交易問題。在和課堂相同的假設下，請用 DP 的寫法讓 $n$ 天的報酬最大。交易手續費率為 $\rho$，期初現金為 $c_1=100$。</span><p align="center"><a href="assets/dp4trading.png" target="_blank"><img alt="題目附圖" src="assets/dp4trading.png"/></a></p>
+<ol type="a">
+<li>Define the optimum-value functions.
+	<span class="zh in">定義最佳值函數。</span></li><li>Construct the recurrent formulas for the optimum functions, together with the initial conditions.
+	<span class="zh">寫出最佳值函數的遞迴式，以及初始條件。</span></li><li>Specify the answer to the problem of maximum cash return.
+	<span class="zh">說明最大現金報酬這個問題的答案是什麼。</span></li></ol><p class="zh">$p_i$ 是第 $i$ 天的股價，$\rho$ 是交易手續費率。</p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：用 $s_i$、$c_i$ 兩個最佳值函數遞迴，答案是 $c_n$</div>
+<div class="explanation"><p><strong>步驟 1 — 定義最佳值函數（optimum-value functions）：</strong></p>
+<ul><li>$s_i$：第 $i$ 天能持有的最大股數（手上全是股票）</li><li>$c_i$：第 $i$ 天能持有的最大現金（手上全是現金）</li><li>$p_i$：第 $i$ 天的股價（已知）</li></ul>
+<p><strong>步驟 2 — 初始條件與遞迴式：</strong> 每次買或賣，都只剩下 $(1-\rho)$ 的金額。</p>
+<p>$$c_1=100,\qquad s_1=\frac{c_1(1-\rho)}{p_1}=\frac{100(1-\rho)}{p_1}$$</p>
+<p>$$\begin{cases}s_{i+1}=\max\left(s_i,\ \dfrac{c_i(1-\rho)}{p_{i+1}}\right)\\[2ex] c_{i+1}=\max\left(c_i,\ s_i\,p_{i+1}(1-\rho)\right)\end{cases}\qquad i=1,\dots,n-1$$</p>
+<p><strong>步驟 3 — 答案：</strong> 最大現金是 $c_n$，最大報酬率是 $\dfrac{c_n-c_1}{c_1}$。過程中記下每個 $\max$ 選了哪一邊，再從 $c_n$ 往回追（backtracking），就得到每天的買賣動作。</p></div></div>
+<p class="q-id">DP#dp4trading02.inc</p>
+</article>
+<h2 class="topic" id="t2">Financial quotient <small>金融常識</small></h2>
+<article class="question-card" id="q3">
+<div class="q-header"><span class="q-number">Question 3（第 3 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">常識題</span></span></div>
+<div class="q-text"><p class="q-title">台股上市櫃公司總數</p>整個台股上市櫃公司總共有幾 N 家，請問 N 的範圍？
+	<ol type="a">
+<li> N &lt; 500
+	</li><li> 500 &lt; N &lt; 1000
+	</li><li> 1000 &lt; N &lt; 2000
+	</li><li> 2000 &lt; N &lt; 3000
+	</li><li> 3000 &lt; N
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：(c) 1000 &lt; N &lt; 2000</div>
+<div class="explanation"><p>上市約一千多家、上櫃約八百多家，合計約 <strong>1,900 多家</strong>，落在 1000 到 2000 之間。</p>
+<p class="caution">⚠ 總數已經很接近 2000。2026 年 10 月底上市有 1,089 家（證交所月訊）；上櫃我只找到第三方網站 2026 年 3 月的 874 家。兩者相加約 1,960 家，仍選 (c)，但新掛牌持續增加，考前可以再查一次。</p></div></div>
+<p class="q-id">Financial quotient#fq01.inc</p>
+</article>
+<article class="question-card" id="q4">
+<div class="q-header"><span class="q-number">Question 4（第 4 題）</span><span> <span class="q-tag">常識題</span></span></div>
+<div class="q-text"><p class="q-title">台股每家公司的每日漲跌幅的限制</p>台股每家公司的每日漲跌幅的限制是正負百分之幾？（請寫數字即可，不加百分比）。</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：10</div>
+<div class="explanation"><p>台股一般股票每天的漲跌幅限制是前一個交易日收盤價的 <strong>±10%</strong>（2015 年 6 月起由 7% 放寬）。題目只要填數字，所以寫 10。</p></div></div>
+<p class="q-id">Financial quotient#fq02.inc</p>
+</article>
+<article class="question-card" id="q5">
+<div class="q-header"><span class="q-number">Question 5（第 5 題）</span><span> <span class="q-tag">名詞解釋</span></span></div>
+<div class="q-text"><p class="q-title">基本面名詞</p>Give the full names (in English) of the following terms.
+	<span class="zh">請寫出下列名詞的英文全名。</span><ol type="a">
+<li> EPS
+	<span class="zh in">每股盈餘</span></li><li> ROA
+	<span class="zh in">資產報酬率</span></li><li> ROE
+	<span class="zh in">股東權益報酬率</span></li><li> PER
+	<span class="zh in">本益比</span></li><li> PBR
+	<span class="zh in">股價淨值比</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：見下表</div>
+<div class="explanation"><div class="tbl"><table><tr><th>縮寫</th><th>英文全名</th><th>中文</th><th>算法</th></tr><tr><td>EPS</td><td><strong>Earnings Per Share</strong></td><td>每股盈餘</td><td>稅後淨利 ÷ 股數</td></tr><tr><td>ROA</td><td><strong>Return On Assets</strong></td><td>資產報酬率</td><td>稅後淨利 ÷ 總資產</td></tr><tr><td>ROE</td><td><strong>Return On Equity</strong></td><td>股東權益報酬率</td><td>稅後淨利 ÷ 股東權益</td></tr><tr><td>PER</td><td><strong>Price-to-Earnings Ratio</strong></td><td>本益比</td><td>股價 ÷ EPS</td></tr><tr><td>PBR</td><td><strong>Price-to-Book Ratio</strong></td><td>股價淨值比</td><td>股價 ÷ 每股淨值</td></tr></table></div></div></div>
+<p class="q-id">Financial quotient#fq03.inc</p>
+</article>
+<article class="question-card" id="q6">
+<div class="q-header"><span class="q-number">Question 6（第 6 題）</span><span> <span class="q-tag">名詞解釋</span></span></div>
+<div class="q-text"><p class="q-title">基本面名詞之二</p>Give the full names of the following terms.
+	<span class="zh">請寫出下列名詞的全名。</span><ol type="a">
+<li> PER
+	<span class="zh in">本益比</span></li><li> PBR
+	<span class="zh in">股價淨值比</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：PER<span class="g">（本益比）</span> = Price-to-Earnings Ratio；PBR<span class="g">（股價淨值比）</span> = Price-to-Book Ratio</div>
+<div class="explanation"><ul><li><strong>PER（本益比）</strong>＝股價 ÷ 每股盈餘。獲利不變時，大約幾年可以賺回股價。</li><li><strong>PBR（股價淨值比）</strong>＝股價 ÷ 每股淨值。小於 1 代表股價比帳面淨值還低。</li></ul></div></div>
+<p class="q-id">Financial quotient#fq04.inc</p>
+</article>
+<article class="question-card" id="q7">
+<div class="q-header"><span class="q-number">Question 7（第 7 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">股票殖利率</p>下列何者是對的？
+	<ol type="a">
+<li> 股票殖利率是長期存股的一項重要考慮因素。
+	</li><li> 殖利率的計算，通常包含現金配息及股票配息。
+	</li><li> 股票在除息後若無填息，則殖利率還是無法代表真正的收益。
+	</li><li> 目前銀行的定存年利率大約是 1% 左右，而台股近年來的平均殖利率可以超過 3%。 
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：(a)(b)(c)(d) 都對</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 長期存股主要靠每年領股利，殖利率是重要指標。</li><li><strong>(b) 對：</strong> 一般說「殖利率」可以同時計入現金和股票股利；只算現金的，會特別叫「<strong>現金</strong>殖利率」。</li><li><strong>(c) 對：</strong> 除息後股價會往下調整。沒有填息的話，領到的股利只是從股價裡拿出來的，沒有真的賺到。</li><li><strong>(d) 對：</strong> 出題時的情況是定存約 1%、台股平均殖利率超過 3%。</li></ul>
+<p class="caution">⚠ (b) 要看定義：很多網站的「殖利率」只算現金股利。這裡依同題庫「現金殖利率並不考慮股票股利」那一題的分法，判斷 (b) 為對。(d) 的數字會隨市場改變。</p></div></div>
+<p class="q-id">Financial quotient#fq05.inc</p>
+</article>
+<article class="question-card" id="q8">
+<div class="q-header"><span class="q-number">Question 8（第 8 題）</span><span> <span class="q-tag">名詞解釋</span></span></div>
+<div class="q-text"><p class="q-title">分析股票的四大面向</p>請問什麼是分析股票的四大面向？</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：基本面、技術面、籌碼面、消息面</div>
+<div class="explanation"><ul><li><strong>基本面：</strong> 公司的內在價值，看財報、產業動向。</li><li><strong>技術面：</strong> 歷史股價和成交量，用指標法或型態學。</li><li><strong>籌碼面：</strong> 大金主的動向，例如三大法人、大戶、關鍵內部人。</li><li><strong>消息面：</strong> 新聞、政策、市場傳聞等。</li></ul>
+<p class="caution">⚠ 課堂投影片只列<strong>三大</strong>主流：基本面、技術面、籌碼面，並把消息面併在籌碼面裡。題目問「四大」，所以把消息面獨立出來。</p></div></div>
+<p class="q-id">Financial quotient#stockAnalysisMethodfq0.inc</p>
+</article>
+<h2 class="topic" id="t3">IRR <small>內部報酬率</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\displaystyle\sum_{i=0}^{n}\frac{c_i}{(1+r)^i}=0$，解出的 $r$ 就是 IRR<span class="g">（內部報酬率）</span>；單筆投資的年化報酬率 $r=(1+R)^{1/n}-1$</div><p class="formula-notes">$R$ 是 $n$ 年的總報酬率。</p></section>
+<article class="question-card" id="q9">
+<div class="q-header"><span class="q-number">Question 9（第 9 題）</span><span> <span class="q-tag">年化報酬率</span></span></div>
+<div class="q-text"><p class="q-title">IRR comparison</p><p class="zh">內部報酬率（IRR）的比較</p>有兩個投資案如下：
+	<ol type="A">
+<li>十年後的總報酬是 100%
+	</li><li>六年後的總報酬是 55%
+	</li></ol>
+	若以年複利來計算，請回答下列問題：
+	<ol type="a">
+<li>以年化報酬率來看，何者比較好？A 或 B？
+	</li><li>若兩者年化報酬率的差距為 $n/1000$，請問 $n$ 等於多少？（請四捨五入至整數。）
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) B 比較好；(b) $n=4$</div>
+<div class="explanation"><p><strong>步驟 1 — 換算成年複利報酬率：</strong></p>
+<p>$$r_A=(1+100\%)^{1/10}-1=2^{0.1}-1=7.177\%$$</p>
+<p>$$r_B=(1+55\%)^{1/6}-1=1.55^{1/6}-1=7.578\%$$</p>
+<p><strong>步驟 2 — 比較：</strong> $r_B\gt r_A$，所以 <strong>B 比較好</strong>。</p>
+<p><strong>步驟 3 — 差距：</strong> $0.07578-0.07177=0.00400=\dfrac{4.00}{1000}$，四捨五入得 $n=\mathbf{4}$。</p></div></div>
+<p class="q-id">IRR#compare.inc</p>
+</article>
+<article class="question-card" id="q10">
+<div class="q-header"><span class="q-number">Question 10（第 10 題）</span><span> <span class="q-tag">年化報酬率</span></span></div>
+<div class="q-text"><p class="q-title">IRR comparison</p><p class="zh">內部報酬率（IRR）的比較</p>有三個投資案如下：
+	<ol type="A">
+<li> 5 年後的總報酬是 50%
+	</li><li>10 年後的總報酬是 100%
+	</li><li>15 年後的總報酬是 150%
+	</li><li>20 年後的總報酬是 200%
+	</li></ol>
+	請問哪一個投資案的績效比較好？為什麼？</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：A（5 年 50%）</div>
+<div class="explanation"><p>每一案平均每年都是「10%」，但那是單利的看法。要比較績效，必須換算成年複利：</p>
+<div class="tbl"><table><tr><th>投資案</th><th>計算</th><th>年化報酬率</th></tr><tr><td><strong>A</strong></td><td>$1.5^{1/5}-1$</td><td><strong>8.45%</strong></td></tr><tr><td>B</td><td>$2^{1/10}-1$</td><td>7.18%</td></tr><tr><td>C</td><td>$2.5^{1/15}-1$</td><td>6.30%</td></tr><tr><td>D</td><td>$3^{1/20}-1$</td><td>5.65%</td></tr></table></div>
+<p><strong>為什麼：</strong> 總報酬都是年數 × 10%。時間越長，中間能「利滾利」的機會越多，但總報酬卻只有線性成長，所以年化報酬率反而越低。A 最好。</p></div></div>
+<p class="q-id">IRR#compare02.inc</p>
+</article>
+<article class="question-card" id="q11">
+<div class="q-header"><span class="q-number">Question 11（第 11 題）</span><span> <span class="q-tag">解內部報酬率</span></span></div>
+<div class="q-text"><p class="q-title">IRR computing</p><p class="zh">計算內部報酬率（IRR）</p>Given a cash flow of $[-1000, 3200, -2400]$, with yearly payment/collection and yearly compounding. What is the corresponding IRR of this cash flow vector, assuming it is less thant 100%?<span class="zh">已知現金流為 $[-1000, 3200, -2400]$，每年收付一次，以年複利計算。假設 IRR（內部報酬率）小於 100%，這組現金流的 IRR 是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：20%</div>
+<div class="explanation"><p><strong>步驟 1 — 列式：</strong> 令 $x=1+r$，把每一筆現金流都換算到第 2 年底：</p>
+<p>$$-1000x^2+3200x-2400=0\ \Rightarrow\ x^2-3.2x+2.4=0$$</p>
+<p><strong>步驟 2 — 公式解：</strong></p>
+<p>$$x=\frac{3.2\pm\sqrt{3.2^2-4(2.4)}}{2}=\frac{3.2\pm0.8}{2}=2\ \text{或}\ 1.2$$</p>
+<p><strong>步驟 3 — 選答案：</strong> $r=100\%$ 或 $20\%$。題目說小於 100%，所以 $r=\mathbf{20\%}$。</p>
+<p><strong>觀念：</strong> 現金流的正負號變了兩次（−、+、−），所以 IRR<span class="g">（內部報酬率）</span>可能有兩個。</p></div></div>
+<p class="q-id">IRR#computing.inc</p>
+</article>
+<article class="question-card" id="q12">
+<div class="q-header"><span class="q-number">Question 12（第 12 題）</span><span> <span class="q-tag">解內部報酬率</span></span></div>
+<div class="q-text"><p class="q-title">IRR computing</p><p class="zh">計算內部報酬率（IRR）</p>Given a cash flow of $[100, -200, 96]$, with yearly payment/collection and yearly compounding. What is the corresponding IRR of this cash flow vector?<span class="zh">已知現金流為 $[100, -200, 96]$，每年收付一次，以年複利計算。這組現金流的 IRR（內部報酬率）是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$r=20\%$ 或 $-20\%$（0.2 和 −0.2）</div>
+<div class="explanation"><p><strong>步驟 1 — 列式：</strong> 令 $x=1+r$：$100x^2-200x+96=0$</p>
+<p><strong>步驟 2 — 公式解：</strong></p>
+<p>$$x=\frac{200\pm\sqrt{200^2-4(100)(96)}}{200}=\frac{200\pm\sqrt{1600}}{200}=\frac{200\pm40}{200}=1.2\ \text{或}\ 0.8$$</p>
+<p><strong>步驟 3 — 結果：</strong> $r=x-1=\mathbf{0.2}$ 或 $\mathbf{-0.2}$，兩個都讓淨現值等於 0，都是這組現金流的 IRR<span class="g">（內部報酬率）</span>。</p>
+<p><strong>驗算：</strong> $r=-0.2$ 時，$100-\dfrac{200}{0.8}+\dfrac{96}{0.64}=100-250+150=0$ ✓</p></div></div>
+<p class="q-id">IRR#computing02.inc</p>
+</article>
+<article class="question-card" id="q13">
+<div class="q-header"><span class="q-number">Question 13（第 13 題）</span><span> <span class="q-tag">由根反推</span></span></div>
+<div class="q-text"><p class="q-title">Cash flow from IRR</p><p class="zh">由 IRR 反推現金流</p>Given two potential IRRs of 0.2 and -0.5, derive the minimum (in terms of $L_1$ norm) 3-term cash flow of integers corresponding to these two IRRs.<span class="zh">已知兩個可能的 IRR 為 0.2 和 -0.5，請推導出對應這兩個 IRR、由三個整數組成的最小現金流（以 $L_1$ 範數最小為準，也就是各項絕對值的和最小）。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：[10 −17 6]（或整組變號 [−10 17 −6]）</div>
+<div class="explanation"><p><strong>步驟 1 — 由根寫出多項式：</strong> $r=0.2$ 和 $-0.5$ 對應 $x=1+r=1.2$ 和 $0.5$：</p>
+<p>$$(x-1.2)(x-0.5)=x^2-1.7x+0.6$$</p>
+<p><strong>步驟 2 — 變成整數：</strong> 現金流可以同乘任意非零常數，IRR<span class="g">（內部報酬率）</span>不變。係數 $1,\,-1.7,\,0.6$ 最小要乘 10 才會全部變整數：</p>
+<p>$$[10,\ -17,\ 6]$$</p>
+<p><strong>步驟 3 — 確認最小：</strong> $\gcd(10,17,6)=1$，不能再約分。$L_1$ norm<span class="g">（範數）</span>是 $10+17+6=33$。整組變號的 $L_1$ norm 一樣。</p>
+<p><strong>驗算：</strong> $10-\dfrac{17}{1.2}+\dfrac{6}{1.44}=0$ ✓　$10-\dfrac{17}{0.5}+\dfrac{6}{0.25}=10-34+24=0$ ✓</p></div></div>
+<p class="q-id">IRR#computing03.inc</p>
+</article>
+<h2 class="topic" id="t4">Morgage <small>房貸（本利等額攤還）</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$A=\dfrac{P\,i}{1-(1+i)^{-n}}$，$i=$ 年利率 ÷ 12，$n=$ 總月數</div><p class="formula-notes">$P$ 是貸款金額。推導：每月付款 $A$ 折現後的總和（等比級數）等於 $P$。</p></section>
+<article class="question-card" id="q14">
+<div class="q-header"><span class="q-number">Question 14（第 14 題）</span><span> <span class="q-tag">套公式</span></span></div>
+<div class="q-text"><p class="q-title">Morgage computation</p><p class="zh">房貸計算</p>假設你買了一棟房子，總價是1000萬元，沒有寬限期，房貸利率約是2%，採用本利等額攤還。若房貸期限為20年，請問每個月應付的房貸金額約為多少萬元？（請以萬元為單位，並四捨五入至整數。）</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：5（萬元）</div>
+<div class="explanation"><p><strong>步驟 1 — 參數：</strong> $P=1000$ 萬，$i=0.02/12=0.0016667$，$n=20\times12=240$</p>
+<p><strong>步驟 2 — 代入：</strong></p>
+<p>$$A=\frac{1000\times0.0016667}{1-(1.0016667)^{-240}}=5.059\ \text{萬元}\approx\mathbf{5}\ \text{萬元}$$</p>
+<p><strong>心算檢查：</strong> 不算利息每月要還 $1000/240\approx4.17$ 萬，加上利息約 5 萬，合理。</p>
+<p class="caution">⚠ 題目沒有給頭期款，所以把 1000 萬全部當成貸款金額。</p></div></div>
+<p class="q-id">Morgage#compute01.inc</p>
+</article>
+<article class="question-card" id="q15">
+<div class="q-header"><span class="q-number">Question 15（第 15 題）</span><span> <span class="q-tag">兩種期限比較</span></span></div>
+<div class="q-text"><p class="q-title">Morgage computation</p><p class="zh">房貸計算</p>假設你買了一棟房子，總價是5400萬元，沒有寬限期，房貸利率約是2%，採用本利等額攤還。若你可以選擇房貸期限為20年和30年，請問在這兩種條件下，每個月應付的房貸金額會相差多少錢？（請以萬元為單位，並四捨五入至整數。）
+	<ol type="a">
+<li>6</li><li>7</li><li>8</li><li>9</li><li>10
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(b) 7（萬元）</div>
+<div class="explanation"><p><strong>步驟 1 — 20 年（$n=240$）：</strong> $A_{20}=\dfrac{5400\times0.0016667}{1-1.0016667^{-240}}=27.318$ 萬</p>
+<p><strong>步驟 2 — 30 年（$n=360$）：</strong> $A_{30}=\dfrac{5400\times0.0016667}{1-1.0016667^{-360}}=19.959$ 萬</p>
+<p><strong>步驟 3 — 相差：</strong> $27.318-19.959=7.358\approx\mathbf{7}$ 萬元</p></div></div>
+<p class="q-id">Morgage#compute02.inc</p>
+</article>
+<h2 class="topic" id="t5">Moving average <small>移動平均線</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$n\text{MA}=$ 最近 $n$ 天（含今天）收盤價的平均</div><p class="formula-notes">MA（移動平均）是 moving average 的縮寫。週線 5、月線 20、季線 60、半年線 120、年線 240。</p></section>
+<article class="question-card" id="q16">
+<div class="q-header"><span class="q-number">Question 16（第 16 題）</span><span> <span class="q-tag">逐日計算</span></span></div>
+<div class="q-text"><p class="q-title">MA computation</p><p class="zh">移動平均（MA）的計算</p>某一檔股票在某 8 個營業日的股價為 [2 4 6 4 6 0 6 8]，請計算其對應的 4MA。（為避免出現 nan，前三天請分別使用 1MA、2MA、3MA 來進行計算。）
+	（答案請前後加入中括弧，每個數字使用半形空白分開，例如 [2 3 5 4 3 2 1 3]。）<span class="zh">4MA 是最近 4 天的移動平均，nan 是「不是數字」（沒有值）。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：[2 3 4 4 5 4 4 5]</div>
+<div class="explanation"><div class="tbl"><table><tr><th>天</th><th>用到的股價</th><th>平均</th></tr><tr><td>1</td><td>2</td><td><strong>2</strong>（1MA）</td></tr><tr><td>2</td><td>2, 4</td><td><strong>3</strong>（2MA）</td></tr><tr><td>3</td><td>2, 4, 6</td><td><strong>4</strong>（3MA）</td></tr><tr><td>4</td><td>2, 4, 6, 4</td><td>16/4 = <strong>4</strong></td></tr><tr><td>5</td><td>4, 6, 4, 6</td><td>20/4 = <strong>5</strong></td></tr><tr><td>6</td><td>6, 4, 6, 0</td><td>16/4 = <strong>4</strong></td></tr><tr><td>7</td><td>4, 6, 0, 6</td><td>16/4 = <strong>4</strong></td></tr><tr><td>8</td><td>6, 0, 6, 8</td><td>20/4 = <strong>5</strong></td></tr></table></div>
+<p><strong>快速算法：</strong> 視窗每往右一格，總和只要「加新的、減掉最舊的」。例如第 5 天：$16+6-2=20$。</p></div></div>
+<p class="q-id">Moving average#compute.inc</p>
+</article>
+<article class="question-card" id="q17">
+<div class="q-header"><span class="q-number">Question 17（第 17 題）</span><span> <span class="q-tag">觀念單選</span></span></div>
+<div class="q-text"><p class="q-title">MA computation basis</p><p class="zh">計算移動平均（MA）的依據</p>有關與均線的計算，請問是用每天的什麼價格來進行運算？來進行技術分析，下列何者是正確的敘述：
+	<ol type="a">
+<li>開盤價 
+	</li><li>收盤價 
+	</li><li>均價
+	</li><li>最高價
+	</li><li>最低價
+	</li><li>以上均可
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(b) 收盤價</div>
+<div class="explanation"><p>均線的定義就是最近 $n$ 個交易日<strong>收盤價</strong>的平均。實作時常用調整後收盤價（adj close），把配息、配股的影響扣掉。</p></div></div>
+<p class="q-id">Moving average#computeBasis.inc</p>
+</article>
+<article class="question-card" id="q18">
+<div class="q-header"><span class="q-number">Question 18（第 18 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">MA crossings</p><p class="zh">移動平均線（MA）的交叉</p>有關與均線來進行技術分析，下列何者是正確的敘述：
+	<ol type="a">
+<li>當短期均線開始跨越並大於長期均線時，是所謂「黃金交叉」。 
+	</li><li>當短期均線開始跨越並小於長期均線時，是所謂「死亡交叉」。 
+	</li><li>「黃金交叉」就一定是「買」的訊號。
+	</li><li>「死亡交叉」就一定是「賣」的訊號。
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 短期均線由下往上穿過長期均線，是<strong>黃金交叉</strong>。</li><li><strong>(b) 對：</strong> 短期均線由上往下穿過長期均線，是<strong>死亡交叉</strong>。</li><li><strong>(c)(d) 錯：</strong> 錯在「一定」。交叉只是常見的買賣<strong>參考</strong>訊號。均線是用過去的價格算的，會落後；盤整時也常出現假訊號，所以要靠回測檢驗。</li></ul></div></div>
+<p class="q-id">Moving average#crossing.inc</p>
+</article>
+<article class="question-card" id="q19">
+<div class="q-header"><span class="q-number">Question 19（第 19 題）</span><span> <span class="q-tag">定義題</span></span></div>
+<div class="q-text"><p class="q-title">MA definition</p><p class="zh">移動平均線（MA）的定義</p>在週線、月線、季線、年線的計算之中，請問用來計算平均的天數各是多少？
+	（答案請前後加入中括弧，每個數字使用半形空白分開，例如 [10 20 30 50]。）</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：[5 20 60 240]</div>
+<div class="explanation"><p>都用<strong>交易日</strong>計算，一週只有 5 天能交易：</p>
+<ul><li>週線：5 天</li><li>月線：4 週 × 5 = 20 天</li><li>季線：3 個月 × 20 = 60 天</li><li>年線：12 個月 × 20 = 240 天</li></ul></div></div>
+<p class="q-id">Moving average#define.inc</p>
+</article>
+<h2 class="topic" id="t6">Portfolio optimization <small>投資組合最佳化</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\mu=w_1\mu_1+w_2\mu_2,\qquad \sigma^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\,\rho_{12}\sigma_1\sigma_2,\qquad w_1^*=\dfrac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}$</div><p class="formula-notes">$w_1+w_2=1$，$\sigma_{12}=\rho_{12}\sigma_1\sigma_2$。這一章都假設不放空，$0\le w_1\le1$。</p></section>
+<article class="question-card" id="q20">
+<div class="q-header"><span class="q-number">Question 20（第 20 題）</span><span> <span class="q-tag">ρ = 0 綜合計算</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: No correlation</p><p class="zh">兩種資產的投資組合最佳化（PO）：不相關</p>Given two risky assets as follows:
+<span class="zh">已知兩種風險性資產如下（Asset 1 是資產 1，Asset 2 是資產 2）：</span>$$
+\left\{
+\begin{array}{l}
+\text{Asset 1: } \mu_1=0.2, \sigma_1=0.1\\
+\text{Asset 2: } \mu_2=0.3, \sigma_2=0.2\\
+\end{array}
+\right.
+$$
+And the correlation coefficient of these two assets is $\rho_{12}=\frac{\sigma_{12}}{\sigma_1\sigma_2}=0$. We want to perform portfolio optimization with investment weigthing of $w_1$ and $w_2$ for assets 1 and 2, respectively.
+	<span class="zh">這兩種資產的相關係數為 $\rho_{12}=\frac{\sigma_{12}}{\sigma_1\sigma_2}=0$。我們要做投資組合最佳化，資產 1 和資產 2 的投資權重分別是 $w_1$ 和 $w_2$。</span><ol type="a">
+<li>What are the overall $\mu$ (return) and $\sigma$ (volatility) when $w_1=0.4$ and $w_2=0.6$? (Please put your answer in the format $[\mu, \sigma]$.)
+	<span class="zh">當 $w_1=0.4$、$w_2=0.6$ 時，整體的 $\mu$（報酬）和 $\sigma$（波動度）各是多少？（答案請寫成 $[\mu, \sigma]$ 的格式。）</span></li><li>What are $[a, b, c]$ when $\sigma^2=a\mu^2+b\mu+c$? (Please put your answer in the format $[a, b, c]$.)
+	<span class="zh">當 $\sigma^2=a\mu^2+b\mu+c$ 時，$[a, b, c]$ 是多少？（答案請寫成 $[a, b, c]$ 的格式。）</span></li><li>What are the overall $\mu$, overall $\sigma$, and $w_1$ for achieving the minimum-variance portfolio? (Please put your answer in the format $[\mu, \sigma, w_1]$.)
+	<span class="zh">達到最小變異數投資組合時，整體的 $\mu$、整體的 $\sigma$ 和 $w_1$ 各是多少？（答案請寫成 $[\mu, \sigma, w_1]$ 的格式。）</span></li></ol>
+	(Please round your answer to the fourth decimal place.)<span class="zh">（答案請四捨五入至小數點後第四位。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) [0.2600, 0.1265]；(b) [5, −2.2, 0.25]；(c) [0.2200, 0.0894, 0.8000]</div>
+<div class="explanation"><p><strong>(a)</strong> 直接代入，$\rho_{12}=0$ 所以交叉項是 0：</p>
+<p>$$\mu=0.4(0.2)+0.6(0.3)=0.26$$</p>
+<p>$$\sigma=\sqrt{0.4^2(0.1)^2+0.6^2(0.2)^2}=\sqrt{0.0016+0.0144}=\sqrt{0.016}=0.1265$$</p>
+<p><strong>(b)</strong> 先把權重寫成 $\mu$ 的函數。由 $\mu=0.2w_1+0.3(1-w_1)$ 得</p>
+<p>$$w_1=\frac{0.3-\mu}{0.1}=3-10\mu,\qquad w_2=\frac{\mu-0.2}{0.1}=10\mu-2$$</p>
+<p>代入變異數：</p>
+<p>$$\sigma^2=0.01(3-10\mu)^2+0.04(10\mu-2)^2=(0.3-\mu)^2+4(\mu-0.2)^2=5\mu^2-2.2\mu+0.25$$</p>
+<p>驗算：$\mu=0.26$ 時 $5(0.0676)-0.572+0.25=0.016$ ✓ 和 (a) 一致。</p>
+<p><strong>(c)</strong> 二次函數的頂點：$\mu=\dfrac{2.2}{2\times5}=0.22$</p>
+<p>$$\sigma^2=0.25-\frac{2.2^2}{4\times5}=0.008\ \Rightarrow\ \sigma=0.0894,\qquad w_1=3-10(0.22)=0.8$$</p></div></div>
+<p class="q-id">Portfolio optimization#2asset02.inc</p>
+</article>
+<article class="question-card" id="q21">
+<div class="q-header"><span class="q-number">Question 21（第 21 題）</span><span> <span class="q-tag">特例判斷</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Efficient frontier of line</p><p class="zh">兩種資產的投資組合最佳化（PO）：效率前緣是直線</p>In PO with 2 assets, when will the efficient frontier reduce to a straight line?<span class="zh">在兩種資產的投資組合最佳化中，效率前緣什麼時候會退化成一條直線？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\rho_{12}=1$ 時是一條直線；$\rho_{12}=-1$ 時是兩段直線</div>
+<div class="explanation"><p><strong>$\rho_{12}=1$：</strong> 變異數是完全平方，$\sigma^2=(w_1\sigma_1+w_2\sigma_2)^2$，所以</p>
+<p>$$\sigma=w_1\sigma_1+w_2\sigma_2,\qquad \mu=w_1\mu_1+w_2\mu_2$$</p>
+<p>$\sigma$ 和 $\mu$ 都是 $w_1$ 的一次式，因此在 σ-μ 平面上是連接 $(\sigma_1,\mu_1)$ 和 $(\sigma_2,\mu_2)$ 的<strong>線段</strong>。</p>
+<p><strong>$\rho_{12}=-1$：</strong> $\sigma=|w_1\sigma_1-w_2\sigma_2|$，因為有絕對值，會折成<strong>兩段直線</strong>，在 $\sigma=0$ 處相接。</p>
+<img class=w src="assets/sol_ef.png" alt="解答圖"></div></div>
+<p class="q-id">Portfolio optimization#2assetEf01.inc</p>
+</article>
+<article class="question-card" id="q22">
+<div class="q-header"><span class="q-number">Question 22（第 22 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">特例判斷</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Efficient frontier of line</p><p class="zh">兩種資產的投資組合最佳化（PO）：效率前緣是直線</p>In PO with 2 assets, what value of $\rho_{12}$ will reduce the efficient frontier to a straight line? (If there are multiple answers, please sort them in ascending order and put them into a vector format [$v_1$ $v_2$ $\dots$].)<span class="zh">在兩種資產的投資組合最佳化中，$\rho_{12}$ 是什麼值時，效率前緣會退化成一條直線？（若有多個答案，請由小到大排列，並寫成向量格式 [$v_1$ $v_2$ $\dots$]。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：[−1 1]</div>
+<div class="explanation"><ul><li>$\rho_{12}=1$：$\sigma=w_1\sigma_1+w_2\sigma_2$，一條線段。</li><li>$\rho_{12}=-1$：$\sigma=|w_1\sigma_1-w_2\sigma_2|$，兩段直線，在 $\sigma=0$ 相接。</li></ul>
+<p>只有這兩個值能讓變異數變成<strong>完全平方</strong>，開根號後才是一次式。由小到大排列是 $[-1\ \ 1]$。</p>
+<p class="caution">⚠ $\rho_{12}=-1$ 嚴格說是「折成兩段的直線」。題目特別要求「多個答案時由小到大排列」，所以我判斷兩個都要寫。</p></div></div>
+<p class="q-id">Portfolio optimization#2assetEf011.inc</p>
+</article>
+<article class="question-card" id="q23">
+<div class="q-header"><span class="q-number">Question 23（第 23 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">特例判斷</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Efficient frontier of parabola</p><p class="zh">兩種資產的投資組合最佳化（PO）：效率前緣是拋物線</p>In PO with 2 assets, when will the efficient frontier reduce to a parabola?<span class="zh">在兩種資產的投資組合最佳化中，效率前緣什麼時候會退化成拋物線？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：$\sigma_1^2+\sigma_2^2-2\sigma_{12}=0$ 時</div>
+<div class="explanation"><p><strong>一般情況：</strong> 消去 $w$ 後，$\sigma^2=a\mu^2+b\mu+c$，其中</p>
+<p>$$a=\frac{\sigma_1^2+\sigma_2^2-2\sigma_{12}}{(\mu_2-\mu_1)^2}\ge0$$</p>
+<p>$a\gt0$ 時在 σ-μ 平面上是<strong>雙曲線</strong>。投影片的說法是：$\mu^2$ 的係數為 0，也就是 $\sigma_1^2+\sigma_2^2-2\sigma_{12}=0$ 時，退化成 $\sigma^2=b\mu+c$，是<strong>拋物線</strong>。</p>
+<p class="caution">⚠ 這個條件只有在 $\sigma_1=\sigma_2$ 而且 $\rho_{12}=1$ 時成立，這時 $b$ 也剛好是 0，實際圖形是垂直線 $\sigma=\sigma_1$。考試建議先寫投影片的條件，再補這一句。</p></div></div>
+<p class="q-id">Portfolio optimization#2assetEf02.inc</p>
+</article>
+<article class="question-card" id="q24">
+<div class="q-header"><span class="q-number">Question 24（第 24 題）</span><span> <span class="q-tag">特例判斷</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Zero variance</p><p class="zh">兩種資產的投資組合最佳化（PO）：變異數為零</p>In PO with 2 assets, when will the overall risk go to zero? What are the weights when this happens?<span class="zh">在兩種資產的投資組合最佳化中，整體風險什麼時候會降到零？這時的權重是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$\rho_{12}=-1$，$w_1=\dfrac{\sigma_2}{\sigma_1+\sigma_2}$，$w_2=\dfrac{\sigma_1}{\sigma_1+\sigma_2}$</div>
+<div class="explanation"><p><strong>步驟 1：</strong> $\rho_{12}=-1$ 時</p>
+<p>$$\sigma^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2-2w_1w_2\sigma_1\sigma_2=(w_1\sigma_1-w_2\sigma_2)^2$$</p>
+<p><strong>步驟 2：</strong> 令它等於 0，得 $w_1\sigma_1=w_2\sigma_2$，再配合 $w_1+w_2=1$：</p>
+<p>$$w_1=\frac{\sigma_2}{\sigma_1+\sigma_2},\qquad w_2=\frac{\sigma_1}{\sigma_1+\sigma_2}$$</p>
+<p><strong>直覺：</strong> 兩個資產完全反向，漲跌剛好互相抵消。風險大的資產要放得比較少。</p>
+<p><strong>補充：</strong> 其中一個資產本身無風險（$\sigma_i=0$）時，全部放在它身上，風險也是 0。</p></div></div>
+<p class="q-id">Portfolio optimization#2assetEf03.inc</p>
+</article>
+<article class="question-card" id="q25">
+<div class="q-header"><span class="q-number">Question 25（第 25 題）</span><span> <span class="q-tag">拉格朗日推導</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Formula for minimum variance</p><p class="zh">兩種資產的投資組合最佳化（PO）：最小變異數的公式</p>In PO with 2 assets, what are the weights for minimum-variance portfolio? Can you derive them using Largange multiplier?<span class="zh">在兩種資產的投資組合最佳化中，最小變異數投資組合的權重是多少？你能用拉格朗日乘數法推導出來嗎？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$w_1=\dfrac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}$，$w_2=\dfrac{\sigma_1^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}$</div>
+<div class="explanation"><p><strong>步驟 1 — Lagrange<span class="g">（拉格朗日乘數法）</span>函數：</strong> 最小化 $\sigma^2$，限制 $w_1+w_2=1$：</p>
+<p>$$J=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\sigma_{12}+\lambda(w_1+w_2-1)$$</p>
+<p><strong>步驟 2 — 偏微分等於 0：</strong></p>
+<p>$$\begin{cases}2w_1\sigma_1^2+2w_2\sigma_{12}+\lambda=0\\ 2w_2\sigma_2^2+2w_1\sigma_{12}+\lambda=0\\ w_1+w_2=1\end{cases}$$</p>
+<p><strong>步驟 3 — 前兩式相減消去 $\lambda$：</strong> $w_1(\sigma_1^2-\sigma_{12})=w_2(\sigma_2^2-\sigma_{12})$</p>
+<p>所以 $w_1:w_2=(\sigma_2^2-\sigma_{12}):(\sigma_1^2-\sigma_{12})$，再除以總和就是答案。</p>
+<p><strong>最小變異數：</strong> $\sigma_{\min}^2=\dfrac{\sigma_1^2\sigma_2^2-\sigma_{12}^2}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}$</p>
+<p><strong>注意：</strong> 若算出來的 $w_1$ 不在 $[0,1]$，而且不能放空，就取端點（全部放在風險小的資產）。</p></div></div>
+<p class="q-id">Portfolio optimization#2assetMinVar01.inc</p>
+</article>
+<article class="question-card" id="q26">
+<div class="q-header"><span class="q-number">Question 26（第 26 題）</span><span> <span class="q-tag">三種 ρ 的最小風險</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Minimum variance with various correlation coefficients</p><p class="zh">兩種資產的投資組合最佳化（PO）：不同相關係數下的最小變異數</p>Given two risky assets as follows:
+<span class="zh">已知兩種風險性資產如下（Asset 1 是資產 1，Asset 2 是資產 2）：</span>$$
+\left\{
+\begin{array}{l}
+\text{Asset 1: } \mu_1=0.2, \sigma_1=0.3\\
+\text{Asset 2: } \mu_2=0.3, \sigma_2=0.4\\
+\end{array}
+\right.
+$$
+Under the following conditions, what are the corresponding overall risk (standard deviation) when we achieve minimum-variance portfolio?
+(Please round your answer to the second decimal place and express it as "d.dd".)
+	<span class="zh">在下列條件下，達到最小變異數投資組合時，對應的整體風險（標準差）各是多少？（答案請四捨五入至小數點後第二位，寫成「d.dd」的格式。）</span><ol type="a">
+<li> $\rho_{12}=1$
+</li><li> $\rho_{12}=0$
+</li><li> $\rho_{12}=-1$
+</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 0.30；(b) 0.24；(c) 0.00</div>
+<div class="explanation"><ul><li><strong>(a) $\rho=1$：</strong> $\sigma=0.3w_1+0.4w_2$，是一次式，最小值在端點，全買資產 1，$\sigma=\min(0.3,0.4)=\mathbf{0.30}$。</li><li><strong>(b) $\rho=0$：</strong> $\sigma=\dfrac{\sigma_1\sigma_2}{\sqrt{\sigma_1^2+\sigma_2^2}}=\dfrac{0.3\times0.4}{\sqrt{0.09+0.16}}=\dfrac{0.12}{0.5}=\mathbf{0.24}$</li><li><strong>(c) $\rho=-1$：</strong> 可以完全抵消，$\sigma=\mathbf{0.00}$。</li></ul></div></div>
+<p class="q-id">Portfolio optimization#2assetMinVar02.inc</p>
+</article>
+<article class="question-card" id="q27">
+<div class="q-header"><span class="q-number">Question 27（第 27 題）</span><span> <span class="q-tag">三種 ρ 的權重</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Minimum variance with various correlation coefficients</p><p class="zh">兩種資產的投資組合最佳化（PO）：不同相關係數下的最小變異數</p>Given two risky assets as follows:
+<span class="zh">已知兩種風險性資產如下（Asset 1 是資產 1，Asset 2 是資產 2）：</span>$$
+\left\{
+\begin{array}{l}
+\text{Asset 1: } \mu_1=0.2, \sigma_1=0.1\\
+\text{Asset 2: } \mu_2=0.3, \sigma_2=0.2\\
+\end{array}
+\right.
+$$
+Under the following conditions, what are the corresponding weight for asset 1 when we achieve minimum-variance portfolio?
+(Please round your answer to the second decimal place and express it as "d.dd".)
+	<span class="zh">在下列條件下，達到最小變異數投資組合時，資產 1 的權重各是多少？（答案請四捨五入至小數點後第二位，寫成「d.dd」的格式。）</span><ol type="a">
+<li> $\rho_{12}=1$
+</li><li> $\rho_{12}=0$
+</li><li> $\rho_{12}=-1$
+</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 1.00；(b) 0.80；(c) 0.67</div>
+<div class="explanation"><ul><li><strong>(a) $\rho=1$：</strong> 兩者完全同向，沒有分散效果，全買風險小的資產 1，$w_1=\mathbf{1.00}$。</li><li><strong>(b) $\rho=0$：</strong> $w_1=\dfrac{\sigma_2^2}{\sigma_1^2+\sigma_2^2}=\dfrac{0.04}{0.01+0.04}=\mathbf{0.80}$</li><li><strong>(c) $\rho=-1$：</strong> $w_1=\dfrac{\sigma_2}{\sigma_1+\sigma_2}=\dfrac{0.2}{0.1+0.2}=\mathbf{0.67}$</li></ul>
+<p><strong>注意：</strong> (a) 若代一般公式會得到 $w_1=\dfrac{0.04-0.02}{0.01+0.04-0.04}=2$，超出 $[0,1]$，不放空時要取端點 1。</p></div></div>
+<p class="q-id">Portfolio optimization#2assetMinVar03.inc</p>
+</article>
+<article class="question-card" id="q28">
+<div class="q-header"><span class="q-number">Question 28（第 28 題）</span><span> <span class="q-tag">三種 ρ 的 [μ, σ]</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Minimum variance with various correlation coefficients</p><p class="zh">兩種資產的投資組合最佳化（PO）：不同相關係數下的最小變異數</p>Given two risky assets as follows:
+<span class="zh">已知兩種風險性資產如下（Asset 1 是資產 1，Asset 2 是資產 2）：</span>$$
+\left\{
+\begin{array}{l}
+\text{Asset 1: } \mu_1=0.2, \sigma_1=0.1\\
+\text{Asset 2: } \mu_2=0.3, \sigma_2=0.2\\
+\end{array}
+\right.
+$$
+Under the following conditions, what are the corresponding overall $\sigma$ and $\mu$ when we achieve minimum-variance portfolio?
+(Please put your answer in the format $[\mu, \sigma]$ and round them to the fourth decimal place.)
+	<span class="zh">在下列條件下，達到最小變異數投資組合時，整體的 $\sigma$ 和 $\mu$ 各是多少？（答案請寫成 $[\mu, \sigma]$ 的格式，並四捨五入至小數點後第四位。）</span><ol type="a">
+<li> $\rho_{12}=1$
+</li><li> $\rho_{12}=0$
+</li><li> $\rho_{12}=-1$
+</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) [0.2000, 0.1000]；(b) [0.2200, 0.0894]；(c) [0.2333, 0.0000]</div>
+<div class="explanation"><p>承上一題的權重，代入 $\mu=0.2w_1+0.3w_2$：</p>
+<div class="tbl"><table><tr><th></th><th>$w_1$</th><th>$\mu$</th><th>$\sigma$</th></tr><tr><td>(a) $\rho=1$</td><td>1</td><td>0.2</td><td>0.1</td></tr><tr><td>(b) $\rho=0$</td><td>0.8</td><td>$0.8(0.2)+0.2(0.3)=0.22$</td><td>$\sqrt{0.64(0.01)+0.04(0.04)}=\sqrt{0.008}=0.0894$</td></tr><tr><td>(c) $\rho=-1$</td><td>2/3</td><td>$\frac23(0.2)+\frac13(0.3)=0.2333$</td><td>$\left|\frac23(0.1)-\frac13(0.2)\right|=0$</td></tr></table></div>
+<p class="caution">⚠ 題目文字寫「$\sigma$ and $\mu$」（$\sigma$ 和 $\mu$），但指定的格式是 $[\mu,\sigma]$，要照格式把 $\mu$ 放前面。</p></div></div>
+<p class="q-id">Portfolio optimization#2assetMinVar04.inc</p>
+</article>
+<article class="question-card" id="q29">
+<div class="q-header"><span class="q-number">Question 29（第 29 題）</span><span> <span class="q-tag">一般 ρ 的最小變異組合</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Computation for minimum variance</p><p class="zh">兩種資產的投資組合最佳化（PO）：最小變異數的計算</p>Given two risky assets as follows:
+<span class="zh">已知兩種風險性資產如下（Asset 1 是資產 1，Asset 2 是資產 2）：</span>$$
+\left\{
+\begin{array}{l}
+\text{Asset 1: } \mu_1=0.2, \sigma_1=0.1\\
+\text{Asset 2: } \mu_2=0.3, \sigma_2=0.2\\
+\end{array}
+\right.
+$$
+And the correlation coefficient of these two assets is $\rho_{12}=\frac{\sigma_{12}}{\sigma_1\sigma_2}=0.2$.
+What are the weights at minimum-variance portfolio? What are the corresponding $\mu$ and $\sigma$?<span class="zh">這兩種資產的相關係數為 $\rho_{12}=\frac{\sigma_{12}}{\sigma_1\sigma_2}=0.2$。最小變異數投資組合的權重是多少？對應的 $\mu$ 和 $\sigma$ 又是多少？</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$w_1=\frac67\approx0.8571$，$w_2=\frac17\approx0.1429$；$\mu\approx0.2143$，$\sigma\approx0.0956$</div>
+<div class="explanation"><p><strong>步驟 1 — 共變異數：</strong> $\sigma_{12}=0.2\times0.1\times0.2=0.004$</p>
+<p><strong>步驟 2 — 權重：</strong></p>
+<p>$$w_1=\frac{0.04-0.004}{0.01+0.04-2(0.004)}=\frac{0.036}{0.042}=\frac67,\qquad w_2=\frac17$$</p>
+<p><strong>步驟 3 — 報酬：</strong> $\mu=\frac67(0.2)+\frac17(0.3)=0.2143$</p>
+<p><strong>步驟 4 — 風險：</strong></p>
+<p>$$\sigma^2=\frac{\sigma_1^2\sigma_2^2-\sigma_{12}^2}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}=\frac{0.0004-0.000016}{0.042}=0.009143\ \Rightarrow\ \sigma=0.0956$$</p></div></div>
+<p class="q-id">Portfolio optimization#2assetMinVar05.inc</p>
+</article>
+<article class="question-card" id="q30">
+<div class="q-header"><span class="q-number">Question 30（第 30 題）</span><span> <span class="q-tag">效率前緣的斜率</span></span></div>
+<div class="q-text"><p class="q-title">PO with 2 assets: Slopes at various conditions</p><p class="zh">兩種資產的投資組合最佳化（PO）：不同條件下的斜率</p>Given two risky assets as follows:
+<span class="zh">已知兩種風險性資產如下（Asset 1 是資產 1，Asset 2 是資產 2）：</span>$$
+\left\{
+\begin{array}{l}
+\text{Asset 1: } \mu_1=0.2, \sigma_1=0.15\\
+\text{Asset 2: } \mu_2=0.3, \sigma_2=0.25\\
+\end{array}
+\right.
+$$
+Under the following conditions, what are the slopes of the corresponding efficient frontiers?
+(Please round your answer to the second decimal place and express it as "d.dd".)
+	<span class="zh">在下列條件下，對應的效率前緣斜率各是多少？（答案請四捨五入至小數點後第二位，寫成「d.dd」的格式。）</span><ol type="a">
+<li> $\rho_{12}=1$
+</li><li> $\rho_{12}=-1$
+</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a) 1.00；(b) 0.25（下半段是 −0.25）</div>
+<div class="explanation"><p>橫軸是 $\sigma$、縱軸是 $\mu$，斜率是 $\Delta\mu/\Delta\sigma$。</p>
+<p><strong>(a) $\rho=1$：</strong> 連接 $(0.15,0.2)$ 和 $(0.25,0.3)$ 的線段：</p>
+<p>$$\frac{0.3-0.2}{0.25-0.15}=\mathbf{1.00}$$</p>
+<p><strong>(b) $\rho=-1$：</strong> 先求零風險點：$w_1=\dfrac{0.25}{0.15+0.25}=0.625$，$\mu=0.625(0.2)+0.375(0.3)=0.2375$</p>
+<ul><li>上半段，從 $(0,0.2375)$ 到 $(0.25,0.3)$：$\dfrac{0.0625}{0.25}=\mathbf{0.25}$</li><li>下半段，從 $(0,0.2375)$ 到 $(0.15,0.2)$：$\dfrac{-0.0375}{0.15}=-0.25$</li></ul>
+<p>真正的<strong>效率前緣</strong>只有上半段（同樣風險、報酬較高），所以斜率答 0.25。</p>
+<img class=w src="assets/sol_ef.png" alt="解答圖"></div></div>
+<p class="q-id">Portfolio optimization#2assetSlope01.inc</p>
+</article>
+<article class="question-card" id="q31">
+<div class="q-header"><span class="q-number">Question 31（第 31 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">Objective functions in portfolio optimization</p><p class="zh">投資組合最佳化的目標函數</p>In general, for $n$ assets, we can combine them to the overall return $\mu$ and risk $\sigma$:
+<span class="zh">一般來說，有 $n$ 種資產時，可以把它們合併成整體的報酬 $\mu$ 和風險 $\sigma$：</span>$$
+\left\{
+\begin{array}{rcl}
+\mu &amp;=&amp; \boldsymbol{\mu}^T \mathbf{w}\\
+\sigma^2 &amp;=&amp; \mathbf{w}^T \Sigma \mathbf{w}
+\end{array}
+\right.
+$$
+where $\mathbf{w}=[w_1, \dots, w_n]^T$, $\boldsymbol{\mu}=[\mu_1, \dots, \mu_n]^T$, and $\Sigma$ is the covariance matrix of these $n$ assets.
+What are the objective functions (with suitable constraints) that are commonly used in portfolio optimization?
+	<span class="zh">其中 $\mathbf{w}=[w_1, \dots, w_n]^T$，$\boldsymbol{\mu}=[\mu_1, \dots, \mu_n]^T$，$\Sigma$ 是這 $n$ 種資產的共變異數矩陣。投資組合最佳化常用的目標函數（搭配適當的限制條件）有哪些？</span><ol type="a">
+<li>$\min_{\mathbf{w}} \mathbf{w}^T \Sigma \mathbf{w}$
+</li><li>$\max_{\mathbf{w}} \boldsymbol{\mu}^T \mathbf{w}$
+</li><li>$\min_{\mathbf{w}} \mu^2+\sigma^2$
+</li><li>$\max_{\mathbf{w}} \frac{\mu-\mu_0}{\sigma}$
+</li><li>$\max_{\mathbf{w}} \mu-\beta \sigma$, where $\beta&gt;0$
+<span class="zh">$\max_{\mathbf{w}} \mu-\beta \sigma$，其中 $\beta\gt0$</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)(d)(e)</div>
+<div class="explanation"><p>原則是 $\mu$ 越大越好、$\sigma$ 越小越好，而且都要加上 $\mathbf 1^T\mathbf w=1$。</p>
+<ul><li><strong>(a) 對：</strong> 最小化風險，通常再固定報酬 $\boldsymbol\mu^T\mathbf w=\mu_0$。</li><li><strong>(b) 對：</strong> 最大化報酬，必須固定風險 $\mathbf w^T\Sigma\mathbf w=\sigma_0^2$。</li><li><strong>(c) 錯：</strong> 最小化 $\mu^2+\sigma^2$ 會把報酬也壓低，方向相反。</li><li><strong>(d) 對：</strong> 最大化夏普率（$\mu_0$ 是無風險報酬率）。</li><li><strong>(e) 對：</strong> 最大化「報酬減掉風險的懲罰」，$\beta$ 越大越保守。</li></ul></div></div>
+<p class="q-id">Portfolio optimization#ObjFcn01.inc</p>
+</article>
+<article class="question-card" id="q32">
+<div class="q-header"><span class="q-number">Question 32（第 32 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">判斷題</span></span></div>
+<div class="q-text"><p class="q-title">Most unlikely users of PO</p><p class="zh">最不可能使用投資組合最佳化（PO）的人</p>下列哪一種人最不可能用到投資組合最佳化（portfolia optimization）？
+<ol type="a">
+<li>基金經理人
+</li><li>自營商的操盤手
+</li><li>70 歲的退休老人
+</li><li>剛踏入職場的新鮮人
+</li><li>投資上億的上市公司老闆
+</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：(b) 自營商的操盤手</div>
+<div class="explanation"><p>投資組合最佳化是用在<strong>長期持有</strong>的資產配置：用 $\mu$、$\sigma$ 決定比例，定期再平衡。老師在課堂上也說，這裡講的是長期持有，不是當沖。</p>
+<p>自營商的操盤手做的是<strong>短線進出</strong>，看的是即時價格，所以最用不到。基金經理人、退休老人、新鮮人、上市公司老闆都有長期資產要配置。</p>
+<p class="caution">⚠ 這題沒有官方答案，投影片也沒有講，是我依「長期持有」這個前提推論的。若出題者是從「有沒有錢可以配置」來想，答案可能是 (d) 剛踏入職場的新鮮人。</p></div></div>
+<p class="q-id">Portfolio optimization#unlikelyUser.inc</p>
+</article>
+<h2 class="topic" id="t7">Sharpe ratio <small>夏普率</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$SR_y=\dfrac{\mu_d-\mu_{y0}/252}{\sigma_d}\times\sqrt{252}$</div><p class="formula-notes">$SR_y$ 是年化的 Sharpe ratio（夏普率）。$\mu_d$、$\sigma_d$ 是每日報酬率的平均和標準差（分母 $n-1$），$\mu_{y0}$ 是年無風險報酬率，一年 252 個交易日。</p></section>
+<article class="question-card" id="q33">
+<div class="q-header"><span class="q-number">Question 33（第 33 題）</span><span> <span class="q-tag">由股價計算</span></span></div>
+<div class="q-text"><p class="q-title">Sharpe ratio computation</p><p class="zh">計算 Sharpe ratio（夏普率）</p>有一支股票過去 5 天的股價為 [5 6 7 6 8]。若無風險的年報酬率為 1%，請根據這些資料來計算（以年為主的）Sharpe ratio。
+	（假設標準差的計算公式為 $\sigma=\sqrt{\frac{\Sigma_{i=1}^n (x_i-\mu)^2}{n-1}}$，並請將答案四捨五入至小數點以下三位。）<span class="zh">Sharpe ratio：夏普率</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：10.975</div>
+<div class="explanation"><p><strong>步驟 1 — 每日報酬率（5 個股價 → 4 個報酬）：</strong></p>
+<p>$$r=\left[\tfrac{6-5}{5},\ \tfrac{7-6}{6},\ \tfrac{6-7}{7},\ \tfrac{8-6}{6}\right]=[0.2,\ 0.1667,\ -0.1429,\ 0.3333]$$</p>
+<p><strong>步驟 2 — 平均與標準差（$n=4$，分母 $n-1=3$）：</strong> $\mu_d=0.13929$，$\sigma_d=0.20141$</p>
+<p><strong>步驟 3 — 每日夏普率：</strong></p>
+<p>$$SR_d=\frac{0.13929-0.01/252}{0.20141}=0.69136$$</p>
+<p><strong>步驟 4 — 年化：</strong> $SR_y=0.69136\times\sqrt{252}=\mathbf{10.975}$</p>
+<p><strong>常見錯誤：</strong> 分母用 $n$ 而不是 $n-1$；忘了乘 $\sqrt{252}$；把 1% 直接減，沒有先除以 252。</p></div></div>
+<p class="q-id">Sharpe ratio#compute.inc</p>
+</article>
+<h2 class="topic" id="t8">Stock <small>股票</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$\text{除權息後股價}=\dfrac{\text{原股價}-\text{現金股利}}{1+\text{股票股利}/10}$</div><p class="formula-notes">股票面額 10 元，所以「配 1 元股票股利」就是每股配 0.1 股。</p></section>
+<article class="question-card" id="q34">
+<div class="q-header"><span class="q-number">Question 34（第 34 題）</span><span> <span class="q-tag">除權息</span></span></div>
+<div class="q-text"><p class="q-title">Stock divident</p><p class="zh">股票股利</p>某一支股票的股價為 103 元，今年配發 5 元現金股利和 4 元股票股利，請問除權息後股價為多少元？（請四捨五入至整數。）</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：70 元</div>
+<div class="explanation"><p>配 4 元股票股利，1 股變成 $1+0.4=1.4$ 股：</p>
+<p>$$\frac{103-5}{1+0.4}=\frac{98}{1.4}=\mathbf{70}$$</p>
+<p><strong>想法：</strong> 除權息前後，股東手上的總價值不變：1.4 股 × 70 元 + 5 元現金 = 103 元。</p></div></div>
+<p class="q-id">Stock#divident.inc</p>
+</article>
+<article class="question-card" id="q35">
+<div class="q-header"><span class="q-number">Question 35（第 35 題）</span><span> <span class="q-tag">除權息</span></span></div>
+<div class="q-text"><p class="q-title">Stock divident</p><p class="zh">股票股利</p>某一支股票的股價為 100 元，今年配發 4 元現金股利和 2 元股票股利，請問除權息後股價為多少元？（請四捨五入至整數。）</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：80 元</div>
+<div class="explanation"><p>$$\frac{100-4}{1+0.2}=\frac{96}{1.2}=\mathbf{80}$$</p>
+<p><strong>驗算：</strong> $1.2\times80+4=100$ ✓</p></div></div>
+<p class="q-id">Stock#divident02.inc</p>
+</article>
+<article class="question-card" id="q36">
+<div class="q-header"><span class="q-number">Question 36（第 36 題）</span><span> <span class="q-tag">除權息</span></span></div>
+<div class="q-text"><p class="q-title">除權除息後的股票價格</p>某家公司現在股價為 81 元，若今年現金股利 4 元，股票股利 1 元，請問在除權除息後，股價應該是幾元？</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：70 元</div>
+<div class="explanation"><p>$$\frac{81-4}{1+0.1}=\frac{77}{1.1}=\mathbf{70}$$</p>
+<p><strong>驗算：</strong> $1.1\times70+4=81$ ✓</p></div></div>
+<p class="q-id">Stock#divident03.inc</p>
+</article>
+<article class="question-card" id="q37">
+<div class="q-header"><span class="q-number">Question 37（第 37 題）</span><span> <span class="q-tag">八項指標</span></span></div>
+<div class="q-text"><p class="q-title">公司基本面評價指標</p>某家公司A的今年財務情況如下：
+	<ul>
+<li>共發行10萬股，今年股價80元
+	</li><li>公司資產共1000萬元，但包含銀行貸款200萬元，所以公司淨值（股東權益）為800萬元
+	</li><li>今年稅後淨利為100萬元，發放現金股利4元
+	</li></ul>
+	請計算下列數值：
+	<ol type="a">
+<li> 資本額或股本（答案是整數，以萬元為單位，例如「90萬」）
+	</li><li> 市值（答案是整數，以萬元為單位，例如「200萬」）
+	</li><li> EPS (earnings per share)（以元為單位，四捨五入至小數點後第一位，例如「11.2」）
+	<span class="zh">earnings per share：每股盈餘</span></li><li> 資產報酬率 (ROA, return on assets)（以百分比為單位，四捨五入至小數點後第一位，例如「11.5%」）
+	<span class="zh">return on assets：資產報酬率</span></li><li> 股東權益報酬率 (ROE, return on equity)（以百分比為單位，四捨五入至小數點後第一位，例如「13.5%」）
+	<span class="zh">return on equity：股東權益報酬率</span></li><li> 本益比 (PER, price-earnings ratio)（四捨五入至小數點後第一位，例如「3.5」）
+	<span class="zh">price-earnings ratio：本益比</span></li><li> 股價淨值比 (PBR, price-book ratio)（四捨五入至小數點後第一位，例如「2.5」）
+	<span class="zh">price-book ratio：股價淨值比</span></li><li> 現金殖利率 (Yield)（以百分比為單位，四捨五入至小數點後第一位，例如「8.5%」）
+	<span class="zh in">Yield：殖利率</span></li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：見下表</div>
+<div class="explanation"><div class="tbl"><table><tr><th>指標</th><th>計算</th><th>答案</th></tr><tr><td>資本額（股本）</td><td>10 萬股 × 面額 10 元</td><td><strong>100萬</strong></td></tr><tr><td>市值</td><td>10 萬股 × 股價 80 元</td><td><strong>800萬</strong></td></tr><tr><td>EPS<span class="g">（每股盈餘）</span></td><td>100 萬 ÷ 10 萬股</td><td><strong>10.0</strong> 元</td></tr><tr><td>ROA<span class="g">（資產報酬率）</span></td><td>100 萬 ÷ 總資產 1000 萬</td><td><strong>10.0%</strong></td></tr><tr><td>ROE<span class="g">（股東權益報酬率）</span></td><td>100 萬 ÷ 股東權益 800 萬</td><td><strong>12.5%</strong></td></tr><tr><td>PER<span class="g">（本益比）</span></td><td>80 ÷ 10</td><td><strong>8.0</strong></td></tr><tr><td>PBR<span class="g">（股價淨值比）</span></td><td>每股淨值 = 800 萬 ÷ 10 萬 = 80；80 ÷ 80</td><td><strong>1.0</strong></td></tr><tr><td>現金殖利率</td><td>4 ÷ 80</td><td><strong>5.0%</strong></td></tr></table></div>
+<p><strong>兩個陷阱：</strong> 股本用<strong>面額 10 元</strong>，不是股價；ROA 用總資產（含貸款），ROE 用扣掉負債後的淨值。</p></div></div>
+<p class="q-id">Stock#fundamentalIndex.inc</p>
+</article>
+<article class="question-card" id="q38">
+<div class="q-header"><span class="q-number">Question 38（第 38 題）</span><span> <span class="q-tag">觀念單選</span></span></div>
+<div class="q-text"><p class="q-title">Stock's IRR</p><p class="zh">股票的內部報酬率（IRR）</p>若要計算股票的年化報酬率，有兩種方式：
+	<ol type="A">
+<li>用最後的資本利得+總股息配發，與最初的總投資額去算
+	</li><li>用還原股價計算報酬率
+	</li></ol>
+	請問以下敘述何者正確？
+	<ol type="a">
+<li>A 的算法較準確
+	</li><li>B 的算法較準確
+	</li><li>A 和 B 的算法都可以得到正確的結果
+	</li><li>兩者皆不夠準確
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(b) B 的算法較準確</div>
+<div class="explanation"><ul><li><strong>A 不夠準確：</strong> 只把總股息加到最後一起算，沒有考慮股息是<strong>哪一年</strong>拿到的，也忽略股息再投入的收益。現金流的時間點會影響 IRR<span class="g">（內部報酬率）</span>。</li><li><strong>B 較準確：</strong> 還原股價（adjusted price）已把每次除權息的影響調整回去，等於假設股利都再投入，直接用頭尾兩個價格就能算年化報酬率。</li></ul></div></div>
+<p class="q-id">Stock#irr.inc</p>
+</article>
+<article class="question-card" id="q39">
+<div class="q-header"><span class="q-number">Question 39（第 39 題）</span><span> <span class="q-tag">觀念多選</span></span></div>
+<div class="q-text"><p class="q-title">Stock's ARR & CDY</p><p class="zh">股票的年化報酬率（ARR）和現金殖利率（CDY）</p>有關於股票的年化報酬率（annualized rate of return）和現金殖利率（cash divident yield），請問下列敘述何者正確？
+	<ol type="a">
+<li>現金殖利率不考慮資本的獲利或虧損
+	</li><li>殖利率的前提假設是：你的資本投進去就沒有要拿回來了，因此你只考慮未來每年可以拿回多少
+	</li><li>若要精準計算，年化報酬率是一個比較精確的投資評估標準
+	</li><li>現金殖利率並不考慮股票股利
+	</li></ol></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(a)(b)(c)(d) 都對</div>
+<div class="explanation"><ul><li><strong>(a) 對：</strong> 現金殖利率 = 現金股利 ÷ 股價，完全沒有用到買賣價差。</li><li><strong>(b) 對：</strong> 只看每年領多少、不看本金能不能拿回來，等於假設本金一直放著。</li><li><strong>(c) 對：</strong> 年化報酬率把股利、資本利得和時間點都算進去，比較精確。</li><li><strong>(d) 對：</strong> 名稱就是「現金」殖利率，不含股票股利。</li></ul></div></div>
+<p class="q-id">Stock#irrVsCdy.inc</p>
+</article>
+<h2 class="topic" id="t9">Technical analysis <small>技術分析</small></h2>
+<section class="formula-card"><h2>重點公式</h2><div class="formula-box">$RSI=\dfrac{\text{漲幅總和}}{\text{漲幅總和}+\text{跌幅總和}}\times100$</div><p class="formula-notes">RSI（相對強弱指標）：$N$ 個股價只有 $N-1$ 個漲跌；跌幅取正值。</p></section>
+<article class="question-card" id="q40">
+<div class="q-header"><span class="q-number">Question 40（第 40 題）</span><span> <span class="q-tag">日 K → 週 K</span></span></div>
+<div class="q-text"><p class="q-title">Aggregate daily candlestick charts to a weekly one</p><p class="zh">把日 K 線圖合併成週 K 線圖</p>Given daily candlestick charts of 5 days as shown next (open, high, low, close):
+	<span class="zh">已知 5 天的日 K 線圖資料如下（開盤、最高、最低、收盤）：</span><ol>
+<li>(15, 20, 11, 17)
+	</li><li>(18, 21, 10, 16)
+	</li><li>(17, 19, 15, 17)
+	</li><li>(17, 22, 11, 18)
+	</li><li>(19, 23, 14, 19)
+	</li></ol>
+	What is the (open, high, low, close) of the corresponding daily candlestick chart?<span class="zh">對應的日 K 線圖（開盤、最高、最低、收盤）是多少？（原文寫 daily，依標題應該是「週」K 線圖。）</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：(15, 23, 10, 19)</div>
+<div class="explanation"><div class="tbl"><table><tr><th>週 K</th><th>取法</th><th>結果</th></tr><tr><td>開盤</td><td><strong>第一天</strong>的開盤</td><td><strong>15</strong></td></tr><tr><td>最高</td><td>五天最高的最大值 $\max(20,21,19,22,23)$</td><td><strong>23</strong></td></tr><tr><td>最低</td><td>五天最低的最小值 $\min(11,10,15,11,14)$</td><td><strong>10</strong></td></tr><tr><td>收盤</td><td><strong>最後一天</strong>的收盤</td><td><strong>19</strong></td></tr></table></div>
+<p>收盤 19 高於開盤 15，在台股的習慣是紅 K。</p>
+<p class="caution">⚠ 題目最後一句寫「corresponding daily candlestick chart<span class="g">（對應的日 K 線圖）</span>」，從標題看應該是 weekly<span class="g">（每週）</span>的筆誤。</p></div></div>
+<p class="q-id">Technical analysis#candlestickChart.inc</p>
+</article>
+<article class="question-card" id="q41">
+<div class="q-header"><span class="q-number">Question 41（第 41 題）</span><span> <span class="q-tag">套公式</span></span></div>
+<div class="q-text"><p class="q-title">RSI computation</p><p class="zh">計算 RSI（相對強弱指標）</p>有一支股票過去 9 天的股價為 [3 1 4 3 4 5 3 6 13]，請根據這 9 天的資料來計算 RSI。
+	（答案介於0和100之間，請四捨五入至整數，且無須加百分比符號，例如 68。）<span class="zh">RSI：相對強弱指標</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：75</div>
+<div class="explanation"><p><strong>步驟 1 — 每日漲跌（9 個股價 → 8 個漲跌）：</strong> $-2,\ +3,\ -1,\ +1,\ +1,\ -2,\ +3,\ +7$</p>
+<p><strong>步驟 2 — 加總：</strong> 漲幅 $3+1+1+3+7=15$；跌幅 $2+1+2=5$</p>
+<p><strong>步驟 3 — 代入：</strong> $RSI=\dfrac{15}{15+5}\times100=\mathbf{75}$</p>
+<p>RSI<span class="g">（相對強弱指標）</span>高於 70，依一般規則屬於超買。</p></div></div>
+<p class="q-id">Technical analysis#rsiCompute.inc</p>
+</article>
+<article class="question-card" id="q42">
+<div class="q-header"><span class="q-number">Question 42（第 42 題）</span><span> <span class="q-tag">名詞解釋</span></span></div>
+<div class="q-text"><p class="q-title">Types of technical analysis</p><p class="zh">技術分析的類型</p>請問在技術面分析方面，最常用到的兩類方法是什麼？
+	（請將答案以全形頓號分開，例如「方法一、方法二」，但不加引號。）</div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：指標法、型態學</div>
+<div class="explanation"><ul><li><strong>指標法：</strong> 用股價或成交量算出技術指標（均線、RSI<span class="g">（相對強弱指標）</span>、KD<span class="g">（隨機指標）</span>、MACD<span class="g">（平滑異同移動平均線）</span>……），再依數值決定買賣。</li><li><strong>型態學：</strong> 辨識股價圖的特定圖形（頭肩頂、頭肩底、旗形……）來決定買賣點。</li></ul>
+<p>老師說這題只要寫出兩個名稱就算對，不用解釋。</p></div></div>
+<p class="q-id">Technical analysis#type.inc</p>
+</article>
+<h2 class="topic" id="t10">ZZZ (No topic) <small>其他</small></h2>
+<article class="question-card" id="q43">
+<div class="q-header"><span class="q-number">Question 43（第 43 題）</span><span> <span class="q-tag">幾何題</span></span></div>
+<div class="q-text"><p class="q-title">Problem of geometry</p><p class="zh">幾何問題</p><img alt="題目附圖" src="assets/areaProblem.jpg"/><p class="zh">圖中文字：正方形裡有三個面積相同的彩色三角形，求藍線的長度。</p></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">正確答案：$4\sqrt3\approx6.93$</div>
+<div class="explanation"><p><strong>步驟 1 — 設座標：</strong> 正方形邊長 $s$，左下角是原點。藍線從 $(0,4)$ 到 $(s,s)$，藍線上的頂點是 $(p,q)$。三個三角形的面積：</p>
+<ul><li>綠色：$\frac12 s(s-4)$（底是上邊 $s$，高是 $s-4$）</li><li>紫色：$\frac12\cdot4\cdot p=2p$（底是左邊的 4，高是 $p$）</li><li>橘色：$\frac12 s(s-p)$（底是右邊 $s$，高是 $s-p$）</li></ul>
+<p><strong>步驟 2 — 紫色 = 橘色：</strong> $4p=s(s-p)\ \Rightarrow\ p=\dfrac{s^2}{s+4}$</p>
+<p><strong>步驟 3 — 綠色 = 紫色：</strong> $s(s-4)=4p=\dfrac{4s^2}{s+4}\ \Rightarrow\ (s-4)(s+4)=4s\ \Rightarrow\ s^2=4s+16$</p>
+<p><strong>步驟 4 — 藍線長度：</strong></p>
+<p>$$L^2=s^2+(s-4)^2=2s^2-8s+16=2(4s+16)-8s+16=48\ \Rightarrow\ L=\sqrt{48}=\mathbf{4\sqrt3}$$</p>
+<p>不必真的解出 $s$，$s$ 會自己消掉（$s=2+2\sqrt5\approx6.47$，三個三角形的面積都是 8）。</p></div></div>
+<p class="q-id">areaProblem.inc</p>
+</article>
+<article class="question-card" id="q44">
+<div class="q-header"><span class="q-number">Question 44（第 44 題）</span><span><span class="q-tag warn">⚠ 答案需留意</span> <span class="q-tag">沒有答案</span></span></div>
+<div class="q-text"><p class="q-title">In-house check</p><p class="zh">課堂點名題</p>Answer to this question will be given in the class.<span class="zh">這一題的答案會在課堂上公布。</span></div>
+<button class="toggle-single" onclick="toggleSingle(this)">隱藏答案與詳解</button>
+<div class="solution-box"><div class="answer-badge">參考答案：無法作答（答案由老師在課堂上公布）</div>
+<div class="explanation"><p>題目只寫「Answer to this question will be given in the class<span class="g">（這一題的答案會在課堂上公布）</span>」，沒有任何題目內容。這是確認學生有沒有到教室的題目，要當場聽老師說答案。</p>
+<p class="caution">⚠ 我沒有這題的答案，請考試時留意老師現場說的內容。</p></div></div>
+<p class="q-id">inHouseCheck.inc</p>
+</article>
+</main>
+<footer>題目來源：張智星老師題庫（01_Fintech題庫.html）</footer>
+</div>
+<script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "顯示答案與詳解" : "隱藏答案與詳解";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "隱藏答案與詳解" : "顯示答案與詳解";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "隱藏全部答案（自我測驗模式）"
+        : "顯示全部答案與詳解";
+    }
+  </script>
+</body>
+</html>
