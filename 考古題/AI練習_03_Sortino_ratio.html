@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sortino Ratio Calculation — English Practice Questions &amp; Solutions</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sortino Ratio Calculation — Practice Questions &amp; Solutions</h1>
+      <p>10 Quantitative Finance Problems Covering Target Downside Deviation, Minimum Acceptable Return (MAR), Annualization &amp; Sharpe Comparison</p>
+    </header>
+
+    <section class="formula-card">
+      <h2>Core Formula &amp; Industry Convention</h2>
+      <div class="formula-box">
+        <strong>Sortino Ratio</strong> = (R<sub>p</sub> &minus; MAR) &divide; &sigma;<sub>d</sub>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>&sigma;<sub>d</sub></strong> = &radic;[ (1 / N) &times; &Sigma; min(0, R<sub>i</sub> &minus; MAR)<sup>2</sup> ]
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Annualized Sortino</strong> = Monthly Sortino &times; &radic;12
+      </div>
+      <p class="formula-notes">
+        <strong>Note:</strong> Introduced by Frank A. Sortino, the Sortino ratio modifies the Sharpe ratio by penalizing only downside volatility falling below the <strong>Minimum Acceptable Return (MAR)</strong>. Under standard industry convention, target downside deviation (&sigma;<sub>d</sub>) divides the sum of squared downside shortfalls by the <strong>total number of observations (N)</strong> across the entire sample period (periods with R<sub>i</sub> &ge; MAR contribute 0 to the numerator).
+      </p>
+    </section>
+
+    <div class="controls">
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">Hide All Answers (Self-Test Mode)</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main id="quizContainer">
+      <!-- Question 1 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 1</span>
+          <span class="q-tag">Direct Formula Application</span>
+        </div>
+        <p class="q-text">
+          An actively managed equity fund delivers an annualized return of 14.0% over an evaluation period in which the Minimum Acceptable Return (MAR) is 2.0%. If the fund's annualized downside deviation is 8.0%, what is its Sortino ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 1.50</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Excess Return above MAR:</strong><br />
+            Excess Return = R<sub>p</sub> &minus; MAR = 14.0% &minus; 2.0% = <strong>12.0%</strong>.</p>
+            <p><strong>Step 2 — Divide by Downside Deviation:</strong><br />
+            Sortino Ratio = 12.0% &divide; 8.0% = <strong>1.50</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 2 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 2</span>
+          <span class="q-tag">Computing Downside Deviation (MAR = 0%)</span>
+        </div>
+        <p class="q-text">
+          A portfolio records annual returns of +12%, &minus;6%, +15%, &minus;8%, and +7% over five consecutive years. Using a Minimum Acceptable Return (MAR) of 0% and dividing by total observations (<em>N</em> = 5) for target downside deviation, what is the portfolio's Sortino ratio (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.89</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Mean Annual Return (R<sub>p</sub>):</strong><br />
+            R<sub>p</sub> = (12% &minus; 6% + 15% &minus; 8% + 7%) &divide; 5 = 20% &divide; 5 = <strong>4.0%</strong>.</p>
+            <p><strong>Step 2 — Calculate Target Downside Deviation (&sigma;<sub>d</sub>):</strong><br />
+            Only negative deviations below MAR = 0% contribute: &minus;6% (Year 2) and &minus;8% (Year 4).<br />
+            &sigma;<sub>d</sub> = &radic;[ (0<sup>2</sup> + (&minus;6%)<sup>2</sup> + 0<sup>2</sup> + (&minus;8%)<sup>2</sup> + 0<sup>2</sup>) &divide; 5 ] = &radic;[ (36 + 64) &divide; 5 ]% = &radic;20% &approx; <strong>4.472%</strong>.</p>
+            <p><strong>Step 3 — Compute Sortino Ratio:</strong><br />
+            Sortino Ratio = (4.0% &minus; 0%) &divide; 4.472% &approx; <strong>0.89</strong> (exact: 0.8944).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 3 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 3</span>
+          <span class="q-tag">Non-Zero Hurdle Rate (MAR &gt; 0%)</span>
+        </div>
+        <p class="q-text">
+          A fixed-income strategy posts four quarterly returns of +8%, +1%, &minus;4%, and +11%. If the quarterly Minimum Acceptable Return (MAR) is set at +2.0%, what is the strategy's quarterly Sortino ratio using total observations (<em>N</em> = 4) for downside deviation (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.66</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Mean Quarterly Return (R<sub>p</sub>):</strong><br />
+            R<sub>p</sub> = (8% + 1% &minus; 4% + 11%) &divide; 4 = 16% &divide; 4 = <strong>4.0%</strong>.</p>
+            <p><strong>Step 2 — Identify Downside Shortfalls Relative to MAR = 2.0%:</strong><br />
+            Note that Q2's return of +1% is positive, yet falls 1% below the 2.0% MAR:<br />
+            &bull; Q1 (+8%): min(0, 8% &minus; 2%) = 0%<br />
+            &bull; Q2 (+1%): min(0, 1% &minus; 2%) = <strong>&minus;1%</strong><br />
+            &bull; Q3 (&minus;4%): min(0, &minus;4% &minus; 2%) = <strong>&minus;6%</strong><br />
+            &bull; Q4 (+11%): min(0, 11% &minus; 2%) = 0%</p>
+            <p><strong>Step 3 — Calculate Downside Deviation &amp; Sortino Ratio:</strong><br />
+            &sigma;<sub>d</sub> = &radic;[ (0<sup>2</sup> + (&minus;1%)<sup>2</sup> + (&minus;6%)<sup>2</sup> + 0<sup>2</sup>) &divide; 4 ] = &radic;(37 &divide; 4)% = &radic;9.25% &approx; <strong>3.041%</strong>.<br />
+            Sortino Ratio = (4.0% &minus; 2.0%) &divide; 3.041% = 2.0% &divide; 3.041% &approx; <strong>0.66</strong> (exact: 0.6576).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 4 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 4</span>
+          <span class="q-tag">Sharpe Ratio vs. Sortino Ratio</span>
+        </div>
+        <p class="q-text">
+          A quantitative fund achieves an annualized return of 16.0% when both the risk-free rate and the Minimum Acceptable Return (MAR) equal 4.0%. The fund's total return standard deviation is 15.0%, while its downside deviation is 6.0%. By how much does the fund's Sortino ratio exceed its Sharpe ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 1.20</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Sharpe Ratio (penalizes total volatility):</strong><br />
+            Sharpe Ratio = (16.0% &minus; 4.0%) &divide; 15.0% = 12.0% &divide; 15.0% = <strong>0.80</strong>.</p>
+            <p><strong>Step 2 — Calculate Sortino Ratio (penalizes downside volatility only):</strong><br />
+            Sortino Ratio = (16.0% &minus; 4.0%) &divide; 6.0% = 12.0% &divide; 6.0% = <strong>2.00</strong>.</p>
+            <p><strong>Step 3 — Compute Difference:</strong><br />
+            2.00 &minus; 0.80 = <strong>1.20</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 5 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 5</span>
+          <span class="q-tag">Annualizing Monthly Sortino Ratio</span>
+        </div>
+        <p class="q-text">
+          Over a 36-month period, a global macro fund generates an average monthly return of 1.10% against a monthly Minimum Acceptable Return (MAR) of 0.30%, with a monthly downside deviation of 1.60%. What is the fund's <strong>annualized</strong> Sortino ratio (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 1.73</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Monthly Sortino Ratio:</strong><br />
+            Monthly Sortino Ratio = (1.10% &minus; 0.30%) &divide; 1.60% = 0.80% &divide; 1.60% = <strong>0.50</strong>.</p>
+            <p><strong>Step 2 — Annualize Using &radic;12 Scaling:</strong><br />
+            Annualized Sortino Ratio = 0.50 &times; &radic;12 &approx; 0.50 &times; 3.4641 = <strong>1.73</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 6 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 6</span>
+          <span class="q-tag">Solving for Target Return</span>
+        </div>
+        <p class="q-text">
+          An institutional investor requires an annualized Sortino ratio of 1.75 relative to a Minimum Acceptable Return (MAR) of 3.5%. If a candidate portfolio exhibits an annualized downside deviation of 6.0%, what minimum annualized return must it deliver?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 14.00%</div>
+          <div class="explanation">
+            <p>Rearranging the Sortino ratio formula for R<sub>p</sub>:<br />
+            R<sub>p</sub> = MAR + (Target Sortino Ratio &times; &sigma;<sub>d</sub>)<br />
+            R<sub>p</sub> = 3.5% + (1.75 &times; 6.0%) = 3.5% + 10.5% = <strong>14.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 7 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 7</span>
+          <span class="q-tag">Solving for Downside Deviation</span>
+        </div>
+        <p class="q-text">
+          A growth equity portfolio generates an annualized return of 15.6% when the Minimum Acceptable Return (MAR) is 3.6%. If the portfolio manager targets a Sortino ratio of 1.60, what is the maximum annualized downside deviation the portfolio can incur?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 7.50%</div>
+          <div class="explanation">
+            <p>Rearranging the Sortino ratio formula for &sigma;<sub>d</sub>:<br />
+            &sigma;<sub>d</sub> = (R<sub>p</sub> &minus; MAR) &divide; Target Sortino Ratio<br />
+            &sigma;<sub>d</sub> = (15.6% &minus; 3.6%) &divide; 1.60 = 12.0% &divide; 1.60 = <strong>7.50%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 8 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 8</span>
+          <span class="q-tag">Return Skewness &amp; Fund Comparison</span>
+        </div>
+        <p class="q-text">
+          Fund X and Fund Y both record an annualized return of 13.0%, a total standard deviation of 10.0%, and a Sharpe ratio of 1.00 (given R<sub>f</sub> = MAR = 3.0%). However, Fund X exhibits positive skewness with a downside deviation of 5.0%, whereas Fund Y exhibits negative skewness with a downside deviation of 12.5%. What is the difference between Fund X's Sortino ratio and Fund Y's Sortino ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 1.20</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Fund X Sortino Ratio:</strong><br />
+            (13.0% &minus; 3.0%) &divide; 5.0% = 10.0% &divide; 5.0% = <strong>2.00</strong>.</p>
+            <p><strong>Step 2 — Fund Y Sortino Ratio:</strong><br />
+            (13.0% &minus; 3.0%) &divide; 12.5% = 10.0% &divide; 12.5% = <strong>0.80</strong>.</p>
+            <p><strong>Step 3 — Difference:</strong><br />
+            2.00 &minus; 0.80 = <strong>1.20</strong> (illustrating why Sortino distinguishes asymmetric return distributions that look identical under the Sharpe ratio).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 9 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 9</span>
+          <span class="q-tag">Underperforming MAR</span>
+        </div>
+        <p class="q-text">
+          During a challenging market cycle, a multi-asset fund posts an annualized return of &minus;2.5% while the Minimum Acceptable Return (risk-free benchmark) is 3.5%. If the fund's annualized downside deviation is 12.0%, what is its Sortino ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: &minus;0.50</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Excess Return above MAR:</strong><br />
+            R<sub>p</sub> &minus; MAR = &minus;2.5% &minus; 3.5% = <strong>&minus;6.0%</strong>.</p>
+            <p><strong>Step 2 — Compute Sortino Ratio:</strong><br />
+            Sortino Ratio = &minus;6.0% &divide; 12.0% = <strong>&minus;0.50</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 10 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 10</span>
+          <span class="q-tag">Complete 6-Month Sample Calculation</span>
+        </div>
+        <p class="q-text">
+          Over six consecutive months, an event-driven strategy records monthly returns of +5%, &minus;3%, +4%, &minus;1%, +8%, and &minus;1%. Given a monthly Minimum Acceptable Return (MAR) of +1.0% and using total observations (<em>N</em> = 6) for downside deviation, what is the strategy's monthly Sortino ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.50</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Mean Monthly Return (R<sub>p</sub>):</strong><br />
+            R<sub>p</sub> = (5% &minus; 3% + 4% &minus; 1% + 8% &minus; 1%) &divide; 6 = 12% &divide; 6 = <strong>2.0%</strong>.</p>
+            <p><strong>Step 2 — Compute Downside Deviations Below MAR = 1.0%:</strong><br />
+            &bull; Month 1 (+5%): 0%<br />
+            &bull; Month 2 (&minus;3%): &minus;3% &minus; 1% = <strong>&minus;4%</strong><br />
+            &bull; Month 3 (+4%): 0%<br />
+            &bull; Month 4 (&minus;1%): &minus;1% &minus; 1% = <strong>&minus;2%</strong><br />
+            &bull; Month 5 (+8%): 0%<br />
+            &bull; Month 6 (&minus;1%): &minus;1% &minus; 1% = <strong>&minus;2%</strong></p>
+            <p><strong>Step 3 — Calculate Target Downside Deviation (&sigma;<sub>d</sub>):</strong><br />
+            &sigma;<sub>d</sub> = &radic;[ (0<sup>2</sup> + (&minus;4%)<sup>2</sup> + 0<sup>2</sup> + (&minus;2%)<sup>2</sup> + 0<sup>2</sup> + (&minus;2%)<sup>2</sup>) &divide; 6 ] = &radic;[ (16 + 4 + 4) &divide; 6 ]% = &radic;4% = <strong>2.0%</strong>.</p>
+            <p><strong>Step 4 — Compute Monthly Sortino Ratio:</strong><br />
+            Monthly Sortino Ratio = (2.0% &minus; 1.0%) &divide; 2.0% = 1.0% &divide; 2.0% = <strong>0.50</strong>.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Sortino Ratio Study Sheet &bull; Generated for Quantitative Finance Practice
+    </footer>
+  </div>
+
+  <script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show Answer & Explanation" : "Hide Answer & Explanation";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "Hide Answer & Explanation" : "Show Answer & Explanation";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "Hide All Answers (Self-Test Mode)"
+        : "Show All Answers & Explanations";
+    }
+  </script>
+</body>
+</html>

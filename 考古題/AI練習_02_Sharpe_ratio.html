@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharpe Ratio Calculation — English Practice Questions &amp; Solutions</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sharpe Ratio Calculation — Practice Questions &amp; Solutions</h1>
+      <p>10 Quantitative Finance Problems Covering Excess Return Volatility, Time-Varying Risk-Free Rates, Annualization, Leverage Invariance &amp; Portfolio Diversification</p>
+    </header>
+
+    <section class="formula-card">
+      <h2>Core Formula &amp; Industry Convention</h2>
+      <div class="formula-box">
+        <strong>Sharpe Ratio</strong> = (R<sub>p</sub> &minus; R<sub>f</sub>) &divide; &sigma;<sub>p</sub>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Ex-Post Sharpe</strong> = d&#772; &divide; s<sub>d</sub>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Annualized Sharpe</strong> = Monthly Sharpe &times; &radic;12
+      </div>
+      <p class="formula-notes">
+        <strong>Note:</strong> Introduced by William F. Sharpe (1966; revised 1994), the Sharpe ratio measures excess return per unit of total volatility. When the risk-free rate varies across periods, ex-post Sharpe is computed using the sample mean (<em>d&#772;</em>) and sample standard deviation (<em>s<sub>d</sub></em>, dividing by <em>N &minus; 1</em>) of period-by-period excess returns <em>d<sub>t</sub> = R<sub>p,t</sub> &minus; R<sub>f,t</sub></em>.
+      </p>
+    </section>
+
+    <div class="controls">
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">Hide All Answers (Self-Test Mode)</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main id="quizContainer">
+      <!-- Question 1 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 1</span>
+          <span class="q-tag">Direct Formula Application</span>
+        </div>
+        <p class="q-text">
+          A large-cap equity mutual fund generates an annualized return of 15.0% over a period in which the risk-free rate is 3.0%. If the fund's annualized return standard deviation is 16.0%, what is its Sharpe ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.75</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Excess Return:</strong><br />
+            Excess Return = R<sub>p</sub> &minus; R<sub>f</sub> = 15.0% &minus; 3.0% = <strong>12.0%</strong>.</p>
+            <p><strong>Step 2 — Divide by Total Standard Deviation:</strong><br />
+            Sharpe Ratio = 12.0% &divide; 16.0% = <strong>0.75</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 2 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 2</span>
+          <span class="q-tag">Sample Standard Deviation from Returns</span>
+        </div>
+        <p class="q-text">
+          Over five consecutive years, a balanced portfolio records annual returns of +14%, &minus;4%, +10%, +6%, and +4%, while the annual risk-free rate remains constant at 2.0%. Using the sample standard deviation (dividing by <em>N &minus; 1</em> = 4), what is the portfolio's Sharpe ratio (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.59</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Arithmetic Mean Return (R<sub>p</sub>):</strong><br />
+            R<sub>p</sub> = (14% &minus; 4% + 10% + 6% + 4%) &divide; 5 = 30% &divide; 5 = <strong>6.0%</strong>.</p>
+            <p><strong>Step 2 — Calculate Sample Standard Deviation (&sigma;<sub>p</sub>):</strong><br />
+            Deviations from the 6.0% mean: +8%, &minus;10%, +4%, 0%, &minus;2%.<br />
+            Sum of squared deviations = 8<sup>2</sup> + (&minus;10)<sup>2</sup> + 4<sup>2</sup> + 0<sup>2</sup> + (&minus;2)<sup>2</sup> = 64 + 100 + 16 + 0 + 4 = 184.<br />
+            Sample variance = 184 &divide; (5 &minus; 1) = 46 &rarr; &sigma;<sub>p</sub> = &radic;46% &approx; <strong>6.782%</strong>.</p>
+            <p><strong>Step 3 — Compute Sharpe Ratio:</strong><br />
+            Sharpe Ratio = (6.0% &minus; 2.0%) &divide; 6.782% = 4.0% &divide; 6.782% &approx; <strong>0.59</strong> (exact: 0.5898).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 3 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 3</span>
+          <span class="q-tag">Time-Varying Risk-Free Rate</span>
+        </div>
+        <p class="q-text">
+          Across four consecutive quarters, a portfolio records returns of +6%, +2%, +10%, and +2%, while the corresponding quarterly Treasury-bill rates are +1%, +2%, +2%, and +3%. Using the sample standard deviation (<em>N &minus; 1</em> = 3) of period-by-period excess returns, what is the portfolio's quarterly ex-post Sharpe ratio (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.71</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Period-by-Period Excess Returns (d<sub>t</sub> = R<sub>p,t</sub> &minus; R<sub>f,t</sub>):</strong><br />
+            &bull; Q1: 6% &minus; 1% = <strong>+5%</strong><br />
+            &bull; Q2: 2% &minus; 2% = <strong>0%</strong><br />
+            &bull; Q3: 10% &minus; 2% = <strong>+8%</strong><br />
+            &bull; Q4: 2% &minus; 3% = <strong>&minus;1%</strong></p>
+            <p><strong>Step 2 — Calculate Mean &amp; Sample Standard Deviation of Excess Returns:</strong><br />
+            Mean excess return (d&#772;) = (5% + 0% + 8% &minus; 1%) &divide; 4 = 12% &divide; 4 = <strong>3.0%</strong>.<br />
+            Deviations from 3.0%: +2%, &minus;3%, +5%, &minus;4%.<br />
+            Sample variance = (2<sup>2</sup> + (&minus;3)<sup>2</sup> + 5<sup>2</sup> + (&minus;4)<sup>2</sup>) &divide; 3 = (4 + 9 + 25 + 16) &divide; 3 = 54 &divide; 3 = 18.<br />
+            s<sub>d</sub> = &radic;18% &approx; <strong>4.243%</strong>.</p>
+            <p><strong>Step 3 — Compute Ex-Post Sharpe Ratio:</strong><br />
+            Sharpe Ratio = 3.0% &divide; 4.243% = 1 &divide; &radic;2 &approx; <strong>0.71</strong> (exact: 0.7071).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 4 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 4</span>
+          <span class="q-tag">Annualizing Monthly Sharpe Ratio</span>
+        </div>
+        <p class="q-text">
+          Over a 36-month evaluation period, an equity long-short hedge fund achieves an average monthly return of 1.25% when the monthly risk-free rate is 0.25%. If the fund's monthly return standard deviation is 2.50%, what is its <strong>annualized</strong> Sharpe ratio (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 1.39</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Monthly Sharpe Ratio:</strong><br />
+            Monthly Sharpe Ratio = (1.25% &minus; 0.25%) &divide; 2.50% = 1.00% &divide; 2.50% = <strong>0.40</strong>.</p>
+            <p><strong>Step 2 — Annualize Using &radic;12 Scaling:</strong><br />
+            Annualized Sharpe Ratio = 0.40 &times; &radic;12 &approx; 0.40 &times; 3.4641 = <strong>1.39</strong> (exact: 1.3856).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 5 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 5</span>
+          <span class="q-tag">Leverage Invariance on the CAL</span>
+        </div>
+        <p class="q-text">
+          A diversified risky portfolio <em>P</em> has an expected annual return of 13.0% and a standard deviation of 20.0%, while the risk-free borrowing and lending rate is 3.0%. An investor constructs a leveraged portfolio <em>C</em> by investing 150% of their capital in portfolio <em>P</em> (borrowing 50% at the risk-free rate). What is the Sharpe ratio of the leveraged portfolio <em>C</em>?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.50</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Expected Return of Leveraged Portfolio C:</strong><br />
+            E(R<sub>C</sub>) = 1.50 &times; 13.0% &minus; 0.50 &times; 3.0% = 19.5% &minus; 1.5% = <strong>18.0%</strong>.</p>
+            <p><strong>Step 2 — Compute Standard Deviation of Leveraged Portfolio C:</strong><br />
+            &sigma;<sub>C</sub> = 1.50 &times; 20.0% = <strong>30.0%</strong> (since the risk-free asset has zero volatility).</p>
+            <p><strong>Step 3 — Compute Sharpe Ratio:</strong><br />
+            Sharpe<sub>C</sub> = (18.0% &minus; 3.0%) &divide; 30.0% = 15.0% &divide; 30.0% = <strong>0.50</strong> (demonstrating that leverage along the Capital Allocation Line scales both excess return and volatility proportionally, leaving the Sharpe ratio unchanged).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 6 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 6</span>
+          <span class="q-tag">Two-Asset Portfolio Sharpe Ratio</span>
+        </div>
+        <p class="q-text">
+          Asset A has an expected return of 10.0% and standard deviation of 15.0%, while Asset B has an expected return of 16.0% and standard deviation of 25.0%. The correlation between Asset A and Asset B is 0.20, and the risk-free rate is 4.0%. What is the Sharpe ratio of a portfolio invested 60% in Asset A and 40% in Asset B (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.57</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Portfolio Expected Return:</strong><br />
+            E(R<sub>p</sub>) = (0.60 &times; 10.0%) + (0.40 &times; 16.0%) = 6.0% + 6.4% = <strong>12.4%</strong>.</p>
+            <p><strong>Step 2 — Calculate Portfolio Standard Deviation:</strong><br />
+            &sigma;<sub>p</sub><sup>2</sup> = (0.60 &times; 15%)<sup>2</sup> + (0.40 &times; 25%)<sup>2</sup> + 2(0.60)(0.40)(0.20)(15%)(25%)<br />
+            &sigma;<sub>p</sub><sup>2</sup> = 9<sup>2</sup> + 10<sup>2</sup> + 36 = 81 + 100 + 36 = 217 &rarr; &sigma;<sub>p</sub> = &radic;217% &approx; <strong>14.731%</strong>.</p>
+            <p><strong>Step 3 — Compute Sharpe Ratio:</strong><br />
+            Sharpe Ratio = (12.4% &minus; 4.0%) &divide; 14.731% = 8.4% &divide; 14.731% &approx; <strong>0.57</strong> (exact: 0.5702).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 7 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 7</span>
+          <span class="q-tag">Solving for Target Return</span>
+        </div>
+        <p class="q-text">
+          An endowment committee sets a minimum annualized Sharpe ratio target of 1.35 when the risk-free rate is 3.2%. If a proposed multi-strategy portfolio has an annualized standard deviation of 12.0%, what minimum annualized return must it achieve to meet the committee's target?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 19.40%</div>
+          <div class="explanation">
+            <p>Rearranging the Sharpe ratio formula for R<sub>p</sub>:<br />
+            R<sub>p</sub> = R<sub>f</sub> + (Target Sharpe Ratio &times; &sigma;<sub>p</sub>)<br />
+            R<sub>p</sub> = 3.2% + (1.35 &times; 12.0%) = 3.2% + 16.2% = <strong>19.40%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 8 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 8</span>
+          <span class="q-tag">Solving for Maximum Volatility</span>
+        </div>
+        <p class="q-text">
+          A quantitative global macro fund delivers an annualized return of 14.8% in an environment where the risk-free rate is 4.0%. If the fund achieves a Sharpe ratio of 1.20, what is its annualized return standard deviation?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 9.00%</div>
+          <div class="explanation">
+            <p>Rearranging the Sharpe ratio formula for &sigma;<sub>p</sub>:<br />
+            &sigma;<sub>p</sub> = (R<sub>p</sub> &minus; R<sub>f</sub>) &divide; Sharpe Ratio<br />
+            &sigma;<sub>p</sub> = (14.8% &minus; 4.0%) &divide; 1.20 = 10.8% &divide; 1.20 = <strong>9.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 9 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 9</span>
+          <span class="q-tag">Negative Sharpe Ratio Pitfall</span>
+        </div>
+        <p class="q-text">
+          During a market downturn, Fund A and Fund B both post an annualized return of &minus;3.0% when the risk-free rate is 2.0%. However, Fund A has an annualized volatility of 10.0%, whereas Fund B has an annualized volatility of 20.0%. By how much does Fund B's Sharpe ratio exceed Fund A's Sharpe ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.25</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Fund A Sharpe Ratio:</strong><br />
+            Sharpe<sub>A</sub> = (&minus;3.0% &minus; 2.0%) &divide; 10.0% = &minus;5.0% &divide; 10.0% = <strong>&minus;0.50</strong>.</p>
+            <p><strong>Step 2 — Fund B Sharpe Ratio:</strong><br />
+            Sharpe<sub>B</sub> = (&minus;3.0% &minus; 2.0%) &divide; 20.0% = &minus;5.0% &divide; 20.0% = <strong>&minus;0.25</strong>.</p>
+            <p><strong>Step 3 — Difference:</strong><br />
+            Sharpe<sub>B</sub> &minus; Sharpe<sub>A</sub> = &minus;0.25 &minus; (&minus;0.50) = <strong>0.25</strong> (highlighting a well-known limitation: when excess returns are negative, higher volatility makes the Sharpe ratio numerically larger/less negative even though risk is higher).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 10 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 10</span>
+          <span class="q-tag">Portfolio Diversification &amp; Sharpe Improvement</span>
+        </div>
+        <p class="q-text">
+          An investor's core portfolio <em>M</em> has an expected return of 12.5%, standard deviation of 15.0%, and Sharpe ratio of 0.60 (given R<sub>f</sub> = 3.5%). A market-neutral fund <em>H</em> has an expected return of 11.0%, standard deviation of 15.0% (Sharpe ratio = 0.50), and <strong>zero correlation</strong> (&rho; = 0) with portfolio <em>M</em>. If the investor allocates 80% to <em>M</em> and 20% to <em>H</em>, what is the Sharpe ratio of the combined portfolio (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.70</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Combined Portfolio Expected Return:</strong><br />
+            E(R<sub>p</sub>) = (0.80 &times; 12.5%) + (0.20 &times; 11.0%) = 10.0% + 2.2% = <strong>12.2%</strong>.</p>
+            <p><strong>Step 2 — Combined Portfolio Standard Deviation (&rho; = 0):</strong><br />
+            &sigma;<sub>p</sub> = &radic;[ (0.80 &times; 15%)<sup>2</sup> + (0.20 &times; 15%)<sup>2</sup> ] = &radic;(144 + 9)% = &radic;153% &approx; <strong>12.369%</strong>.</p>
+            <p><strong>Step 3 — Combined Sharpe Ratio:</strong><br />
+            Sharpe<sub>p</sub> = (12.2% &minus; 3.5%) &divide; 12.369% = 8.7% &divide; 12.369% &approx; <strong>0.70</strong> (exact: 0.7034). Even though fund <em>H</em> has a lower standalone Sharpe ratio (0.50 &lt; 0.60), adding it improves the overall Sharpe ratio because &rho; = 0 &lt; S<sub>H</sub> / S<sub>M</sub> = 0.833.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Sharpe Ratio Study Sheet &bull; Generated for Quantitative Finance Practice
+    </footer>
+  </div>
+
+  <script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show Answer & Explanation" : "Hide Answer & Explanation";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "Hide Answer & Explanation" : "Show Answer & Explanation";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "Hide All Answers (Self-Test Mode)"
+        : "Show All Answers & Explanations";
+    }
+  </script>
+</body>
+</html>

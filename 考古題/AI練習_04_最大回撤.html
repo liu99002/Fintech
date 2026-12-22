@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maximum Drawdown (MDD) Calculation — English Practice Questions &amp; Solutions</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Maximum Drawdown (MDD) Calculation — Practice Questions &amp; Solutions</h1>
+      <p>10 Quantitative Finance Problems Covering Peak-to-Trough Mechanics, Chronological Ordering, Recovery Asymmetry, Leverage &amp; Path Dependency</p>
+    </header>
+
+    <section class="formula-card">
+      <h2>Core Formula &amp; Key Rules</h2>
+      <div class="formula-box">
+        <strong>MDD</strong> = max<sub>t</sub> [ (Peak<sub>t</sub> &minus; NAV<sub>t</sub>) &divide; Peak<sub>t</sub> ]
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Peak<sub>t</sub></strong> = max<sub>s &le; t</sub> (NAV<sub>s</sub>)
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Required Recovery Gain</strong> = MDD &divide; (1 &minus; MDD)
+      </div>
+      <p class="formula-notes">
+        <strong>Note:</strong> Maximum Drawdown (MDD) measures the largest observed percentage drop from a historical peak to a <strong>subsequent</strong> trough before a new peak is attained. Because a trough must occur chronologically <em>after</em> its reference peak, you cannot simply combine the global maximum and global minimum of a dataset without checking their timestamps.
+      </p>
+    </section>
+
+    <div class="controls">
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">Hide All Answers (Self-Test Mode)</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main id="quizContainer">
+      <!-- Question 1 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 1</span>
+          <span class="q-tag">Basic Peak-to-Trough Calculation</span>
+        </div>
+        <p class="q-text">
+          Over five consecutive quarters, an equity fund's Net Asset Value (NAV) is recorded as $100, $120, $90, $110, and $130. What is the fund's Maximum Drawdown (MDD) over this period?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 25.00%</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Identify the Peak and Subsequent Trough:</strong><br />
+            The NAV reaches a peak of <strong>$120</strong> in Quarter 2 and drops to a subsequent trough of <strong>$90</strong> in Quarter 3 before recovering to $130.</p>
+            <p><strong>Step 2 — Compute Maximum Drawdown:</strong><br />
+            MDD = ($120 &minus; $90) &divide; $120 = $30 &divide; $120 = <strong>25.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 2 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 2</span>
+          <span class="q-tag">Chronological Order Trap</span>
+        </div>
+        <p class="q-text">
+          Starting at $100 at <em>t</em> = 0, a commodity fund records consecutive period-end values of $75 (<em>t</em> = 1), $150 (<em>t</em> = 2), and $120 (<em>t</em> = 3). What is the fund's Maximum Drawdown (MDD)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 25.00%</div>
+          <div class="explanation">
+            <p><strong>Important Rule:</strong> A trough must occur <em>after</em> its corresponding peak. You cannot compute ($150 &minus; $75) &divide; $150 = 50% because the $75 low occurred before the $150 peak was ever reached.</p>
+            <p><strong>Step 1 — Evaluate Each Valid Peak-to-Trough Cycle:</strong><br />
+            &bull; Cycle 1 (<em>t</em> = 0 to <em>t</em> = 1): ($100 &minus; $75) &divide; $100 = <strong>25.00%</strong>.<br />
+            &bull; Cycle 2 (<em>t</em> = 2 to <em>t</em> = 3): ($150 &minus; $120) &divide; $150 = $30 &divide; $150 = <strong>20.00%</strong>.</p>
+            <p><strong>Step 2 — Select the Largest Drawdown:</strong><br />
+            MDD = max(25.00%, 20.00%) = <strong>25.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 3 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 3</span>
+          <span class="q-tag">Multiple Drawdown Cycles</span>
+        </div>
+        <p class="q-text">
+          A global equity portfolio starts at $100 and moves sequentially through $125, $100, $160, $120, and $140. What is the portfolio's Maximum Drawdown (MDD)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 25.00%</div>
+          <div class="explanation">
+            <p><strong>Step 1 — First Drawdown Cycle ($125 Peak to $100 Trough):</strong><br />
+            Drawdown<sub>1</sub> = ($125 &minus; $100) &divide; $125 = $25 &divide; $125 = <strong>20.00%</strong>.</p>
+            <p><strong>Step 2 — Second Drawdown Cycle ($160 Peak to $120 Trough):</strong><br />
+            Drawdown<sub>2</sub> = ($160 &minus; $120) &divide; $160 = $40 &divide; $160 = <strong>25.00%</strong>.</p>
+            <p><strong>Step 3 — Compare Cycles:</strong><br />
+            The deeper percentage decline occurred during the second cycle, so MDD = <strong>25.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 4 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 4</span>
+          <span class="q-tag">Compounded Monthly Returns</span>
+        </div>
+        <p class="q-text">
+          A systematic trading strategy posts monthly returns of +25%, &minus;20%, &minus;15%, and +30% over four consecutive months. What is the strategy's Maximum Drawdown (MDD) during this four-month period?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 32.00%</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Construct a Cumulative Wealth Index (starting at 100):</strong><br />
+            &bull; Month 0: 100.00<br />
+            &bull; Month 1 (+25%): 100.00 &times; 1.25 = <strong>125.00</strong> (Running Peak)<br />
+            &bull; Month 2 (&minus;20%): 125.00 &times; 0.80 = <strong>100.00</strong> &rarr; Drawdown = (125 &minus; 100) &divide; 125 = 20.00%<br />
+            &bull; Month 3 (&minus;15%): 100.00 &times; 0.85 = <strong>85.00</strong> (Trough) &rarr; Drawdown = (125 &minus; 85) &divide; 125 = <strong>32.00%</strong><br />
+            &bull; Month 4 (+30%): 85.00 &times; 1.30 = 110.50</p>
+            <p><strong>Step 2 — Determine MDD:</strong><br />
+            The peak-to-trough decline from 125.00 to 85.00 gives MDD = 40 &divide; 125 = <strong>32.00%</strong> (note that adding &minus;20% + &minus;15% = &minus;35% would be incorrect because losses compound multiplicatively).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 5 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 5</span>
+          <span class="q-tag">Recovery Gain Asymmetry</span>
+        </div>
+        <p class="q-text">
+          During a severe bear market, a hedge fund experiences a Maximum Drawdown (MDD) of 37.5%. What percentage return must the fund generate from its trough NAV simply to break even and recover its prior peak?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 60.00%</div>
+          <div class="explanation">
+            <p><strong>Method 1 — Using the Recovery Formula:</strong><br />
+            Required Gain = MDD &divide; (1 &minus; MDD) = 0.375 &divide; (1 &minus; 0.375) = 0.375 &divide; 0.625 = <strong>60.00%</strong>.</p>
+            <p><strong>Method 2 — Numerical Verification:</strong><br />
+            If the peak NAV was $100, a 37.5% drawdown reduces it to $62.50. Recovering $37.50 from a $62.50 base requires $37.50 &divide; $62.50 = <strong>60.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 6 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 6</span>
+          <span class="q-tag">Solving for Trough Value</span>
+        </div>
+        <p class="q-text">
+          A technology sector fund reaches an all-time high NAV of $240.00 and subsequently suffers a Maximum Drawdown (MDD) of 17.5% before rebounding. What was the fund's trough NAV?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: $198.00</div>
+          <div class="explanation">
+            <p>Rearranging MDD = (Peak &minus; Trough) &divide; Peak for Trough gives:<br />
+            Trough = Peak &times; (1 &minus; MDD)<br />
+            Trough = $240.00 &times; (1 &minus; 0.175) = $240.00 &times; 0.825 = <strong>$198.00</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 7 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 7</span>
+          <span class="q-tag">Solving for Peak Value</span>
+        </div>
+        <p class="q-text">
+          During a market correction, an exchange-traded fund (ETF) falls to a trough share price of $68.00, representing a 15.0% Maximum Drawdown from its preceding peak. What was the ETF's peak share price?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: $80.00</div>
+          <div class="explanation">
+            <p>Since Trough = Peak &times; (1 &minus; MDD), solving for Peak gives:<br />
+            Peak = Trough &divide; (1 &minus; MDD)<br />
+            Peak = $68.00 &divide; (1 &minus; 0.15) = $68.00 &divide; 0.85 = <strong>$80.00</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 8 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 8</span>
+          <span class="q-tag">Unrecovered (Ongoing) Drawdown</span>
+        </div>
+        <p class="q-text">
+          Over a six-month evaluation window, a macro fund's month-end NAVs are $100 (Month 0), $110 (Month 1), $99 (Month 2), $120 (Month 3), $105 (Month 4), and $96 (Month 5, end of window). Even though the fund has not yet recovered by Month 5, what is its Maximum Drawdown (MDD) over this window?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 20.00%</div>
+          <div class="explanation">
+            <p><strong>Key Concept:</strong> A drawdown does not need to recover before the evaluation window ends to be counted in Maximum Drawdown.</p>
+            <p><strong>Step 1 — Compare Observed Drawdowns:</strong><br />
+            &bull; Month 1 ($110) to Month 2 ($99): ($110 &minus; $99) &divide; $110 = 10.00%.<br />
+            &bull; Month 3 ($120) to Month 5 ($96): ($120 &minus; $96) &divide; $120 = $24 &divide; $120 = <strong>20.00%</strong>.</p>
+            <p><strong>Step 2 — Result:</strong><br />
+            The largest peak-to-trough decline up to the end of the window is <strong>20.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 9 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 9</span>
+          <span class="q-tag">Daily Leveraged ETF vs. Index MDD</span>
+        </div>
+        <p class="q-text">
+          An unleveraged equity index declines by &minus;10% on Day 1 and &minus;10% on Day 2. Ignoring management fees and financing costs, by how many percentage points does the Maximum Drawdown (MDD) of a <strong>2&times; daily-reset leveraged ETF</strong> exceed the MDD of the unleveraged index over these two days?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 17.00% (17.00 percentage points)</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Unleveraged Index MDD (starting at 100):</strong><br />
+            &bull; Day 1 (&minus;10%): 100 &times; 0.90 = 90.00<br />
+            &bull; Day 2 (&minus;10%): 90.00 &times; 0.90 = 81.00<br />
+            &bull; Index MDD = (100 &minus; 81) &divide; 100 = <strong>19.00%</strong>.</p>
+            <p><strong>Step 2 — 2&times; Daily Leveraged ETF MDD (starting at 100):</strong><br />
+            Each day's return is doubled (&minus;20% per day):<br />
+            &bull; Day 1 (&minus;20%): 100 &times; 0.80 = 80.00<br />
+            &bull; Day 2 (&minus;20%): 80.00 &times; 0.80 = 64.00<br />
+            &bull; 2&times; ETF MDD = (100 &minus; 64) &divide; 100 = <strong>36.00%</strong>.</p>
+            <p><strong>Step 3 — Difference:</strong><br />
+            36.00% &minus; 19.00% = <strong>17.00%</strong> (note that 36% is slightly less than 2 &times; 19% = 38% due to daily compounding during a consecutive downtrend).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 10 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 10</span>
+          <span class="q-tag">Path Dependency &amp; Return Sequencing</span>
+        </div>
+        <p class="q-text">
+          Portfolio A records four quarterly returns of +10%, &minus;10%, +10%, and &minus;10%, while Portfolio B records +10%, +10%, &minus;10%, and &minus;10%. Although both portfolios end with the exact same cumulative return and sample volatility, by how many percentage points does Portfolio B's Maximum Drawdown exceed Portfolio A's Maximum Drawdown?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 8.10% (8.10 percentage points)</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Portfolio A Wealth Path &amp; MDD (starting at 100):</strong><br />
+            &bull; Q1 (+10%): <strong>110.00</strong> (Peak)<br />
+            &bull; Q2 (&minus;10%): 110.00 &times; 0.90 = 99.00 &rarr; Drawdown = (110 &minus; 99) &divide; 110 = 10.00%<br />
+            &bull; Q3 (+10%): 99.00 &times; 1.10 = 108.90 (Still below the prior peak of 110.00!)<br />
+            &bull; Q4 (&minus;10%): 108.90 &times; 0.90 = <strong>98.01</strong> &rarr; Drawdown from 110.00 = (110.00 &minus; 98.01) &divide; 110.00 = <strong>10.90%</strong>.</p>
+            <p><strong>Step 2 — Portfolio B Wealth Path &amp; MDD (starting at 100):</strong><br />
+            &bull; Q1 (+10%): 110.00<br />
+            &bull; Q2 (+10%): 110.00 &times; 1.10 = <strong>121.00</strong> (Peak)<br />
+            &bull; Q3 (&minus;10%): 121.00 &times; 0.90 = 108.90 &rarr; Drawdown = 10.00%<br />
+            &bull; Q4 (&minus;10%): 108.90 &times; 0.90 = <strong>98.01</strong> &rarr; Drawdown from 121.00 = (121.00 &minus; 98.01) &divide; 121.00 = <strong>19.00%</strong>.</p>
+            <p><strong>Step 3 — Compute Difference:</strong><br />
+            19.00% &minus; 10.90% = <strong>8.10%</strong> (demonstrating that MDD is path-dependent, unlike standard deviation).</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Maximum Drawdown (MDD) Study Sheet &bull; Generated for Quantitative Finance Practice
+    </footer>
+  </div>
+
+  <script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show Answer & Explanation" : "Hide Answer & Explanation";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "Hide Answer & Explanation" : "Show Answer & Explanation";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "Hide All Answers (Self-Test Mode)"
+        : "Show All Answers & Explanations";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=big5">
+<title>Intro to FinTech (金融科技導論)</title>
+<style>
+	A:link {text-decoration: none}
+	A:hover {text-decoration: underline}
+	A{text-decoration:none}
+</style>
+</head>
+
+
+<script src="/jang/js/lib/utility4webClient.js"></script>
+<script src="/jang/js/lib/videoList.js"></script>
+
+<!-- For using MathJax套件 -->
+<script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+<script>
+toc=new Array();
+index=0;
+toc[index++]={"text":"News<br>最新消息", "link":"index.asp"};
+toc[index++]={"text":"Syllabus<br>課程大綱", "link":"basic.asp"};
+toc[index++]={"text":"Schedule<br>課程進度", "link":"schedule.asp"};
+toc[index++]={"text":"Homework<br>作業", "link":"homework.asp"};
+toc[index++]={"text":"Term Project<br>期末計畫", "link":"project/2026/"};
+//toc[index++]={"text":"MATLAB Toolboxes<br>MATLAB工具箱", "link":"/jang/matlab/toolbox"};
+//toc[index++]={"text":"Evaluation Forms<br>各種表格", "link":"forms.asp"};
+
+function tocPrint(index){
+	document.writeln("<center>");
+	document.writeln("<table border=0 cellpadding=5 cellspacing=5>");
+	document.writeln("<tr>");
+	for (i=0; i<toc.length; i++) {
+		if (index!=i) {
+			document.writeln("<td bgcolor=\"#009999\"");
+			document.writeln("align=center valign=middle>");
+			document.writeln("<a href=\""+toc[i].link+"\">");
+			document.writeln("<font color=\"#ffffff\">");
+			document.writeln("<b>"+toc[i].text+"</b></font></a></td>");
+		} else {
+			document.writeln("<td bgcolor=\"#99cccc\"");
+			document.writeln("align=center valign=middle>");
+			document.writeln("<font color=\"#000000\">");
+			document.writeln("<b>"+toc[i].text+"</b></font></td>");
+		}
+	}
+	document.writeln("</tr>");
+	document.writeln("</table>");
+	document.writeln("</center>");
+}
+</script>
+
+<body background="/jang/graphics/background/yellow.gif">
+<h2 align=center><a href="index.asp">Intro to FinTech (金融科技導論)</a></h2>
+<h3 align=center>
+<a href="http://mirlab.org/jang">Roger Jang (張智星)</a>,
+<!--
+<a href="http://www.qf.nthu.edu.tw/files/15-1173-16636,c5738-1.php">Sean Han (韓傳祥)</a>,
+-->
+<a href="http://www3.math.ntu.edu.tw/people/bio.php?PID=67">Jimmy Chen (陳君明)</a>
+</h3>
+<script>tocPrint(2);</script>
+<hr>
+
+<h4><img src="/jang/graphics/dots/redball.gif">
+<a target=_blank href="https://www.youtube.com/playlist?list=PLKxweDCtFBtzLzrxT_IYhtjtkOkBinTPc">2025 weekly recording</a></h4>
+
+<h4><img src="/jang/graphics/dots/redball.gif">
+Schedule of Fall 2026</h4>
+<blockquote>
+[<a href=#week0>Week01</a>,&nbsp;<font color=red>2026/09/09</font>]
+[<a href=#week1>Week02</a>,&nbsp;<font color=red>2026/09/16</font>]
+[<a href=#week2>Week03</a>,&nbsp;<font color=red>2026/09/23</font>]
+[<a href=#week3>Week04</a>,&nbsp;<font color=red>2026/09/30</font>]
+[<a href=#week4>Week05</a>,&nbsp;<font color=red>2026/10/07</font>]
+[<a href=#week5>Week06</a>,&nbsp;<font color=red>2026/10/14</font>]
+[<a href=#week6>Week07</a>,&nbsp;<font color=red>2026/10/21</font>]
+[<a href=#week7>Week08</a>,&nbsp;<font color=red>2026/10/28</font>]
+[<a href=#week8>Week09</a>,&nbsp;<font color=red>2026/11/04</font>]
+[<a href=#week9>Week10</a>,&nbsp;<font color=red>2026/11/11</font>]
+[<a href=#week10>Week11</a>,&nbsp;<font color=red>2026/11/18</font>]
+[<a href=#week11>Week12</a>,&nbsp;<font color=red>2026/11/25</font>]
+[<a href=#week12>Week13</a>,&nbsp;<font color=red>2026/12/02</font>]
+[<a href=#week13>Week14</a>,&nbsp;<font color=red>2026/12/09</font>]
+[<a href=#week14>Week15</a>,&nbsp;<font color=red>2026/12/16</font>]
+[<a href=#week15>Week16</a>,&nbsp;<font color=red>2026/12/23</font>]
+
+</blockquote>
+
+<blockquote>
+<font color=red>Note that the schedule will be updated as we move on.</font>
+</blockquote>
+
+
+<ol>
+<li><a name=week0></a><font color=red>2026/09/09</font><br>
+	<ul>
+	<li>Agenda
+		<ul>
+		<li>Intro. to the course by Roger using <a target=_blank href="/jang/courses/fintech">course website</a>
+		<li>Intro. to math/method part by Roger:
+			<script>pptLink("slide/2026/intro-method-roger.pptx");</script>
+		<li>Intro. to blockchain part by Jimmy
+			<script>pptLink("slide/2026/intro-blockchain-jimmy.pptx");</script>
+		</ul>
+	<li>Assignment
+		<ul>
+		<li>Please go over the course website thoroughly to understand all the regulations.
+			<ul>
+			<li>You need to view "Pre-class reading" before coming to the class. Please gather your questions and we can discuss them in the class.
+			<li>For "Optional" part, it's optional and not in the final exam. But I highly suggest your should read this part if you are not familiar with the corresponding topics.
+			</ul>
+		<li>Get familar with Python. You are going to use it in our assignment and final project.
+			<ul>
+			<li><a target=_blank href="https://www.youtube.com/watch?v=wqRlKVRUV_k&list=PL-g0fdC5RMboYEyt6QS2iLb_1m7QcgfHk&index=1&fbclid=IwAR3ooiGqRa--nVK3r2ryntnUa__t2XXcEze2t2qPadQA058GP0SZHEPfxKU">Python 入門教學課程</a>(Video)
+			<li><a href="https://ithelp.ithome.com.tw/m/users/20121116/ironman/2860?page=2">30天學 python</a>
+<!--
+			<li><a href="https://www.learnpython.org">Learn Python - Free Interactive Python Tutorial</a>
+			<li><a href="https://realpython.com/installing-python/">Python 3 Installation & Setup Guide</a>
+-->
+			</ul>
+		</ul>
+	</ul>
+	
+
+<li><a name=week1></a><font color=red>2026/09/16</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>基本金融知識
+			<ol type=a>
+			<li>Compounding: <script>svUrl("compounding");</script>
+			<li>IRR: <script>svUrl("irr");</script>
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=yd3fZRrjzGM">銀行定存怎麼算利息錢？一次搞懂利率&殖利率</a> (8 min, 2017)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=zEDJ7LBZO4M">股票怎麼買？600秒學完股票交易基礎</a> (10 min, 2018)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=4jRM4Zze7Ng">股票國語言-基本/籌碼/技術/消息</a> (8 min, 2018)
+			<li>市場先生：<a target=_blank href="https://rich01.com/return-of-investment/">ROI是什麼意思？股票的投資報酬率怎麼算？</a>
+			</ol>
+		<li>數學基礎
+			<ol type=a>
+			<li>Matrix formulas:
+				<script>svUrl("matrixFormula");</script>
+				<!--<a href="http://u.camdemy.com/media/19263">2017/11/25</a>-->
+				<!--<a href="http://u.camdemy.com/media/10539">2016</a>-->
+			<li>Lagrange multipliers
+				<ol type=i>
+				<li><a href="https://www.youtube.com/watch?v=8mjcnxGMwFo">Lagrange Multipliers | Geometric Meaning & Full Example</a> (12 min, 2019)
+				<li><a href="https://math.libretexts.org/Courses/Monroe_Community_College/MTH_212_Calculus_III/Chapter_13%3A_Functions_of_Multiple_Variables_and_Partial_Derivatives/13.A%3A_Lagrange_Multipliers/13.10E%3A_Exercises_for_Lagrange_Multipliers">Exercises for Lagrange multipliers</a>
+				</ol>
+			<li><a href="https://www.youtube.com/watch?v=rLdoKZ7w0xI">Variance of differences of random variables | Probability and Statistics | Khan Academy</a> (11 min, 2010)
+			</ol>
+		</ul>
+	<li>Optional:
+		<ul>
+		<li>數學基礎：Lagrange multipliers
+			<ol type=a>
+			<li><a href="https://www.youtube.com/watch?v=lDehPPIgQpI">Lagrange乘數</a> (14 min, 2013)
+			<li><a href="https://www.youtube.com/watch?v=x6j6yFzTUgU">Lagrange Multipliers Practice Problems</a> (17 min, 2017)
+			<li><a href="https://pressbooks.pub/tourocorporatefinance/chapter/1-32-quadratic-solution-to-irr-2/">IRR 可能有兩個合理解答都滿足數學條件</a>
+			</ol>
+		<li>機器學習簡介
+			<ol type=a>
+			<li>Intro. to machine learning: <script>svUrl("mlIntro");</script>
+			<li>Commonly used datasets for ML: <script>svUrl("dataset");</script>
+			<li>K-nearest-neightbor: <script>svUrl("prKnnc");</script>
+			</ol>
+		<li>Python
+			<ol type=a>
+			<li>Python 用於機器學習的練習題：<a href="https://www.w3resource.com/machine-learning/scikit-learn/iris/index.php">Python: Machine learning - Scikit-learn Exercises, Practice, Solution</a>
+			</ol>
+		</ul>
+	<li>In-class activities
+		<ul>
+		<li> Suggested exercise: Use LLM to write a python program to compute IRR.
+		<li> In-class survey:
+			<ul>
+			<li> <a target=_blank href="poll/2026-topic.jpg">What do you want to learn from this class</a>?
+			<li> <a target=_blank href="poll/2026-lineGroup.jpg">Shall we have an anonymous line group for the class?</a>
+			</ul>
+		<li> Term project announced
+		<li> <a target=_blank href="grading/2025-gradeHistogram.jpg">Histogram of 2025 grades</a>
+		</ul>
+</ul>
+	
+
+<li><a name=week2></a><font color=red>2026/09/23</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>技術指標
+			<ol type=a>
+			<li>K 線圖 (Candlestick chart): <script>svUrl("candlestickChart");</script>
+			<li>股票技術分析 (Technical analysis): <script>svUrl("technicalAnalysis");</script>
+			<li>MA 技術指標: <script>svUrl("ti-ma");</script>
+			<li>RSI 技術指標: <script>svUrl("ti-rsi");</script>
+			</Ol>
+		<li>基本金融知識
+			<ol type=a>
+			<li>CMoney: <a target=_blank href="https://www.cmoney.tw/notes/note-detail.aspx?nid=7095">為什麼 EPS(每股盈餘)不是越高越好？一分鐘帶你搞懂 股價、EPS、本益比的關係</a>（EPS & 本益比）
+			<li>CMoney: <a target=_blank href="https://www.cmoney.tw/learn/course/0520/topic/1232">股票股利、現金股利是什麼？配股、配息怎麼計算？</a>（從股息「配股配息」看出經營者心態）
+			<li>CMoney: <a target=_blank href="https://www.cmoney.tw/learn/course/0520/topic/1078">什麼是除權除息？投資台股必須了解的事</a>
+			<li>市場先生：<a target=_blank href="https://rich01.com/blog-post_76/">除權除息是什麼？除權息如何計算？一次看懂除權息</a>
+			<li>市場先生：<a target=_blank href="https://rich01.com/what-sharpe-ratio/">什麼是夏普率(Sharpe Ratio)？要如何計算？</a>
+			<li>Sharpe ratio:  <script>svUrl("sharpeRatio");</script>
+			</ol>
+		<li>數學基礎
+			<ol type=a>
+			<li>Jensen's inequality (which leads to AM-GM inequality)
+				<ul>
+				<li>Jensen's inequality：<script>svUrl("jensenInequality");</script>
+				<li><a target=_blank href="https://artofproblemsolving.com/community/c2473h1038754">Exercises on mean inequality</a> (Some with solutions!)
+				</ul>
+			<li>Cauchy-Scharz inequality
+				<ul>
+				<li>Quick Cauchy Schwarz Proof: <script>videoLink("https://www.youtube.com/watch?v=nPBeQ3Z6QvA");</script> (5 min, 2018)
+				<li>Another simple way to prove it: $(ax-p)^2+(bx-q)^2+(cx-r)^2=0$ has a single root or no root at all. ==> $\Delta \leq 0$ ==> $(a^2+b^2+c^2)(p^2+q^2+r^2)\geq(ap+bq+cr)^2$, Q.E.D.
+				<li><a target=_blank href="https://artofproblemsolving.com/community/c2473">Exercises of Cauchy-Schwarz Inequality</a> (Some with solutions!)
+				</ul>
+			</ol>
+		</ul>
+	<li>Optional:
+		<ul>
+		<li>基本金融知識
+			<ol type=a>
+			<li><a href="https://www.realvantage.co/insights/what-is-sharpe-ratio/">What is Sharpe Ratio?</a> (Conversion of SR)
+			</ol>
+		<li>技術指標（有點像是在算命...）
+			<ol type=a>
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=V__cjhFm0L8">技術面：徹底搞懂技術線圖七大元素～先從各種K線開始 (股票技術面)</a> (10 min, 2018)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=ti8m7rJmB3E">技術面：判斷股價強弱的關鍵~先學會看均線 (股票技術面)</a> (9 min, 2018)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=7hTKPeCAla0">技術面：為什麼股市老手愛看量？從買賣雙方冷熱認識成交量原理</a> (11 min, 2019)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=PKsMKvp9ICs">技術面：拆解分析KD技術指標 二條曲線背後如工藝品般的三道工法</a> (12 min, 2020)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=vVadeSzwMTI">技術面：台積電RSI怎麼算才能跟電腦一樣？看股價相對強弱 快慢RSI技術指標順便學起來</a> (10 min, 2021)
+			</ol>
+		<li>數學基礎
+			<ul>
+			<li>Problem-Solving Trick No One Taught You: RMS-AM-GM-HM Inequality:
+			<script>videoLink("https://www.youtube.com/watch?v=_gTClIbHreI");</script> (8 min, 2018, great animation!)
+			</ul>
+		</ul>
+	<li>In-class activities
+		<ul>
+		<li> <a href="https://hackmd.io/@rogerjang/ryig-ze5fx">學生出題區（Student-created questions）</a>
+		<li> FAQ
+			<ul>
+			<li> 均線的計算，是用開盤價還是收盤價？ By <a href="https://chatgpt.com/s/t_6abca1468e988191aeb706ae28a8dd7a">chatGPT</a>
+				<br>精簡答案：收盤價 
+			<li> 股票和債券的漲跌關係？ <a href="https://chatgpt.com/s/t_6abca1dc068881918a98f8925a915a1d">By chatGPT</a>
+				<br>精簡答案：股票與債券價格之間的漲跌關係，在金融市場中主要呈現「常態反向（負相關）」與「例外同向（正相關）」兩種模式。
+			<li>什麼是 adj close？如何計算？為什麼量化交易的回測要使用這個價格？ By <a href="https://chatgpt.com/s/t_6ab319b7165481919967be9786d57abd">chatGPT</a>
+			<li> 如何以均線進行股票的量化交易？ By <a href="https://chatgpt.com/s/t_6ab3138bae708191bb8b3526fc560245">chatGPT</a>
+			<li> 如何以 RSI 進行股票的量化交易？ By <a href="https://chatgpt.com/s/t_6ab31db002b881918c6384021f925ac8">chatGPT</a>
+			</ul>
+		</ul>
+	</ul>	
+	
+
+<li><a name=week3></a><font color=red>2026/09/30</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>Modern portfolio theory (MPT)
+			<ol type=a>
+			<li>Linear combination of random variables: <script>svUrl("randomVariable");</script>
+			<li>Portfolio optimization: <script>svUrl("portfolioOptimize");</script>
+			</ol>
+		<li>機率與統計
+			<ul>
+			<li>Maximum likelihood estimate: <script>svUrl("mle");</script>
+			</ul>
+		<li>基本金融知識
+			<ol type=a>
+			<li>市場先生：<a target=_blank href="https://rich01.com/90-2/">其實90%的人都不需要「資產配置」？理財專家沒告訴你的真相</a>
+			<li>市場先生：<a target=_blank href="https://rich01.com/how-asset-allocation-1/">資產配置投資策略是什麼？資產類別有哪些?比例分配怎麼做？資產配置選擇時要注意的4件事</a>
+			<li>美債完整入門：<script>videoLink("https://www.youtube.com/watch?v=VUYGG72mJKU");</script> (40 min, 2026/09)
+			</ol>
+		</ul>
+	<li>In-class activities
+		<ul>
+		<li>當聯準會宣布提高利率，指的是美國國債的利率嗎？對美債有何影響？
+			By <a href="https://chatgpt.com/s/t_6abc725cd3088191b967c8f26b18ea68">chatGPT</a>,
+			<a href="https://gemini.google.com/share/d/1KgxJJLPV6ROBxUUO-uCDgMhi4YhS5O47?usp=sharing">Gemini</a>
+		</ul>
+	<!--
+	<li>Optional
+		<ul>
+		<li>RAG & LLM (Must-see guide for term project)
+			<ul>
+			<li>RAG 的實作與優化（by 楊德倫）：<script>videoLink("https://youtu.be/hYgqhe5JVZw");</script> (22 min, 2024), <a target=_blank href="https://github.com/telunyang/python_rag">Github</a>
+			<li> RAG 系統的優化（by ihower）
+				<ul>
+				<li><a target=_blank href="https://ihower.tw/blog/archives/12167">使用繁體中文評測各家 Embedding 模型的檢索能力</a>
+				<li><a target=_blank href="https://ihower.tw/blog/archives/12373">使用繁體中文評測 RAG 的 Chunking 切塊策略</a>
+				<li><a target=_blank href="https://ihower.tw/blog/archives/12227">使用繁體中文評測各家 Reranker 模型的重排能力</a>
+				</ul>
+			</ul>
+		</ul>
+	-->
+	</ul>
+	
+
+<li><a name=week4></a><font color=red>2026/10/07</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>Dynamic programming (DP)
+			<ol type=a>
+			<li>Intro to Dynamic Programming:
+				<script>svUrl("dp-intro");</script>
+			<li>Back to the future: The optimal strategy when the stock price is fully know in advance:
+				<script>svUrl("dp4stockTrading");</script>
+			</ol>
+		<li>Quantitative trading
+			<ol type=a>
+			<li>CryptoTrade: <script>svUrl("cryptoTrade");</script>
+			</ol>
+		<!--
+		<li>LLM & RAG
+			<ul>
+			<li>生成式AI輕度簡介：<script>videoLink("https://www.youtube.com/watch?v=JGtqpQXfJis");</script> (29 min, 2024)（李宏毅）
+			<li>相關性03：文本匹配（TF-IDF、BM25、詞距）：<script>videoLink("https://www.youtube.com/watch?v=fa-SLBNUe14");</script> (19 min, 2024)（王數森老師）
+			<li>Word Embedding and Word2Vec, Clearly Explained!!!: <script>videoLink("https://www.youtube.com/watch?v=viZrOnJclY0");</script> (16 min, 2023)（by Stat Quest with Josh Starmer）
+			<li>RAG introduction: <script>svUrl("rag");</script>
+			</ul>
+		-->
+		<li>基本金融知識
+			<ol type=a>
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=9Oew02e5uqg">基本面：股票怎麼選？基本面先問這三題 (股本/EPS)</a> (8 min, 2018)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=VnYdpRMU8Y0">基本面：0050也藏有ROE不死鳥啊！新手學基本面二大指標 評估企業賺錢能力</a> (7 min, 2018)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=yUUO7dtFInk">基本面：買貴還是買便宜？股票估值的基本面三大指標～(本益比/股價淨值比/殖利率)</a> (8 min, 2018)
+			<li>柴鼠兄弟：<a target=_blank href="https://www.youtube.com/watch?v=HDz6xAbNQ70">基礎篇-什麼是ETF?</a> (9 min, 2018)
+				（若你有興趣鑽研 ETF，可參考 <a href="https://www.youtube.com/watch?v=HDz6xAbNQ70&list=RDCMUC45i13dEfEVac2IEJT_Nr5Q&start_radio=1&t=36s">ETF 全系列</a>。）
+			<li>Stocksardine: <a href="https://stocksardine.com/%E8%82%A1%E5%83%B9%E6%B7%A8%E5%80%BC%E6%AF%94-%E7%B0%A1%E5%96%AE%E4%BD%86%E5%B8%B8%E8%A2%AB%E8%AA%A4%E7%94%A8%E7%9A%84%E6%8C%87%E6%A8%99/">股價淨值比 – 簡單但常被誤用的指標</a>
+<!--
+			<li>台指期介紹：<a href="https://www.mobile01.com/topicdetail.php?f=291&t=1794436&last=24039291#22916672">「期貨」是什麼東西?</a>
+-->
+			</ol>
+		</ul>
+	<li>Optional
+		<ul>
+		<li>Other applications of DP
+			<ol type=a>
+			<li>DP for longest common subsequence (LCS): <script>svUrl("dp-lcs");</script>
+			<li>DP for matrix chain product (MCP): <script>svUrl("dp-mcp");</script>
+			</ol>
+		<!--
+		<li>LLM & RAG
+			<ul>
+			<li>以生成式AI為基礎的知識檢索 <script>videoLink("https://www.youtube.com/watch?v=DVgYOhqy3bo");</script> (69 min, 2024/07/03)（楊德倫的口試）
+			<li>相關性01：搜索相關性的定義與分檔 <script>videoLink("https://www.youtube.com/watch?v=T1YfGx-gUaY");</script> (21 min, 2024)（王數森老師）
+			<li><a target=_blank href="https://www.cc.ntu.edu.tw/chinese/epaper/home/20141220_003103.html">文字探勘之前處理與TF-IDF介紹</a>
+			<li>Unsupervised Learning - Word Embedding <script>videoLink("https://www.youtube.com/watch?v=X7PH3NuYW0Q");</script> (41 min, 2024)（李宏毅老師）
+			<li>Approximate Nearest Neighbours in FAISS: Cell Probe 101: <script>videoLink("https://www.youtube.com/watch?v=iY7HuG1r5YM");</script> (7 min, 2023)（by Mark）
+			</ul>
+		-->
+		</ul>
+	<li> In-class activity
+		<ul>
+		<li>量化交易的績效指標有哪一些？
+			By <a target=_blank href="https://chatgpt.com/s/t_6ac50eb08ad0819190e7b6aae18edd25">chatGPT</a>
+		<li>在使用你的策略進行回測時，需要注意哪一些事項？
+			By <a target=_blank href="https://chatgpt.com/s/t_6ac50f4ae2ec8191bd2b42319b85dc1e">chatGPT</a>
+		</ul>
+	</ul>
+	
+
+<li><a name=week5></a><font color=red>2026/10/14</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>Performance indices:
+			<ul>
+			<li>Classification: <script>svUrl("perfIndex4classification");</script>
+			<li>Regression: <script>svUrl("perfIndex4regression");</script>
+			<li>Ranking: <script>svUrl("perfIndex4ranking");</script>
+			<li>Sequence decoding: <script>svUrl("perfIndex4sequenceDecoding");</script>
+			</ul>
+		<li>Performance evaluation: <script>svUrl("perfEval");</script>
+		</ul>
+	<li>Optional: 機器學習
+		<ul>
+		<li>分類方法
+			<ul>
+			<li>Naive Bayes classifiers: <script>svUrl("prNbc");</script>,
+				<a href="https://www.youtube.com/watch?v=H3EjCKtlVog">StatQuest</a>
+			<li>Quadratic classifiers: <script>svUrl("prQc");</script>
+			</ul>
+		<li>機器學習程式範例
+			<ul>
+			<li>機器學習使用Python-基本範例說明（蔡淑芬）：
+				<script>pptLink("/jang/courses/fintechTextmining/slide/2021/機器學習使用Python-基本範例說明-蔡淑芬.pptx");</script>
+				<script>videoLink("https://www.youtube.com/watch?v=LaXPzbOVa_E&list=PLwb75-SEfInnM9tPmiIU3B_R7CXhEvbKL&index=29");</script>
+				<a href="/jang/courses/fintechTextmining/slide/2021/基本範例說明.zip">範例程式</a>
+			<li>機器學習使用Python-Feature selection（蔡淑芬）：
+				<script>pptLink("/jang/books/dcpr/slide/FeatureSelection-蔡淑芬.pptx");</script>
+				<script>videoLink("https://youtu.be/ixhD_zjRwYk");</script>
+			<li>機器學習使用Python-人臉辨識（婁敦傑）：
+				<script>pptLink("/jang/courses/fintechTextmining/slide/2021/機器學習使用Python-人臉辨識-婁敦傑.pptx");</script>
+				<script>videoLink("https://www.youtube.com/watch?v=ybZ3DSmAJPg&list=PLwb75-SEfInnM9tPmiIU3B_R7CXhEvbKL&index=30");</script>
+				<a href="/jang/courses/fintechTextmining/slide/2021/faceRecogDemo.zip">範例程式</a>
+			<li>機器學習使用Python-OCR（高晟瑋）：
+				<script>pptLink("/jang/courses/fintechTextmining/slide/2021/機器學習使用Python-OCR-高晟瑋.pptx");</script>
+				<script>videoLink("https://www.youtube.com/watch?v=aXeAlN_UHYQ&list=PLwb75-SEfInnM9tPmiIU3B_R7CXhEvbKL&index=28");</script>
+				<a href="/jang/courses/fintechTextmining/slide/2021/ocr_demo.zip">範例程式</a>
+			<li>Python 用於機器學習的練習題：<a href="https://www.w3resource.com/machine-learning/scikit-learn/iris/index.php">Python: Machine learning - Scikit-learn Exercises, Practice, Solution</a>
+			</ul>
+		</ul>
+	<li>In-class activities
+		<ul>
+		<li>量化交易的績效指標 <script>svUrl("quantPerfMetrics");</script>
+		<li>有關學期計畫
+			<ul>
+			<li>請問個人進行資產配置最佳化和基金經理人進行主動式基金的操作，差異在哪裡？
+				By <a target=_blank href="https://chatgpt.com/s/t_6ace121216e08191866bd2a5cefcfe23">chatGPT</a>
+			<li>我要參加 2026 年人工智慧公開挑戰賽（https://esun-ai-challenge.tw/events/fundaiagent），
+請建議我可能可以使用的方法，越詳細越好。
+				By <a target=_blank href="https://chatgpt.com/s/t_6ace18641c688191ac2113012410eff9">chatGPT</a>
+			</ul>
+		</ul>
+	</ul>
+	
+
+<li><a name=week6></a><font color=red>2026/10/21</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>Performance evaluation for time series: <script>svUrl("perfEval4timeSeries");</script>
+		<li>Feature selection: <script>svUrl("feaSelect");</script>
+		<li>Missing data imputation: <script>svUrl("missingDataImpute");</script>
+		<li>Derivative-based optimization
+			<ul>
+			<li>Gradient descent: <script>svUrl("optimGradientDescent");</script>
+				<!--<script>videoLink("https://www.youtube.com/watch?v=P3_t6-B0c3o&list=PLwb75-SEfInna3Mj1oesQFoljHJS0vTup&index=2");</script>(44 min, 2017)-->
+				<!--<a href="http://eeclass.formosasoft.com/media/doc/1076">video-2019</a>-->
+			</ul>
+		</ul>
+<!--
+		<li>Prediction in stock trading:
+			<script>pptLink("slide/stockPredict.ppt");</script>
+			<script>videoLink("http://u.camdemy.com/media/26242");</script>(20 min, 2018)
+-->
+	<li>Optional: 基本金融知識
+		<ol type=a>
+		<li>柴鼠兄弟：<a href="https://www.youtube.com/watch?v=kF6XomSRcUw">存股一定打敗銀行定存？常被忽略的三個弱點和一個關鍵... | 夯翻鼠FQ2 投資理財</a> (7 min, 2018)
+		<li>柴鼠兄弟：<a href="https://www.youtube.com/watch?v=854HH85QCdU">2018存股怎麼選？新手秒懂的-放山雞選股法(概念篇) | 夯翻鼠FQ4 投資理財</a> (6 min, 2018)
+		<li>柴鼠兄弟：<a href="https://www.youtube.com/watch?v=cY0P5fh-d9o">不意外！台股平均20年殖利率排行前三名是他們? 放山雞選股法(網站實作篇) | 夯翻鼠FQ5 投資理財</a> (7 min, 2018)
+		<li>柴鼠兄弟：<a href="https://www.youtube.com/watch?v=9QxXoD3zTks">存股如何決定的進場時機？2018台股萬點對新手的意義 | 夯翻鼠FQ6 投資理財</a> (7 min, 2018)
+		<li>柴鼠兄弟：<a href="https://www.youtube.com/watch?v=E64cTPnojWc">錢往哪裡去？投資理財必學的升息&降息～(央行vs美國聯準會FED) | 夯翻鼠FQ21</a> (9 min, 2018)
+		<li>柴鼠兄弟：<a href="https://www.youtube.com/watch?v=3i9grFcgwI8">股票殖利率為什麼只看現金不看配股？三種配息算法比比看就知道 | 夯翻鼠FQ&A19 除權息</a> (6 min, 2020)
+		</ol>
+	<li>In-class activities
+		<ul>
+		<li>期末計畫的相關資源
+		<li>期末計畫的各組內部分工
+		</ul>
+	</ul>
+	
+
+<!--
+	<li>Optional
+		<ul>
+		<li>BLEU score
+			<ul>
+			<li>Bleu score by Andrew Ng <script>videoLink("https://www.youtube.com/watch?v=DejHQYAGb7Q");</script> (16 min, 2018)
+			<li>BLEU metric by HuggingFace <script>videoLink("https://www.youtube.com/watch?v=M05L1DhFqcw");</script> (5 min, 2022)
+			</ul>
+		</ul>
+-->
+	</ul>
+	
+
+<li><a name=week7></a><font color=red>2026/10/28</font> (by Jimmy)<br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>CryptoCurrency & BlockChain (part 1):
+			<script>pptLink("slide/2025/NTU_FinTech_Blockchain_1_2025.pdf");</script>
+			<script>videoLink("https://www.youtube.com/watch?v=qLGqrulrr2Q&list=PLKxweDCtFBtzLzrxT_IYhtjtkOkBinTPc&index=1");</script> (157 min, 2025)
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>玉山 AI Cup 初賽規則說明 (announced on 2026/10/25)
+			<script>pptLink("https://cool.ntu.edu.tw/courses/64052/files/10503255?module_item_id=2746378.pdf");</script>
+			<script>videoLink("https://youtu.be/MkQ9ODZv-ak");</script> (15 min, 2026/10/25)
+		<li>提醒：各小組瞇聽時應進行會議記錄（<a target=_blank href="http://mirlab.org/jang/courses/fintech/project/2026/">請見此連結的建議事項</a>）
+		<li>Review of the pre-class reading by Jimmy <script>pptLink("slide/2026/NTU_FinTech_Blockchain_A_2026.pptx");</script>
+		</ul>
+	</ul>
+	
+
+<li><a name=week8></a><font color=red>2026/11/04</font><br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>量化交易的績效指標 <script>svUrl("quantPerfMetrics");</script>
+			（中文投影片：<script>pptLink("/jang/books/fintech/slide/quantPerfMetrics-chinese.pptx");</script>）
+			<ul>
+			<li>在投資方面，什麼是「開四倍槓桿」？
+				By <a target=_blank href="https://chatgpt.com/s/t_6acad8a07db48191b9d05d904c818b0f">chatGPT</a>
+			<li>什麼是 volatility drag？如何證明其公式？
+				By <a target=_blank href="https://chatgpt.com/s/t_6ad4d02dcfdc8191a8f44a9258512ba8">chatGPT</a>
+			<li>在投資方面，什麼是「ulcer index」？
+				By <a target=_blank href="https://chatgpt.com/s/t_6acadc57fb7881919f629e82318cb5be">chatGPT</a>
+			<li>在投資方面，對於 volatility 的計算會「對肥尾、偏態與虧損順序不敏感」，請解釋。
+				By <a target=_blank href="https://chatgpt.com/s/t_6acadef9c3e08191a3f28202175a63cc">chatGPT</a>
+			</ul>
+		<li>Artificial neural networks
+			<ul>
+			<li>MLP & DNN: <script>svUrl("prMlp");</script>
+			<li>Backpropagation: <script>svUrl("prMlpBp");</script>
+			</ul>
+		</ul>
+	<li>Optional:
+		<ul>
+		<li>Derivative-free optimization
+			<ul>
+			<li>Genetic algorithms: <script>svUrl("optimGeneticAlgorithm");</script>
+			<li>Simulated annealing: <script>svUrl("optimSimulatedAnnealing");</script>
+			<li>Downhill simplex search: <script>svUrl("optimDownhillSimplexSearch");</script>
+			</ul>
+		</ul>
+	<li>In-class activity
+	</ul>
+<!--
+	<li>Optional
+		<ul>
+		<li>AI 用於金融的科普
+			<ul>
+			<li>金融擁抱AI的機會與挑戰: <script>videoLink("https://www.youtube.com/watch?v=I3L5i2yh9Jw");</script>(62 min, 2021)
+			<li>AI專案的美麗與哀愁: <script>videoLink("https://www.youtube.com/watch?v=8dfC_mPvnhU");</script>(26 min, 2021)
+			<li>從辨識到維運 ─ AI專案落地的下一步：<script>videoLink("https://youtu.be/SxJGu2Ov-10");</script>(31 min, 2022)
+			</ul>
+		</ul>
+	<li>In-class activities
+		<ul>
+		<li><a target=_blank href="evaluation/2024/NTU tProtfolio.html">113 學年度第 1 學期期中課程教學意見調查結果</a>
+		<li>Online board for exams (log in hackmd to edit):
+			<a target=_blank href="https://hackmd.io/@rogerjang/Sk5YysqMJg">2024</a>,
+			<a target=_blank href="https://hackmd.io/@rogerjang/HyKc-i5M1l">2023</a>
+		</ul>
+-->
+	</ul>
+	
+
+<li><a name=week9></a><font color=red>2026/11/11</font>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li> Data clustering
+			<ul>
+			<li>Hierarchical clustering: <script>svUrl("dcHierarchy");</script>
+			<li>K-means clustering: <script>svUrl("dcKmeans");</script>
+			</ul>
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>Invited talk：吳牧恩教授，「AI × BTC：從市場預測到投資決策」 <script>pptLink("slide/2026/20261110_臺大_金融科技講義.pdf");</script>
+			<script>videoLink("https://www.youtube.com/watch?v=C0wIcyZIhSQ&list=PLIbDEJ2gzWcI&index=1");</script> (167 min, 2025)
+		</ul>
+	</ul>
+	
+
+<li><a name=week10></a><font color=red>2026/11/18</font> (by Jimmy)<br>
+	<ul>
+	<li>Pre-class activity
+		<ul>
+		<li>CryptoCurrency & BlockChain (part 2):
+			<script>pptLink("slide/2025/NTU_FinTech_Blockchain_2_2025.pdf");</script>
+			<script>videoLink("https://www.youtube.com/watch?v=hLqFWIfF9yw&list=PLKxweDCtFBtzLzrxT_IYhtjtkOkBinTPc&index=2");</script> (167 min, 2025)
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>區塊鏈與密碼貨幣(B): <script>pptLink("slide/2026/NTU_FinTech_Blockchain_B_2026.pdf");</script>
+		</ul>
+	</ul>
+	
+
+<li><a name=week11></a><font color=red>2026/11/25</font> (by Jimmy)<br>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>CryptoCurrency & BlockChain (part 2):
+			<script>pptLink("slide/2025/NTU_FinTech_Blockchain_2_2025.pdf");</script>
+			<script>videoLink("https://www.youtube.com/watch?v=UWyoQ6blmZY&list=PLKxweDCtFBtzLzrxT_IYhtjtkOkBinTPc&index=1");</script> (171 min, 2025)
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>區塊鏈與密碼貨幣(C): <script>pptLink("slide/2026/NTU_FinTech_Blockchain_C_2026.pdf");</script>
+		</ul>
+	</ul>
+	
+
+<li><a name=week12></a><font color=red>2026/12/02</font> (by Jimmy)<br>
+	<ul>
+	<li>Pre-class activity
+		<ul>
+		<li>CryptoCurrency & BlockChain (part 3):
+			<script>pptLink("slide/2025/NTU_FinTech_Blockchain_3_2025.pdf");</script>
+			<script>videoLink("https://www.youtube.com/watch?v=Yhsapm1oxFc&list=PLKxweDCtFBtzLzrxT_IYhtjtkOkBinTPc&index=2");</script> (167 min, 2025)
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>區塊鏈與密碼貨幣(D): <script>pptLink("slide/2026/NTU_FinTech_Blockchain_D_2026.pdf");</script>
+		<li>比特幣或 ECDSA 會被迅速破解？: <script>pptLink("slide/2026/CIRG Anthropic.pdf");</script>
+		</ul>
+	</ul>
+	
+
+<li><a name=week13></a><font color=red>2026/12/09</font> (by Jimmy)<br>
+	<ul>
+	<li>Pre-class activity
+		<ul>
+		<li>CryptoCurrency & BlockChain (part 4, Blockchain performance and security):
+			<script>pptLink("slide/2025/NTU_FinTech_Blockchain_4_2025.pdf");</script>
+			<script>videoLink("https://www.youtube.com/watch?v=DIimykKz_OU&list=PLKxweDCtFBtzLzrxT_IYhtjtkOkBinTPc&index=1");</script> (180 min, 2025)
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>區塊鏈與密碼貨幣(E): <script>pptLink("slide/2026/NTU_FinTech_Blockchain_E_2026.pdf");</script>
+		</ul>
+	</ul>
+
+	</ul>
+	
+
+<li><a name=week14></a><font color=red>2026/12/16</font>
+	<ul>
+	<li>Pre-class reading
+		<ul>
+		<li>Performance metrics in quantitative trading (量化交易的績效指標) <script>svUrl("quantPerfMetrics");</script>
+			（中文投影片：<script>pptLink("/jang/books/fintech/slide/quantPerfMetrics-chinese.pptx");</script>）
+		<li>Ordinary least squares (普通最小平方法) <script>svUrl("ordinaryLeastSquares");</script>
+		</ul>
+	<li>In-class activity
+		<ul>
+		<li>Invited talk by Vici Holdings（威旭資訊）:
+			<script>pptLink("slide/2026/台大演講_威鯨.pptx");</script>,
+			<a href="slide/2026/speechByVici.jpg">Talk poster</a>
+			<ul>
+			<li>Topic: 量化交易資料分析的精髓並非單純的機器學習問題
+			</ul>
+		<li><a target=_blank href="https://www.surveycake.com/s/7mmne">VICI Holdings 威旭資訊台大校園演講 QA 收集</a>
+		</ul>
+	</ul>
+	
+
+<li><a name=week15></a><font color=red>2026/12/23</font><br>
+	<ul>
+	<li> Final exam
+<!--
+		<ul>
+		<li> <a href="https://drive.google.com/drive/folders/1rmXqeulVREenl6-zvZik4KVjce8skcSx?usp=sharing">座位表 (Seating chart)</a>
+		<li> <a href="https://cool.ntu.edu.tw/courses/53940/quizzes/61268">模擬練習考試 (Simulation exam)</a> (訪問碼 0000)
+		</ul>
+-->
+	<li> <a href="http://cool.ntu.edu.tw/courses/64052/quizzes/77110">模擬格式的考試練習 (Simulation exam)</a> (訪問碼 0000)
+	<li><a href="quiz/practiceExercise.asp">Practice exercises</a> (which are likely to appear in the final exam)
+	<li> Final exam requirement
+		<ul>
+		<li>此考試為同步實體上機考試。直接使用計算機中心的公用電腦來考試，此電腦只能連上 NTU Cool 的線上測驗。
+			<br>This is an in-person, computer-based exam. All students will take the exam at the same time using the computer center’s computers. Internet access on these computers will be restricted to the online exam on NTU COOL.
+		<li>可以準備一張A4紙的雙面小抄。（整理小抄也是學習的過程。）
+			<br>You may bring one A4 sheet of notes and use both sides. (Preparing your notes is part of the learning process.)
+		<li>手機、個人電腦及個人計算機全程不能使用，但可以使用公用電腦上的計算機來進行計算。（有極少數考區無法上機考試，只能紙筆考試，這時候就可以使用個人攜帶的計算機。）
+			<br>Mobile phones, personal computers, and personal calculators may not be used at any time during the exam. You may use the calculator app on the computer provided. (At a very small number of exam sites where computer-based testing is unavailable, students must take a paper-and-pencil exam. In such cases, they may use their own calculators.)
+		<li>考試於九點十分準時開始，考試時間兩個小時整。
+			<br>The exam will begin promptly at 9:10 a.m. and last exactly two hours.
+		</ul>
+	</ul>
+	</ol><hr>

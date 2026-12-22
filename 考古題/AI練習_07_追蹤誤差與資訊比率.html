@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracking Error &amp; Information Ratio Calculation — English Practice Questions &amp; Solutions</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+      line-height: 1.8;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tracking Error &amp; Information Ratio — Practice Questions &amp; Solutions</h1>
+      <p>10 Quantitative Portfolio Management Problems Covering Active Risk (TE), Information Ratio (IR), Ex-Ante Covariance, Beta Tilts, Fundamental Law &amp; Core-Satellite Blending</p>
+    </header>
+
+    <section class="formula-card">
+      <h2>Core Formulas &amp; Active Management Conventions</h2>
+      <div class="formula-box">
+        <strong>Active Return (d<sub>t</sub>)</strong> = R<sub>p,t</sub> &minus; R<sub>b,t</sub>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Ex-Post Tracking Error (TE)</strong> = &radic;[ &Sigma;(d<sub>t</sub> &minus; d&#772;)<sup>2</sup> &divide; (N &minus; 1) ]
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Information Ratio (IR)</strong> = d&#772; &divide; TE
+        <br />
+        <strong>Ex-Ante TE</strong> = &radic;(<strong>w</strong><sub>a</sub><sup>T</sup> <strong>&Sigma;</strong> <strong>w</strong><sub>a</sub>) = &radic;(&sigma;<sub>p</sub><sup>2</sup> + &sigma;<sub>b</sub><sup>2</sup> &minus; 2&rho;<sub>p,b</sub>&sigma;<sub>p</sub>&sigma;<sub>b</sub>)
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Fundamental Law</strong>: IR = TC &times; IC &times; &radic;BR
+      </div>
+      <p class="formula-notes">
+        <strong>Key Concepts:</strong> <strong>Tracking Error (TE)</strong>—also known as <em>active risk</em>—is the standard deviation of active returns (portfolio minus benchmark). The <strong>Information Ratio (IR)</strong> measures active return per unit of active risk. Unlike the Sharpe ratio, IR scales proportionally when blended with a passive benchmark and connects directly to portfolio efficiency via <strong>SR<sub>P</sub><sup>2</sup> = SR<sub>B</sub><sup>2</sup> + IR<sup>2</sup></strong>.
+      </p>
+    </section>
+
+    <div class="controls">
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">Hide All Answers (Self-Test Mode)</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main id="quizContainer">
+      <!-- Question 1 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 1</span>
+          <span class="q-tag">Direct Formula Application</span>
+        </div>
+        <p class="q-text">
+          Over a 3-year evaluation period, an actively managed global equity fund delivers an annualized return of 13.8%, while its MSCI World benchmark returns 11.4% annualized. If the fund's annualized Tracking Error relative to the benchmark is 3.2%, what are the fund's Active Return and Information Ratio (IR)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Active Return = +2.40% (+240 bps) | IR = 0.75</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Annualized Active Return:</strong><br />
+            Active Return = R<sub>p</sub> &minus; R<sub>b</sub> = 13.8% &minus; 11.4% = <strong>+2.40%</strong>.</p>
+            <p><strong>Step 2 — Compute Information Ratio:</strong><br />
+            IR = Active Return &divide; Tracking Error = 2.40% &divide; 3.20% = <strong>0.75</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 2 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 2</span>
+          <span class="q-tag">Ex-Post Tracking Error from Return Series</span>
+        </div>
+        <p class="q-text">
+          Over five consecutive years, a U.S. large-cap value fund posts annual returns of +14%, +5%, &minus;2%, +16%, and +12%, while its Russell 1000 Value benchmark returns +10%, +6%, &minus;4%, +12%, and +11%. Using the sample standard deviation (dividing by <em>N &minus; 1</em> = 4), calculate the fund's annualized Tracking Error and Information Ratio (rounded to two decimal places).
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: TE = 2.12% | IR = 0.94</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Period-by-Period Active Returns (d<sub>t</sub> = R<sub>p,t</sub> &minus; R<sub>b,t</sub>):</strong><br />
+            &bull; Year 1: 14% &minus; 10% = <strong>+4%</strong><br />
+            &bull; Year 2: 5% &minus; 6% = <strong>&minus;1%</strong><br />
+            &bull; Year 3: &minus;2% &minus; (&minus;4%) = <strong>+2%</strong><br />
+            &bull; Year 4: 16% &minus; 12% = <strong>+4%</strong><br />
+            &bull; Year 5: 12% &minus; 11% = <strong>+1%</strong></p>
+            <p><strong>Step 2 — Calculate Mean Active Return &amp; Sample Tracking Error:</strong><br />
+            Mean Active Return (d&#772;) = (4% &minus; 1% + 2% + 4% + 1%) &divide; 5 = 10% &divide; 5 = <strong>2.00%</strong>.<br />
+            Deviations from 2.00%: +2%, &minus;3%, 0%, +2%, &minus;1%.<br />
+            Sample variance = (2<sup>2</sup> + (&minus;3)<sup>2</sup> + 0<sup>2</sup> + 2<sup>2</sup> + (&minus;1)<sup>2</sup>) &divide; (5 &minus; 1) = (4 + 9 + 0 + 4 + 1) &divide; 4 = 18 &divide; 4 = 4.50.<br />
+            Tracking Error (TE) = &radic;4.50% &approx; <strong>2.12%</strong> (exact: 2.1213%).</p>
+            <p><strong>Step 3 — Compute Information Ratio:</strong><br />
+            IR = 2.00% &divide; 2.1213% &approx; <strong>0.94</strong> (exact: 0.9428).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 3 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 3</span>
+          <span class="q-tag">Ex-Ante TE from Volatilities &amp; Correlation</span>
+        </div>
+        <p class="q-text">
+          An enhanced-index equity portfolio has an expected return of 11.8% and an annualized return standard deviation of 16.0%, while its benchmark index has an expected return of 10.0% and an annualized standard deviation of 15.0%. If the correlation between the portfolio and the benchmark is 0.96, calculate the portfolio's ex-ante Tracking Error and Information Ratio (rounded to two decimal places).
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: TE = 4.49% | IR = 0.40</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Ex-Ante Tracking Error:</strong><br />
+            TE = &radic;(&sigma;<sub>p</sub><sup>2</sup> + &sigma;<sub>b</sub><sup>2</sup> &minus; 2&rho;<sub>p,b</sub>&sigma;<sub>p</sub>&sigma;<sub>b</sub>)<br />
+            TE = &radic;[ 16<sup>2</sup> + 15<sup>2</sup> &minus; 2(0.96)(16)(15) ]% = &radic;[ 256 + 225 &minus; 460.8 ]% = &radic;20.2% &approx; <strong>4.49%</strong> (exact: 4.4944%).</p>
+            <p><strong>Step 2 — Compute Information Ratio:</strong><br />
+            Expected Active Return = 11.8% &minus; 10.0% = 1.80%.<br />
+            IR = 1.80% &divide; 4.4944% &approx; <strong>0.40</strong> (exact: 0.4005).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 4 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 4</span>
+          <span class="q-tag">Annualizing Monthly TE &amp; IR</span>
+        </div>
+        <p class="q-text">
+          Over 36 months, a quantitative equity strategy generates an average monthly active return of +0.15% (15 bps per month) above its benchmark, with a monthly Tracking Error of 0.75%. Calculate: (a) the monthly Information Ratio, (b) the annualized Tracking Error, and (c) the annualized Information Ratio (rounded to two decimal places).
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: (a) Monthly IR = 0.20 | (b) Annualized TE = 2.60% | (c) Annualized IR = 0.69</div>
+          <div class="explanation">
+            <p><strong>(a) Monthly Information Ratio:</strong><br />
+            IR<sub>monthly</sub> = 0.15% &divide; 0.75% = <strong>0.20</strong>.</p>
+            <p><strong>(b) Annualized Tracking Error:</strong><br />
+            TE<sub>annual</sub> = TE<sub>monthly</sub> &times; &radic;12 = 0.75% &times; 3.4641 &approx; <strong>2.60%</strong> (exact: 2.5981%).</p>
+            <p><strong>(c) Annualized Information Ratio:</strong><br />
+            IR<sub>annual</sub> = IR<sub>monthly</sub> &times; &radic;12 = 0.20 &times; 3.4641 &approx; <strong>0.69</strong> (or equivalently: (0.15% &times; 12) &divide; 2.5981% = 1.80% &divide; 2.5981% = 0.6928).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 5 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 5</span>
+          <span class="q-tag">Active Weights &amp; Asset Allocation TE</span>
+        </div>
+        <p class="q-text">
+          A balanced benchmark consists of 60% Equities and 40% Bonds. A tactical asset allocation manager shifts the portfolio to 75% Equities and 25% Bonds. Equities have an annualized volatility of 18.0%, Bonds have an annualized volatility of 6.0%, and the correlation between Equities and Bonds is 0.10. What is the portfolio's annualized Tracking Error resulting from this active allocation tilt (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: TE = 2.76%</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Determine Active Weights (w<sub>a</sub> = w<sub>p</sub> &minus; w<sub>b</sub>):</strong><br />
+            &bull; Active Equity weight: w<sub>a,E</sub> = 75% &minus; 60% = <strong>+15%</strong> (+0.15).<br />
+            &bull; Active Bond weight: w<sub>a,B</sub> = 25% &minus; 40% = <strong>&minus;15%</strong> (&minus;0.15).</p>
+            <p><strong>Step 2 — Apply Two-Asset Active Variance Formula:</strong><br />
+            TE<sup>2</sup> = w<sub>a,E</sub><sup>2</sup>&sigma;<sub>E</sub><sup>2</sup> + w<sub>a,B</sub><sup>2</sup>&sigma;<sub>B</sub><sup>2</sup> + 2 w<sub>a,E</sub> w<sub>a,B</sub> &rho;<sub>E,B</sub> &sigma;<sub>E</sub> &sigma;<sub>B</sub><br />
+            TE<sup>2</sup> = (0.15)<sup>2</sup>(18)<sup>2</sup> + (&minus;0.15)<sup>2</sup>(6)<sup>2</sup> + 2(0.15)(&minus;0.15)(0.10)(18)(6)<br />
+            TE<sup>2</sup> = 7.29 + 0.81 &minus; 0.486 = <strong>7.614 %<sup>2</sup></strong>.</p>
+            <p><strong>Step 3 — Take Square Root:</strong><br />
+            TE = &radic;7.614% &approx; <strong>2.76%</strong> (exact: 2.7593%).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 6 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 6</span>
+          <span class="q-tag">Beta Tilt vs. Idiosyncratic Active Risk</span>
+        </div>
+        <p class="q-text">
+          Under a single-factor benchmark model <em>R<sub>p</sub> &minus; R<sub>f</sub> = &alpha;<sub>p</sub> + &beta;<sub>p</sub>(R<sub>b</sub> &minus; R<sub>f</sub>) + &epsilon;<sub>p</sub></em>, a growth equity manager maintains a portfolio beta (&beta;<sub>p</sub>) of 1.20 relative to the benchmark and generates an annualized idiosyncratic (residual) volatility (&sigma;<sub>&epsilon;</sub>) of 4.0%. If the benchmark's annualized volatility (&sigma;<sub>b</sub>) is 15.0%, what is the portfolio's total annualized Tracking Error?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: TE = 5.00%</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Decompose Active Return Variance:</strong><br />
+            Subtracting <em>R<sub>b</sub> &minus; R<sub>f</sub></em> gives active return <em>R<sub>p</sub> &minus; R<sub>b</sub> = &alpha;<sub>p</sub> + (&beta;<sub>p</sub> &minus; 1)(R<sub>b</sub> &minus; R<sub>f</sub>) + &epsilon;<sub>p</sub></em>.<br />
+            Since &epsilon;<sub>p</sub> is uncorrelated with the benchmark, total Tracking Error variance is:<br />
+            TE<sup>2</sup> = (&beta;<sub>p</sub> &minus; 1)<sup>2</sup> &sigma;<sub>b</sub><sup>2</sup> + &sigma;<sub>&epsilon;</sub><sup>2</sup>.</p>
+            <p><strong>Step 2 — Substitute Given Values:</strong><br />
+            Systematic active risk = |1.20 &minus; 1.00| &times; 15.0% = <strong>3.00%</strong>.<br />
+            TE = &radic;[ (3.00%)<sup>2</sup> + (4.00%)<sup>2</sup> ] = &radic;(9 + 16)% = &radic;25% = <strong>5.00%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 7 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 7</span>
+          <span class="q-tag">Optimal Active Risk &amp; Combined Sharpe Ratio</span>
+        </div>
+        <p class="q-text">
+          A passive benchmark index <em>B</em> has an expected excess return of 6.0% and a volatility of 15.0% (Sharpe ratio = 0.40). A beta-neutral active overlay strategy has an Information Ratio (IR) of 0.60. Using the Sharpe–IR orthogonality relationship, calculate: (a) the maximum achievable Sharpe ratio of the combined portfolio, and (b) the optimal target Tracking Error (TE*) required to achieve it.
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: (a) Combined Sharpe Ratio = 0.72 | (b) Optimal TE* = 22.50%</div>
+          <div class="explanation">
+            <p><strong>(a) Maximum Combined Sharpe Ratio (SR<sub>P</sub>):</strong><br />
+            When active returns are uncorrelated with the benchmark, squared Sharpe ratios are additive:<br />
+            SR<sub>P</sub> = &radic;(SR<sub>B</sub><sup>2</sup> + IR<sup>2</sup>) = &radic;(0.40<sup>2</sup> + 0.60<sup>2</sup>) = &radic;(0.16 + 0.36) = &radic;0.52 &approx; <strong>0.72</strong> (exact: 0.7211).</p>
+            <p><strong>(b) Optimal Target Tracking Error (TE*):</strong><br />
+            TE* = (IR &divide; SR<sub>B</sub>) &times; &sigma;<sub>B</sub> = (0.60 &divide; 0.40) &times; 15.0% = 1.50 &times; 15.0% = <strong>22.50%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 8 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 8</span>
+          <span class="q-tag">Fundamental Law of Active Management</span>
+        </div>
+        <p class="q-text">
+          According to Grinold's Fundamental Law of Active Management, a quantitative equity strategy forecasts cross-sectional stock returns with an Information Coefficient (IC) of 0.05 across 144 independent investment decisions (breadth, BR = 144) per year. Calculate: (a) the strategy's unconstrained Information Ratio, and (b) its constrained Information Ratio if long-only portfolio constraints reduce the Transfer Coefficient (TC) to 0.75.
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: (a) Unconstrained IR = 0.60 | (b) Constrained IR = 0.45</div>
+          <div class="explanation">
+            <p><strong>(a) Unconstrained Information Ratio (TC = 1.00):</strong><br />
+            IR = IC &times; &radic;BR = 0.05 &times; &radic;144 = 0.05 &times; 12 = <strong>0.60</strong>.</p>
+            <p><strong>(b) Constrained Information Ratio (TC = 0.75):</strong><br />
+            IR<sub>constrained</sub> = TC &times; IC &times; &radic;BR = 0.75 &times; 0.60 = <strong>0.45</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 9 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 9</span>
+          <span class="q-tag">Core-Satellite Portfolio Blending</span>
+        </div>
+        <p class="q-text">
+          A pension fund implements a Core-Satellite structure by allocating 70% to a passive S&amp;P 500 index fund (Active Return = 0%, TE = 0%) and 30% to an active U.S. equity satellite fund that generates an annualized Active Return of +3.20% with a Tracking Error of 4.00% (IR = 0.80). What are the combined Core-Satellite portfolio's Active Return, Tracking Error, and Information Ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Active Return = +0.96% | TE = 1.20% | IR = 0.80</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Combined Portfolio Active Return:</strong><br />
+            Active Return<sub>total</sub> = (0.70 &times; 0%) + (0.30 &times; 3.20%) = <strong>+0.96%</strong> (+96 bps).</p>
+            <p><strong>Step 2 — Combined Portfolio Tracking Error:</strong><br />
+            Since the passive core has zero tracking error, TE<sub>total</sub> = 0.30 &times; 4.00% = <strong>1.20%</strong>.</p>
+            <p><strong>Step 3 — Combined Information Ratio:</strong><br />
+            IR<sub>total</sub> = 0.96% &divide; 1.20% = <strong>0.80</strong> (demonstrating a key property of IR: diluting an active manager with a passive benchmark scales active return and tracking error proportionally, leaving the Information Ratio unchanged).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 10 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 10</span>
+          <span class="q-tag">Net-of-Fee Information Ratio Analysis</span>
+        </div>
+        <p class="q-text">
+          Before management fees, an emerging-markets equity fund delivers a gross annualized Active Return of +2.65% with a Tracking Error of 3.50%. However, the active fund charges an annual management fee of 0.90% (90 bps), whereas the passive index ETF benchmark charges 0.05% (5 bps). Assuming constant fees do not affect Tracking Error, compare the fund's gross-of-fee Information Ratio and net-of-fee Information Ratio (rounded to two decimal places).
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Gross IR = 0.76 | Net Active Return = +1.80% | Net IR = 0.51</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Compute Gross-of-Fee Information Ratio:</strong><br />
+            IR<sub>gross</sub> = 2.65% &divide; 3.50% &approx; <strong>0.76</strong> (exact: 0.7571).</p>
+            <p><strong>Step 2 — Subtract Net Fee Drag from Active Return:</strong><br />
+            Net fee differential = 0.90% &minus; 0.05% = <strong>0.85%</strong> (85 bps).<br />
+            Net Active Return = 2.65% &minus; 0.85% = <strong>+1.80%</strong> (+180 bps).</p>
+            <p><strong>Step 3 — Compute Net-of-Fee Information Ratio:</strong><br />
+            IR<sub>net</sub> = 1.80% &divide; 3.50% &approx; <strong>0.51</strong> (exact: 0.5143, representing a 32% reduction in risk-adjusted active efficiency due to fees).</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Tracking Error &amp; Information Ratio Study Sheet &bull; Generated for Quantitative Portfolio Management Practice
+    </footer>
+  </div>
+
+  <script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show Answer & Explanation" : "Hide Answer & Explanation";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "Hide Answer & Explanation" : "Show Answer & Explanation";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "Hide All Answers (Self-Test Mode)"
+        : "Show All Answers & Explanations";
+    }
+  </script>
+</body>
+</html>

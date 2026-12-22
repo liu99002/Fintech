@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Win Rate &amp; Payoff Ratio Calculation — English Practice Questions &amp; Solutions</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+      overflow-x: auto;
+      line-height: 1.8;
+    }
+
+    .formula-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .solution-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .answer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .explanation {
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .explanation p + p {
+      margin-top: 0.45rem;
+    }
+
+    .toggle-single {
+      background: transparent;
+      border: none;
+      color: var(--primary-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .toggle-single:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controls, .toggle-single {
+        display: none !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .question-card, .formula-card, header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Win Rate &amp; Payoff Ratio Calculation — Practice Questions &amp; Solutions</h1>
+      <p>10 Quantitative Trading Problems Covering Win Rate (WR), Average Win/Loss Payoff Ratio (R), Transaction Cost Drag, Breakeven Thresholds &amp; Expectancy</p>
+    </header>
+
+    <section class="formula-card">
+      <h2>Core Formulas &amp; Quantitative Trading Conventions</h2>
+      <div class="formula-box">
+        <strong>Win Rate (WR)</strong> = N<sub>win</sub> &divide; N<sub>total</sub>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Payoff Ratio (R)</strong> = Avg Win &divide; Avg Loss = (Gross Profit &divide; N<sub>win</sub>) &divide; (|Gross Loss| &divide; N<sub>loss</sub>)
+        <br />
+        <strong>Breakeven WR</strong> = 1 &divide; (1 + R)
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Expectancy (E)</strong> = (WR &times; Avg Win) &minus; [(1 &minus; WR) &times; Avg Loss]
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Profit Factor</strong> = [WR &divide; (1 &minus; WR)] &times; R
+      </div>
+      <p class="formula-notes">
+        <strong>Terminology Note:</strong> In quantitative backtesting, the realized ratio of Average Win to Average Loss is called the <strong>Payoff Ratio</strong> (or <em>Win/Loss Ratio</em>), whereas for a single trade setup before entry, <strong>Reward-to-Risk Ratio</strong> measures Potential Profit &divide; Potential Stop-Loss Risk (the inverse of Risk-to-Reward). Always evaluate Win Rate and Payoff Ratio together via Expectancy.
+      </p>
+    </section>
+
+    <div class="controls">
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSolutions()">Hide All Answers (Self-Test Mode)</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main id="quizContainer">
+      <!-- Question 1 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 1</span>
+          <span class="q-tag">Aggregate Backtest Statistics</span>
+        </div>
+        <p class="q-text">
+          Over 200 completed trades, a trend-following algorithm records 80 winning trades generating $48,000 in gross profit and 120 losing trades incurring $36,000 in gross loss. What are the strategy's Win Rate and Payoff Ratio (Average Win / Average Loss)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Win Rate = 40.00% | Payoff Ratio = 2.00</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Win Rate (WR):</strong><br />
+            WR = N<sub>win</sub> &divide; N<sub>total</sub> = 80 &divide; 200 = <strong>40.00%</strong>.</p>
+            <p><strong>Step 2 — Calculate Average Win and Average Loss:</strong><br />
+            Average Win = $48,000 &divide; 80 = <strong>$600.00</strong>.<br />
+            Average Loss = $36,000 &divide; 120 = <strong>$300.00</strong>.</p>
+            <p><strong>Step 3 — Compute Payoff Ratio (R):</strong><br />
+            Payoff Ratio = $600.00 &divide; $300.00 = <strong>2.00</strong> (or 2.00 : 1).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 2 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 2</span>
+          <span class="q-tag">Trade-by-Trade P&amp;L Series</span>
+        </div>
+        <p class="q-text">
+          A short-term mean-reversion bot executes 10 consecutive trades with the following net P&amp;L (in USD): +$420, &minus;$180, +$310, &minus;$220, +$550, &minus;$150, &minus;$250, +$380, &minus;$200, and +$340. Calculate the bot's Win Rate and Payoff Ratio.
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Win Rate = 50.00% | Payoff Ratio = 2.00</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Separate Winning and Losing Trades:</strong><br />
+            &bull; Winning trades (5 trades): +$420, +$310, +$550, +$380, +$340 &rarr; Total = <strong>$2,000</strong>.<br />
+            &bull; Losing trades (5 trades): &minus;$180, &minus;$220, &minus;$150, &minus;$250, &minus;$200 &rarr; Total = <strong>&minus;$1,000</strong>.</p>
+            <p><strong>Step 2 — Calculate Win Rate:</strong><br />
+            WR = 5 &divide; 10 = <strong>50.00%</strong>.</p>
+            <p><strong>Step 3 — Calculate Average Win, Average Loss &amp; Payoff Ratio:</strong><br />
+            Average Win = $2,000 &divide; 5 = <strong>$400.00</strong>.<br />
+            Average Loss = $1,000 &divide; 5 = <strong>$200.00</strong>.<br />
+            Payoff Ratio = $400.00 &divide; $200.00 = <strong>2.00</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 3 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 3</span>
+          <span class="q-tag">Breakeven (Scratch) Trades Convention</span>
+        </div>
+        <p class="q-text">
+          Out of 125 total executed trades, a market-making strategy produces 60 winning trades with an average profit of $250, 40 losing trades with an average loss of $300, and 25 breakeven trades ($0 P&amp;L). Compute: (a) the Win Rate across all executed trades, (b) the Win Rate excluding breakeven trades, and (c) the Payoff Ratio.
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: (a) 48.00% | (b) 60.00% | (c) 0.83</div>
+          <div class="explanation">
+            <p><strong>(a) Win Rate Across All Executed Trades:</strong><br />
+            WR<sub>all</sub> = 60 &divide; 125 = <strong>48.00%</strong>.</p>
+            <p><strong>(b) Win Rate Excluding Breakeven Trades:</strong><br />
+            WR<sub>non-zero</sub> = 60 &divide; (60 + 40) = 60 &divide; 100 = <strong>60.00%</strong>.</p>
+            <p><strong>(c) Payoff Ratio:</strong><br />
+            Payoff Ratio = Average Win &divide; Average Loss = $250 &divide; $300 = 5/6 &approx; <strong>0.83</strong> (0.83 : 1). Note that breakeven trades do not enter the Average Win or Average Loss denominators.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 4 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 4</span>
+          <span class="q-tag">Ex-Ante Trade Setup Reward-to-Risk</span>
+        </div>
+        <p class="q-text">
+          A quantitative breakout model enters a long position on an equity index futures contract at 5,200.00, sets a hard stop-loss at 5,165.00, and places a take-profit target at 5,287.50. Ignoring transaction costs, what is the trade's ex-ante Reward-to-Risk Ratio (and corresponding Risk-to-Reward Ratio)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Reward-to-Risk = 2.50 (2.50 : 1) | Risk-to-Reward = 0.40 (1 : 2.50)</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Potential Reward and Potential Risk:</strong><br />
+            Potential Reward = Take-Profit &minus; Entry = 5,287.50 &minus; 5,200.00 = <strong>87.50 points</strong>.<br />
+            Potential Risk = Entry &minus; Stop-Loss = 5,200.00 &minus; 5,165.00 = <strong>35.00 points</strong>.</p>
+            <p><strong>Step 2 — Compute Ratio:</strong><br />
+            Reward-to-Risk Ratio = 87.50 &divide; 35.00 = <strong>2.50</strong> (2.50 : 1).<br />
+            Expressed strictly as Risk-to-Reward (Risk &divide; Reward): 35.00 &divide; 87.50 = <strong>0.40</strong> (or 1 : 2.50).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 5 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 5</span>
+          <span class="q-tag">Commissions &amp; Slippage Drag</span>
+        </div>
+        <p class="q-text">
+          Before transaction costs, a high-frequency strategy executes 100 trades: 55 winners averaging +$120 gross profit and 45 losers averaging &minus;$100 gross loss. However, round-trip commissions and slippage equal $25 per trade, and 5 of the gross winners had gross profits of exactly +$20 each (turning into net losers after the $25 cost). What are the strategy's <strong>net</strong> Win Rate and <strong>net</strong> Payoff Ratio after transaction costs (rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Net Win Rate = 50.00% | Net Payoff Ratio = 0.93</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Reclassify Net Winners and Net Losers:</strong><br />
+            &bull; 5 gross winners (+$20 each) become net losers of +$20 &minus; $25 = <strong>&minus;$5 each</strong> (&minus;$25 total).<br />
+            &bull; Remaining net winners = 55 &minus; 5 = <strong>50 trades</strong>.<br />
+            &bull; Total net losers = 45 + 5 = <strong>50 trades</strong>.<br />
+            &bull; Net Win Rate = 50 &divide; 100 = <strong>50.00%</strong> (down from 55.00%).</p>
+            <p><strong>Step 2 — Compute Net Average Win:</strong><br />
+            Total gross profit = 55 &times; $120 = $6,600. Subtracting the 5 marginal trades ($100) leaves $6,500 gross profit across the 50 true winners.<br />
+            Net Profit on 50 winners = $6,500 &minus; (50 &times; $25) = $6,500 &minus; $1,250 = $5,250.<br />
+            Net Average Win = $5,250 &divide; 50 = <strong>$105.00</strong>.</p>
+            <p><strong>Step 3 — Compute Net Average Loss &amp; Net Payoff Ratio:</strong><br />
+            Original 45 losers net loss = (45 &times; $100) + (45 &times; $25) = $4,500 + $1,125 = $5,625.<br />
+            Adding the 5 flipped losers ($25) gives Total Net Loss = $5,650 across 50 net losers.<br />
+            Net Average Loss = $5,650 &divide; 50 = <strong>$113.00</strong>.<br />
+            Net Payoff Ratio = $105.00 &divide; $113.00 &approx; <strong>0.93</strong> (exact: 0.9292, down from 1.20).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 6 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 6</span>
+          <span class="q-tag">Minimum Breakeven Win Rate</span>
+        </div>
+        <p class="q-text">
+          A momentum breakout system operates with an average winning trade of $900 and an average losing trade of $360. What is the minimum Win Rate required for the system to break even (zero expectancy, rounded to two decimal places)?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 28.57%</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Payoff Ratio (R):</strong><br />
+            R = $900 &divide; $360 = <strong>2.50</strong>.</p>
+            <p><strong>Step 2 — Solve for Breakeven Win Rate:</strong><br />
+            Setting Expectancy = 0 gives WR<sub>BE</sub> = 1 &divide; (1 + R) = 1 &divide; (1 + 2.50) = 1 &divide; 3.50 &approx; <strong>28.57%</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 7 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 7</span>
+          <span class="q-tag">Minimum Breakeven Payoff Ratio</span>
+        </div>
+        <p class="q-text">
+          A statistical arbitrage strategy wins on 62.5% of its trades. What is the minimum Payoff Ratio (Average Win / Average Loss) the strategy must maintain to break even over the long run?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 0.60 (0.60 : 1)</div>
+          <div class="explanation">
+            <p>Setting Expectancy = (WR &times; R) &minus; (1 &minus; WR) = 0 and solving for R:<br />
+            R<sub>BE</sub> = (1 &minus; WR) &divide; WR = (1 &minus; 0.625) &divide; 0.625 = 0.375 &divide; 0.625 = <strong>0.60</strong>.<br />
+            With a 62.5% win rate, the average winning trade needs to be at least 60% of the average losing trade to break even.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 8 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 8</span>
+          <span class="q-tag">Profit Factor &amp; Payoff Ratio Relationship</span>
+        </div>
+        <p class="q-text">
+          A backtest summary shows that a volatility-harvesting algorithm achieved a Profit Factor (Gross Profit &divide; Gross Loss) of 1.80 with a Win Rate of 45.0% across 400 trades. What is the strategy's Payoff Ratio?
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: 2.20</div>
+          <div class="explanation">
+            <p><strong>Method 1 — Using the Identity PF = [WR &divide; (1 &minus; WR)] &times; R:</strong><br />
+            R = PF &times; [(1 &minus; WR) &divide; WR] = 1.80 &times; (0.55 &divide; 0.45) = 1.80 &times; (11 &divide; 9) = <strong>2.20</strong>.</p>
+            <p><strong>Method 2 — Trade Count Decomposition:</strong><br />
+            Out of 400 trades, N<sub>win</sub> = 180 and N<sub>loss</sub> = 220.<br />
+            R = (Gross Profit &divide; 180) &divide; (Gross Loss &divide; 220) = (Gross Profit &divide; Gross Loss) &times; (220 &divide; 180) = 1.80 &times; (11 &divide; 9) = <strong>2.20</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 9 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 9</span>
+          <span class="q-tag">Strategy Comparison via Expectancy</span>
+        </div>
+        <p class="q-text">
+          Strategy Alpha has a Win Rate of 35% with an Average Win of $1,200 and an Average Loss of $400 (Payoff Ratio = 3.00). Strategy Beta has a Win Rate of 65% with an Average Win of $450 and an Average Loss of $450 (Payoff Ratio = 1.00). Calculate the mathematical expectancy per trade (in USD) for each strategy and determine by how much the superior strategy outperforms per trade.
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: Strategy Alpha ($160.00/trade) outperforms Strategy Beta ($135.00/trade) by $25.00/trade</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Strategy Alpha Expectancy:</strong><br />
+            E<sub>Alpha</sub> = (0.35 &times; $1,200) &minus; (0.65 &times; $400) = $420.00 &minus; $260.00 = <strong>+$160.00 per trade</strong>.</p>
+            <p><strong>Step 2 — Strategy Beta Expectancy:</strong><br />
+            E<sub>Beta</sub> = (0.65 &times; $450) &minus; (0.35 &times; $450) = $292.50 &minus; $157.50 = <strong>+$135.00 per trade</strong>.</p>
+            <p><strong>Step 3 — Comparison:</strong><br />
+            Strategy Alpha outperforms Strategy Beta by $160.00 &minus; $135.00 = <strong>$25.00 per trade</strong>, illustrating why a high Payoff Ratio can more than compensate for a sub-50% Win Rate.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question 10 -->
+      <article class="question-card">
+        <div class="q-header">
+          <span class="q-number">Question 10</span>
+          <span class="q-tag">Solving from Net Profit &amp; Profit Factor</span>
+        </div>
+        <p class="q-text">
+          Over 150 trades, a futures strategy generates a total net profit of $18,000 and a Profit Factor of 1.60. If the strategy recorded 60 winning trades and 90 losing trades, calculate its Win Rate, Average Win, Average Loss, and Payoff Ratio.
+        </p>
+        <button class="toggle-single" onclick="toggleSingle(this)">Hide Answer &amp; Explanation</button>
+        <div class="solution-box">
+          <div class="answer-badge">Correct Answer: WR = 40.00% | Avg Win = $800.00 | Avg Loss = $333.33 | Payoff Ratio = 2.40</div>
+          <div class="explanation">
+            <p><strong>Step 1 — Calculate Win Rate:</strong><br />
+            WR = 60 &divide; 150 = <strong>40.00%</strong>.</p>
+            <p><strong>Step 2 — Solve for Gross Profit and Gross Loss:</strong><br />
+            We know Gross Profit &minus; Gross Loss = $18,000 and Gross Profit = 1.60 &times; Gross Loss.<br />
+            Substituting gives 0.60 &times; Gross Loss = $18,000 &rarr; Gross Loss = <strong>$30,000</strong>, and Gross Profit = 1.60 &times; $30,000 = <strong>$48,000</strong>.</p>
+            <p><strong>Step 3 — Compute Average Win, Average Loss &amp; Payoff Ratio:</strong><br />
+            Average Win = $48,000 &divide; 60 = <strong>$800.00</strong>.<br />
+            Average Loss = $30,000 &divide; 90 = <strong>$333.33</strong> ($1,000 &divide; 3).<br />
+            Payoff Ratio = $800.00 &divide; ($1,000 &divide; 3) = <strong>2.40</strong>.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Win Rate &amp; Payoff Ratio Study Sheet &bull; Generated for Quantitative Trading Practice
+    </footer>
+  </div>
+
+  <script>
+    let allVisible = true;
+
+    function toggleSingle(btn) {
+      const box = btn.nextElementSibling;
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show Answer & Explanation" : "Hide Answer & Explanation";
+    }
+
+    function toggleAllSolutions() {
+      allVisible = !allVisible;
+      const boxes = document.querySelectorAll(".solution-box");
+      const buttons = document.querySelectorAll(".toggle-single");
+      const masterBtn = document.getElementById("toggleAllBtn");
+
+      boxes.forEach((box) => {
+        box.classList.toggle("hidden", !allVisible);
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = allVisible ? "Hide Answer & Explanation" : "Show Answer & Explanation";
+      });
+
+      masterBtn.textContent = allVisible
+        ? "Hide All Answers (Self-Test Mode)"
+        : "Show All Answers & Explanations";
+    }
+  </script>
+</body>
+</html>
